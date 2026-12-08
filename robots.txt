@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ktsiminakis.github.io/epitheta/sitemap.xml
