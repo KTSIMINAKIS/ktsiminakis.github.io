@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Βοηθός Δασκάλου: τεστ και φύλλα εργασίας για το Δημοτικό με τεχνητή νοημοσύνη</title>
 <meta name="description" content="Δωρεάν εργαλείο για δασκάλους: διάλεξε τάξη, μάθημα και κεφάλαιο του σχολικού βιβλίου και φτιάξε σε ένα λεπτό τεστ, φύλλο εργασίας, κουίζ ή σχέδιο μαθήματος με ChatGPT, Claude, Gemini και άλλες δωρεάν τεχνητές νοημοσύνες.">
 <link rel="canonical" href="https://ktsiminakis.github.io/daskales/">
@@ -13,6 +14,8 @@
 <meta property="og:locale" content="el_GR">
 <meta name="theme-color" content="#1f4d3a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4d3a'/%3E%3Cpath d='M18 44l6-22 8 14 8-14 6 22' fill='none' stroke='%23f4c95d' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="/epitheta/assets/commissioner-greek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/epitheta/assets/literata-greek.woff2" as="font" type="font/woff2" crossorigin>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1360244648895302" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -25,69 +28,188 @@
 ]}]}
 </script>
 <style>
-:root{--ink:#1d2a24;--muted:#5d6b64;--paper:#f7f4ec;--card:#fffdf8;--line:#e3ddcf;--green:#1f4d3a;--green2:#2f6b52;--sun:#f4c95d;--sun2:#fbecc0;--red:#b4432f;--r:18px;color-scheme:light}
+@font-face{font-family:Commissioner;font-weight:300 800;font-display:swap;src:url(/epitheta/assets/commissioner-greek.woff2) format('woff2');unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:Commissioner;font-weight:300 800;font-display:swap;src:url(/epitheta/assets/commissioner-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:Literata;font-weight:500 700;font-display:swap;src:url(/epitheta/assets/literata-greek.woff2) format('woff2');unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:Literata;font-weight:500 700;font-display:swap;src:url(/epitheta/assets/literata-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+:root{
+ color-scheme:light dark;
+ --paper:light-dark(#f6f2e8,#0d1511);
+ --card:light-dark(#fffdf8,#151f1a);
+ --field:light-dark(#fff,#1a2620);
+ --ink:light-dark(#1b2822,#e6eee9);
+ --muted:light-dark(#56655d,#a2b2a9);
+ --line:light-dark(#e2dccd,#2a3a31);
+ --accent:light-dark(#1f4d3a,#8fd3ad);
+ --on-accent:light-dark(#fff,#0b1a12);
+ --accent-soft:light-dark(#edf6f0,#1b3227);
+ --link:light-dark(#2a6a4f,#9fdcb9);
+ --hover:light-dark(#f4f9f5,#1d2c24);
+ --green:#1f4d3a;--green2:#2f6b52;--sun:#f4c95d;
+ --warn-bg:light-dark(#fff5dc,#2a2412);--warn-line:light-dark(#efd28a,#5d4b1d);
+ --shadow:light-dark(0 1px 2px rgba(30,40,30,.06),0 1px 2px rgba(0,0,0,.4)),light-dark(0 18px 40px -24px rgba(30,50,40,.4),0 18px 40px -24px rgba(0,0,0,.8));
+ --r:20px;
+ --serif:Literata,"Noto Serif",Georgia,serif;
+ --sans:Commissioner,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+ accent-color:var(--accent);
+ scrollbar-color:light-dark(#9aa79f,#4a5b51) transparent;
+}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
-a{color:var(--green2)}
-h1,h2,h3{font-family:Georgia,"Noto Serif",serif;line-height:1.2;margin:0}
-.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
-header.hero{background:radial-gradient(1200px 500px at 85% -10%,#2f6b52 0%,transparent 60%),var(--green);color:#f3efe3;padding:26px 0 70px;position:relative;overflow:hidden}
-.hero nav{display:flex;justify-content:space-between;align-items:center;font-size:15px}
-.hero nav a{color:#e9e2cf;text-decoration:none}
-.hero h1{font-size:clamp(30px,5vw,50px);margin:34px 0 14px;max-width:760px}
-.hero h1 em{font-style:normal;color:var(--sun)}
-.hero p{max-width:640px;font-size:19px;color:#dcd5c2;margin:0}
-.hero svg.board{position:absolute;right:-30px;bottom:-30px;width:300px;opacity:.16}
-main{margin-top:-44px;position:relative}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:0 10px 30px -18px rgba(30,40,30,.35);margin-bottom:22px}
-.step{display:flex;gap:12px;align-items:center;margin-bottom:16px}
-.step b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--green);display:grid;place-items:center;font:700 17px Georgia,serif}
-.step h2{font-size:24px}
-fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
-legend,.lbl{font-weight:650;font-size:15px;color:var(--muted);margin-bottom:8px;padding:0;display:block}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);font-size-adjust:from-font}
+::selection{background:light-dark(#f8dd8f,#3b6b55);color:inherit}
+a{color:var(--link);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:650;line-height:1.18;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p,li,.hint{text-wrap:pretty}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* HERO */
+header.hero{position:relative;overflow:hidden;color:#f3efe3;padding:22px 0 96px;isolation:isolate;
+ background:
+  radial-gradient(900px 420px at 88% -8%,rgba(244,201,93,.22),transparent 60%),
+  radial-gradient(700px 500px at -10% 120%,rgba(143,211,173,.18),transparent 60%),
+  linear-gradient(160deg,#1a4434 0%,#1f4d3a 45%,#173d2e 100%)}
+header.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
+ background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+ background-size:32px 32px;mask-image:linear-gradient(180deg,#000 30%,transparent 95%)}
+.hero nav{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.01em}
+.brand svg{width:34px;height:34px}
+.hero nav .links{display:flex;gap:18px}
+.hero nav .links a{color:#e3dcc8;text-decoration:none}
+.hero nav .links a:hover{color:#fff}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;margin-top:44px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(244,201,93,.14);border:1px solid rgba(244,201,93,.35);color:#f8dd8f;font-size:14px;font-weight:600}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(244,201,93,.25)}
+.hero h1{font-size:clamp(32px,5.2vw,56px);margin:18px 0 16px;color:#fff}
+.hero h1 em{font-style:italic;color:var(--sun);font-weight:600}
+.hero .lead{max-width:600px;font-size:19px;color:#d9d2bf;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.cta a{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:650;text-decoration:none;transition:transform .15s,background-color .15s}
+.cta .go{background:var(--sun);color:#1b2a22;box-shadow:0 8px 24px -10px rgba(244,201,93,.7)}
+.cta .go:hover{background:#f8d677}
+.cta .sec{color:#fff;border:1px solid rgba(255,255,255,.3)}
+.cta .sec:hover{background:rgba(255,255,255,.08)}
+@media (prefers-reduced-motion:no-preference){.cta a:hover{transform:translateY(-1px)}}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin:30px 0 0;padding:0;list-style:none}
+.stats li{display:flex;flex-direction:column;line-height:1.2}
+.stats b{font:650 28px var(--serif);color:#fff}
+.stats span{font-size:14px;color:#c9c2ae}
+.art{position:relative;height:330px}
+.art .sheet{position:absolute;inset:10px 30px 0 40px;background:#fffdf7;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);transform:rotate(3deg);padding:22px 24px;color:#2a2a2a}
+.art .sheet.back{transform:rotate(-5deg) translate(-26px,14px);background:#efe9da;opacity:.85}
+.art .stamp{position:absolute;right:6px;top:-6px;width:92px;height:92px;transform:rotate(12deg)}
+.art .pencil{position:absolute;left:0;bottom:-6px;width:200px;transform:rotate(-28deg)}
+@media (prefers-reduced-motion:no-preference){
+ .art .sheet:not(.back){animation:float 7s ease-in-out infinite}
+ @keyframes float{50%{transform:rotate(2deg) translateY(-6px)}}
+}
+
+/* STEPPER */
+.stepper{position:sticky;top:10px;z-index:5;display:flex;justify-content:center;margin:-26px 0 18px;pointer-events:none}
+.stepper ol{pointer-events:auto;display:flex;gap:4px;margin:0;padding:6px;list-style:none;border-radius:999px;background:color-mix(in oklab,var(--card) 82%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:var(--shadow)}
+.stepper a{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap}
+.stepper a:hover{background:var(--hover)}
+.stepper a b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:13px}
+
+/* CARDS */
+main{position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:var(--shadow);margin-bottom:24px}
+.step{display:flex;gap:14px;align-items:center;margin-bottom:20px}
+.step b{flex:none;width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#f8d677,#eab93f);color:#1f3a2c;display:grid;place-items:center;font:700 20px var(--serif);box-shadow:0 6px 16px -8px rgba(234,185,63,.9)}
+.step h2{font-size:clamp(22px,3vw,27px)}
+.step p{margin:2px 0 0;color:var(--muted);font-size:15px}
+fieldset{border:0;margin:0 0 20px;padding:0;min-width:0}
+legend,.lbl{font-weight:650;font-size:14.5px;color:var(--muted);margin-bottom:9px;padding:0;display:block;letter-spacing:.01em}
+.opt{font-weight:400}
+
+/* chips */
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg label{position:relative}
 .seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.seg span{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:600;transition:background .15s,border-color .15s}
-.seg.grade span{min-width:56px;text-align:center;font:700 19px Georgia,serif}
-.seg input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.seg span{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:9px 17px;border:1px solid var(--line);border-radius:999px;background:var(--field);font-weight:600;transition:background-color .15s,border-color .15s,color .15s}
+.seg label:hover span{border-color:var(--link)}
+.seg.grade span{min-width:60px;justify-content:center;font:650 20px var(--serif)}
+.seg input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .seg input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
-.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+
+/* type cards */
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .types label{position:relative;display:block}
 .types input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.types .t{display:block;height:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff}
-.types .t strong{display:block;font-size:16px}
-.types .t small{color:var(--muted);font-size:13.5px;line-height:1.4;display:block;margin-top:2px}
-.types input:checked+.t{border-color:var(--green);box-shadow:inset 0 0 0 2px var(--green);background:#f1f7f3}
+.types .t{display:grid;grid-template-columns:40px 1fr;gap:4px 12px;align-items:start;height:100%;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--field);transition:border-color .15s,background-color .15s,box-shadow .15s}
+.types .t svg{grid-row:span 2;width:40px;height:40px;padding:8px;border-radius:12px;background:var(--accent-soft);color:var(--accent);stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.types .t strong{font-size:16px;line-height:1.3}
+.types .t small{color:var(--muted);font-size:13.5px;line-height:1.4}
+.types label:hover .t{border-color:var(--link)}
+.types input:checked+.t{border-color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--accent-soft)}
+.types input:checked+.t svg{background:var(--accent);color:var(--on-accent)}
 .types input:focus-visible+.t{outline:3px solid var(--sun);outline-offset:2px}
-select,input[type=text],textarea{width:100%;font:inherit;color:inherit;padding:12px 14px;border:1px solid #d6cfbf;border-radius:12px;background:#fff}
-select:focus,input:focus,textarea:focus{outline:3px solid var(--sun2);border-color:var(--green2)}
-textarea{min-height:90px;resize:vertical}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.checks{display:flex;flex-wrap:wrap;gap:10px 22px}
-.checks label{display:flex;gap:8px;align-items:center;cursor:pointer}
-.checks input{width:19px;height:19px;accent-color:var(--green)}
-input[type=range]{width:100%;accent-color:var(--green)}
-.hint{font-size:14px;color:var(--muted);margin:6px 0 0}
-#prompt{min-height:210px;font-size:15px;line-height:1.5;background:#fbfaf6}
-.ai{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:14px}
-.ai a,.ai button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font:inherit;text-align:left;cursor:pointer}
-.ai a:hover,.ai button:hover{border-color:var(--green2);background:#f6faf7}
-.ai strong{font-size:16px}
-.ai small{color:var(--muted);font-size:13px}
+
+/* fields */
+select,input[type=text],textarea{width:100%;font:inherit;color:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--field);min-height:48px}
+select:hover,input[type=text]:hover,textarea:hover{border-color:light-dark(#c9c1ad,#3c4f44)}
+select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in oklab,var(--sun) 60%,transparent);border-color:var(--link)}
+textarea{min-height:96px;resize:vertical}
+::placeholder{color:light-dark(#8d958f,#6f7f76)}
+@supports (appearance:base-select){
+ select,select::picker(select){appearance:base-select}
+ select{display:flex;align-items:center;gap:8px;cursor:pointer}
+ select::picker-icon{color:var(--muted);transition:rotate .2s}
+ select:open::picker-icon{rotate:180deg}
+ select::picker(select){border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:6px;box-shadow:0 24px 50px -20px rgba(0,0,0,.45);max-height:min(60vh,460px);margin-block:6px}
+ select option{padding:9px 12px;border-radius:9px;font-size:15.5px;line-height:1.35}
+ select option:hover,select option:focus-visible{background:var(--hover)}
+ select option:checked{background:var(--accent-soft);font-weight:650}
+ select option::checkmark{color:var(--accent)}
+ select optgroup{font-weight:700;font-size:13px;color:var(--muted);padding:10px 12px 2px;text-transform:none}
+ select optgroup option{color:var(--ink);font-weight:400}
+}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.checks{display:flex;flex-wrap:wrap;gap:10px 24px}
+.checks label{display:flex;gap:9px;align-items:center;cursor:pointer;min-height:36px}
+.checks input{width:20px;height:20px;flex:none}
+input[type=range]{width:100%;height:28px}
+output{display:inline-grid;place-items:center;min-width:34px;padding:0 8px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.hint{font-size:14px;color:var(--muted);margin:8px 0 0}
+details.more{margin-top:16px;border:1px dashed var(--line);border-radius:14px;padding:12px 16px}
+details.more summary{cursor:pointer;font-weight:600}
+
+/* step 2 */
+.summary{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.summary li{padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:14px;font-weight:600}
+#prompt{min-height:220px;font:15px/1.55 ui-monospace,"Cascadia Code","DejaVu Sans Mono",monospace;background:light-dark(#fbfaf5,#111a15)}
+.ai{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:16px}
+.ai a,.ai button{position:relative;display:grid;grid-template-columns:40px 1fr;gap:0 12px;align-items:center;min-height:64px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--field);color:var(--ink);text-decoration:none;font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background-color .15s}
+.ai a:hover,.ai button:hover{border-color:var(--link);background:var(--hover)}
+.ai .mono{grid-row:span 2;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;font:700 16px var(--sans);color:#fff;background:var(--c,#555)}
+.ai strong{font-size:16px;line-height:1.25}
+.ai small{color:var(--muted);font-size:13px;line-height:1.35}
 .ai .main{background:var(--green);border-color:var(--green);color:#fff}
-.ai .main small{color:#d5e6dc}
-.ai .main:hover{background:var(--green2)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:0;background:var(--green);color:#fff;font:600 16px system-ui,sans-serif;cursor:pointer;text-decoration:none}
-.btn.ghost{background:#fff;color:var(--green);border:1px solid var(--green)}
-.btn:hover{filter:brightness(1.08)}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:92vw;text-align:center}
-.toast.on{opacity:1;transform:translateX(-50%)}
-.warn{background:#fff6e0;border:1px solid #f0d48c;border-radius:14px;padding:12px 14px;font-size:15px;margin-top:14px}
-#sheet{background:#fff;color:#111;border:1px solid var(--line);border-radius:6px;padding:16mm 15mm;margin-top:16px;max-width:210mm;min-height:120px;font:15.5px/1.55 "Noto Serif",Georgia,serif}
-#sheet:empty::before{content:"Εδώ θα εμφανιστεί το φύλλο σας, έτοιμο για εκτύπωση.";color:#9a9488;font-family:system-ui,sans-serif}
+.ai .main small{color:#cfe3d7}
+.ai .main:hover{background:var(--green2);border-color:var(--green2)}
+.ai .main .mono{background:var(--sun);color:#1b2a22}
+.ai .badge{position:absolute;top:-9px;right:12px;padding:2px 9px;border-radius:999px;background:var(--sun);color:#1b2a22;font-size:12px;font-weight:700}
+.ai .tag{display:inline-block;margin-left:4px;padding:0 6px;border-radius:6px;background:light-dark(#efe9da,#26332c);font-size:11.5px;font-weight:600;color:var(--muted);vertical-align:1px}
+.ai button .mono{background:light-dark(#e9e4d6,#26332c);color:var(--ink)}
+.ai button .mono svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.ai button .ok{display:none}
+.ai button[data-copied] .mono{background:var(--accent);color:var(--on-accent)}
+.ai button[data-copied] .ok{display:block}
+.ai button[data-copied] .cp{display:none}
+.warn{display:flex;gap:12px;align-items:flex-start;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:14px;padding:14px 16px;font-size:15px;margin-top:16px}
+.warn svg{flex:none;width:22px;height:22px;color:#c58a12;fill:none;stroke:currentColor;stroke-width:2;margin-top:1px}
+
+/* step 3 */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:0;background:var(--accent);color:var(--on-accent);font:650 16px var(--sans);cursor:pointer;text-decoration:none;transition:filter .15s}
+.btn:hover{filter:brightness(1.1)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.desk{margin-top:18px;padding:22px;border-radius:16px;background:light-dark(#ebe5d6,#0a100d);background-image:radial-gradient(light-dark(rgba(0,0,0,.05),rgba(255,255,255,.04)) 1px,transparent 1px);background-size:14px 14px;overflow:auto}
+#sheet{color-scheme:light;background:#fff;color:#111;border-radius:4px;padding:16mm 15mm;margin:0 auto;max-width:210mm;min-height:180px;font:15.5px/1.55 Literata,"Noto Serif",Georgia,serif;box-shadow:0 1px 2px rgba(0,0,0,.08),0 20px 40px -24px rgba(0,0,0,.45)}
+#sheet:empty{display:grid;place-items:center;text-align:center}
+#sheet:empty::before{content:"Εδώ θα εμφανιστεί το φύλλο σας, έτοιμο για εκτύπωση.";color:#9a9488;font-family:var(--sans)}
 #sheet .school{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:#444;border-bottom:1.5px solid #222;padding-bottom:6px;margin-bottom:14px}
 #sheet h1{font-size:22px;text-align:center;margin:4px 0 10px}
 #sheet h2{font-size:18px;margin:16px 0 6px}
@@ -99,37 +221,102 @@ input[type=range]{width:100%;accent-color:var(--green)}
 #sheet td,#sheet th{border:1px solid #888;padding:5px 7px;text-align:left}
 #sheet .sol{break-before:page;border-top:2px dashed #aaa;margin-top:22px;padding-top:12px;font-size:14px;color:#333}
 #sheet.nosol .sol{display:none}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.how div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
-.how h3{font-size:18px;margin-bottom:6px}
-details{border-top:1px solid var(--line);padding:12px 0}
-details summary{cursor:pointer;font-weight:650}
-footer{color:var(--muted);font-size:14px;padding:26px 0 40px;text-align:center}
-@media (max-width:680px){.hero svg.board{display:none}.types{grid-template-columns:1fr 1fr}.types .t small{display:none}.row{grid-template-columns:1fr}.card{padding:18px}#sheet{padding:18px}}
+
+/* how + faq */
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;counter-reset:h}
+.how div{background:var(--field);border:1px solid var(--line);border-radius:16px;padding:18px}
+.how h3{font-size:18px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.how h3::before{counter-increment:h;content:counter(h);display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font:700 14px var(--sans)}
+.how p{margin:0;color:var(--muted);font-size:15.5px}
+.faq details{border-top:1px solid var(--line);padding:4px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:650;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 24px/1 var(--sans);color:var(--muted);transition:rotate .2s}
+.faq details[open] summary::after{rotate:45deg}
+.faq p{margin:0 0 12px;color:var(--muted)}
+footer{color:var(--muted);font-size:14px;padding:30px 0 50px;text-align:center}
+footer a{color:var(--muted)}
+
+/* toast (popover=manual, top layer) */
+#toast{inset:auto auto 24px 50%;translate:-50% 0;margin:0;border:0;padding:13px 22px;border-radius:999px;background:light-dark(#1b2822,#e6eee9);color:light-dark(#fff,#0d1511);max-width:min(92vw,560px);text-align:center;font:500 15.5px/1.4 var(--sans);box-shadow:0 14px 40px -12px rgba(0,0,0,.5);
+ opacity:0;transition:opacity .2s,translate .2s,display .2s,overlay .2s;transition-behavior:allow-discrete}
+#toast:popover-open{opacity:1}
+@starting-style{#toast:popover-open{opacity:0}}
+@media (prefers-reduced-motion:no-preference){#toast{translate:-50% 14px}#toast:popover-open{translate:-50% 0}@starting-style{#toast:popover-open{translate:-50% 14px}}}
+
+/* reveal on scroll (decorative, progressive enhancement) */
+@media (prefers-reduced-motion:no-preference){
+ @supports ((animation-timeline:view()) and (animation-range:entry)){
+  @keyframes rise{from{opacity:0;translate:0 26px}}
+  .card,.how div{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+ }
+}
+
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.art{display:none}.hero nav .links a:not(:first-child){display:none}}
+@media (max-width:680px){
+ header.hero{padding-bottom:80px}
+ .types{grid-template-columns:1fr 1fr}.types .t{grid-template-columns:1fr}.types .t svg{grid-row:auto;width:34px;height:34px;padding:6px}.types .t small{display:none}
+ .row{grid-template-columns:1fr}.card{padding:20px 16px}#sheet{padding:18px}.desk{padding:10px}
+ .stepper a{padding:7px 10px;font-size:14px}.stepper a span{display:none}
+ .stats{gap:18px}.stats b{font-size:24px}
+}
 @media print{
  body{background:#fff}
- body>*:not(main),main>*:not(#out),#out>*:not(#sheet){display:none!important}
+ body>*:not(main),main>*:not(#out),#out>*:not(.desk),.desk>*:not(#sheet){display:none!important}
  main{margin:0}
- #out{border:0;box-shadow:none;padding:0;margin:0;background:#fff}
- #sheet{border:0;padding:0;margin:0;max-width:none}
+ #out,.desk{border:0;box-shadow:none;padding:0;margin:0;background:#fff;animation:none}
+ #sheet{border:0;padding:0;margin:0;max-width:none;box-shadow:none}
  @page{size:A4;margin:15mm}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="hero">
  <div class="wrap">
-  <nav><a href="/">← Όλες οι σελίδες</a><a href="#pos">Πώς δουλεύει</a></nav>
-  <h1>Τεστ και φύλλα εργασίας για το Δημοτικό, <em>σε ένα λεπτό</em></h1>
-  <p>Διάλεξε τάξη, μάθημα και κεφάλαιο του σχολικού βιβλίου. Ο βοηθός γράφει την εντολή και τη στέλνει στη δωρεάν τεχνητή νοημοσύνη που προτιμάς.</p>
+  <nav>
+   <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#f4c95d"/><path d="M18 44l6-22 8 14 8-14 6 22" fill="none" stroke="#1f4d3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Βοηθός Δασκάλου</a>
+   <div class="links"><a href="#pos">Πώς δουλεύει</a><a href="/">Όλες οι σελίδες</a></div>
+  </nav>
+  <div class="hero-grid">
+   <div>
+    <span class="eyebrow"><i></i>Δωρεάν · χωρίς εγγραφή · Α΄ έως ΣΤ΄</span>
+    <h1>Τεστ και φύλλα εργασίας για το Δημοτικό, <em>σε ένα λεπτό</em></h1>
+    <p class="lead">Διάλεξε τάξη, μάθημα και κεφάλαιο του σχολικού βιβλίου. Ο βοηθός γράφει την εντολή, τη στέλνει στη δωρεάν τεχνητή νοημοσύνη που προτιμάς και σου δίνει καθαρό φύλλο Α4.</p>
+    <div class="cta"><a class="go" href="#s1">Ξεκίνα τώρα <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a class="sec" href="#pos">Πώς δουλεύει</a></div>
+    <ul class="stats"><li><b>26</b><span>σχολικά βιβλία</span></li><li><b>8</b><span>είδη υλικού</span></li><li><b>9</b><span>δωρεάν AI</span></li></ul>
+   </div>
+   <div class="art" aria-hidden="true">
+    <div class="sheet back"></div>
+    <div class="sheet">
+     <svg viewBox="0 0 300 260" width="100%" height="100%">
+      <text x="150" y="24" text-anchor="middle" font-family="Literata,Georgia,serif" font-size="17" font-weight="700" fill="#1f2a24">Τεστ: Ο κόσμος γύρω μας</text>
+      <text x="0" y="52" font-family="Commissioner,sans-serif" font-size="11" fill="#555">Όνομα: ______________   Ημερομηνία: ________</text>
+      <g font-family="Commissioner,sans-serif" font-size="12" fill="#222">
+       <text x="0" y="86">1. Συμπλήρωσε τα κενά:</text>
+       <rect x="16" y="96" width="120" height="6" rx="3" fill="#e5e0d3"/><rect x="146" y="96" width="70" height="6" rx="3" fill="#e5e0d3"/>
+       <text x="0" y="130">2. Σωστό ή λάθος;</text>
+       <rect x="16" y="140" width="13" height="13" rx="3" fill="none" stroke="#1f4d3a" stroke-width="1.6"/><path d="M19 147l3 3 5-6" fill="none" stroke="#2f8a5f" stroke-width="2.2" stroke-linecap="round"/>
+       <rect x="36" y="144" width="150" height="6" rx="3" fill="#e5e0d3"/>
+       <rect x="16" y="162" width="13" height="13" rx="3" fill="none" stroke="#1f4d3a" stroke-width="1.6"/>
+       <rect x="36" y="166" width="120" height="6" rx="3" fill="#e5e0d3"/>
+       <text x="0" y="202">3. Αντιστοίχισε:</text>
+       <rect x="16" y="212" width="60" height="6" rx="3" fill="#e5e0d3"/><path d="M84 215l50 18" stroke="#c9a23b" stroke-width="1.6" stroke-dasharray="3 3"/><rect x="140" y="230" width="60" height="6" rx="3" fill="#e5e0d3"/>
+      </g>
+     </svg>
+    </div>
+    <svg class="stamp" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#c0392b" stroke-width="4" opacity=".85"/><circle cx="50" cy="50" r="36" fill="none" stroke="#c0392b" stroke-width="1.5" opacity=".7"/><text x="50" y="62" text-anchor="middle" font-family="Literata,Georgia,serif" font-size="34" font-weight="700" fill="#c0392b" opacity=".9">20</text></svg>
+    <svg class="pencil" viewBox="0 0 220 34"><rect x="30" y="6" width="150" height="22" rx="3" fill="#f4c95d"/><rect x="30" y="6" width="150" height="7" fill="#f8dd8f"/><rect x="180" y="6" width="22" height="22" rx="3" fill="#e9a3a3"/><rect x="172" y="6" width="10" height="22" fill="#b9b9b9"/><path d="M30 6L6 17l24 11z" fill="#f1dcb3"/><path d="M12 14.2L6 17l6 2.8z" fill="#333"/></svg>
+   </div>
+  </div>
  </div>
- <svg class="board" viewBox="0 0 200 200" aria-hidden="true"><rect x="20" y="30" width="160" height="110" rx="10" fill="none" stroke="#fff" stroke-width="8"/><path d="M45 70h70M45 95h100M45 120h50" stroke="#f4c95d" stroke-width="8" stroke-linecap="round"/><path d="M70 140l-20 45M130 140l20 45" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>
 </header>
+
+<nav class="stepper" aria-label="Βήματα"><ol><li><a href="#s1"><b>1</b><span>Επιλογές</span></a></li><li><a href="#s2"><b>2</b><span>Τεχνητή νοημοσύνη</span></a></li><li><a href="#s3"><b>3</b><span>Εκτύπωση</span></a></li></ol></nav>
 
 <main class="wrap">
  <section class="card" aria-labelledby="s1">
-  <div class="step"><b>1</b><h2 id="s1">Τι χρειάζεσαι;</h2></div>
+  <div class="step"><b>1</b><div><h2 id="s1">Τι χρειάζεσαι;</h2><p>Τάξη, μάθημα, κεφάλαιο και είδος υλικού.</p></div></div>
 
   <fieldset><legend>Τάξη</legend><div class="seg grade" id="grades"></div></fieldset>
   <fieldset><legend>Μάθημα</legend><div class="seg" id="subjects"></div></fieldset>
@@ -137,28 +324,28 @@ footer{color:var(--muted);font-size:14px;padding:26px 0 40px;text-align:center}
   <div class="row">
    <div id="chapBox">
     <label class="lbl" for="chapter">Κεφάλαιο του βιβλίου</label>
-    <select id="chapter"></select>
+    <select id="chapter" name="chapter"></select>
    </div>
    <div id="otherBox" hidden>
     <label class="lbl" for="otherSubj">Μάθημα και θέμα</label>
     <input type="text" id="otherSubj" placeholder="π.χ. Θρησκευτικά: τα Χριστούγεννα">
    </div>
    <div>
-    <label class="lbl" for="focus">Τι να δώσει έμφαση <span style="font-weight:400">(προαιρετικό)</span></label>
+    <label class="lbl" for="focus">Τι να δώσει έμφαση <span class="opt">(προαιρετικό)</span></label>
     <input type="text" id="focus" placeholder="π.χ. ουσιαστικά σε -ος, προπαίδεια του 7">
    </div>
   </div>
 
-  <fieldset style="margin-top:18px"><legend>Είδος υλικού</legend><div class="types" id="types"></div></fieldset>
+  <fieldset style="margin-top:22px"><legend>Είδος υλικού</legend><div class="types" id="types"></div></fieldset>
 
   <div class="row">
    <div>
-    <label class="lbl" for="count">Πλήθος ερωτήσεων: <output id="countOut">10</output></label>
+    <label class="lbl" for="count">Πλήθος ερωτήσεων: <output id="countOut" for="count">10</output></label>
     <input type="range" id="count" min="3" max="25" value="10">
    </div>
    <div>
     <label class="lbl" for="level">Δυσκολία</label>
-    <select id="level">
+    <select id="level" name="level">
      <option value="μεικτή (εύκολες, μέτριες και λίγες δύσκολες)">Μεικτή</option>
      <option value="εύκολη">Εύκολη</option>
      <option value="μέτρια">Μέτρια</option>
@@ -167,49 +354,51 @@ footer{color:var(--muted);font-size:14px;padding:26px 0 40px;text-align:center}
    </div>
   </div>
 
-  <div class="checks" style="margin-top:16px">
+  <div class="checks" style="margin-top:18px">
    <label><input type="checkbox" id="sol" checked> Λύσεις για τον δάσκαλο</label>
    <label><input type="checkbox" id="easy"> Προσαρμογή για παιδιά με μαθησιακές δυσκολίες</label>
    <label><input type="checkbox" id="fun"> Πιο παιχνιδιάρικο ύφος</label>
   </div>
 
-  <details style="margin-top:14px">
-   <summary>Έχεις δικό σου κείμενο; Επικόλλησέ το εδώ (προαιρετικό)</summary>
+  <details class="more">
+   <summary>Έχεις δικό σου κείμενο; Επικόλλησέ το εδώ <span class="opt">(προαιρετικό)</span></summary>
    <p class="hint">Π.χ. το κείμενο του μαθήματος ή τις σημειώσεις σου. Οι ερωτήσεις θα βασιστούν σε αυτό. Μην γράφετε ονόματα μαθητών.</p>
    <textarea id="text" placeholder="Επικόλληση κειμένου…"></textarea>
   </details>
  </section>
 
  <section class="card" aria-labelledby="s2">
-  <div class="step"><b>2</b><h2 id="s2">Στείλ' το στην τεχνητή νοημοσύνη</h2></div>
-  <label class="lbl" for="prompt">Η εντολή (μπορείς να την αλλάξεις)</label>
+  <div class="step"><b>2</b><div><h2 id="s2">Στείλ' το στην τεχνητή νοημοσύνη</h2><p>Η εντολή είναι έτοιμη. Διάλεξε πού θα πάει.</p></div></div>
+  <ul class="summary" id="summary" aria-label="Οι επιλογές σου"></ul>
+  <label class="lbl" for="prompt">Η εντολή <span class="opt">(μπορείς να την αλλάξεις)</span></label>
   <textarea id="prompt" spellcheck="false"></textarea>
   <div class="ai" id="ai"></div>
   <p class="hint">Στα κουμπιά με «επικόλληση», η εντολή αντιγράφεται μόνη της. Μόλις ανοίξει η σελίδα, πάτα στο κουτί και Ctrl+V (στο κινητό: παρατεταμένο πάτημα → Επικόλληση).</p>
-  <div class="warn"><strong>Πάντα έλεγχος:</strong> η τεχνητή νοημοσύνη κάνει λάθη. Διάβασε και διόρθωσε το υλικό πριν το δώσεις στα παιδιά.</div>
+  <div class="warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19z" stroke-linejoin="round"/><path d="M12 10v4M12 17.5v.01" stroke-linecap="round"/></svg><div><strong>Πάντα έλεγχος:</strong> η τεχνητή νοημοσύνη κάνει λάθη. Διάβασε και διόρθωσε το υλικό πριν το δώσεις στα παιδιά.</div></div>
  </section>
 
  <section class="card" id="out" aria-labelledby="s3">
-  <div class="step"><b>3</b><h2 id="s3">Κάν' το όμορφο φύλλο για εκτύπωση</h2></div>
+  <div class="step"><b>3</b><div><h2 id="s3">Κάν' το όμορφο φύλλο για εκτύπωση</h2><p>Επικόλλησε την απάντηση και τύπωσε ή κράτα PDF.</p></div></div>
   <label class="lbl" for="answer">Επικόλλησε εδώ την απάντηση της τεχνητής νοημοσύνης</label>
-  <textarea id="answer" placeholder="Επικόλληση απάντησης…" style="min-height:130px"></textarea>
-  <div class="row" style="margin-top:12px">
-   <div><label class="lbl" for="school">Σχολείο (προαιρετικό)</label><input type="text" id="school" placeholder="π.χ. 2ο Δημοτικό Σχολείο"></div>
+  <textarea id="answer" placeholder="Επικόλληση απάντησης…" style="min-height:140px"></textarea>
+  <div class="row" style="margin-top:14px">
+   <div><label class="lbl" for="school">Σχολείο <span class="opt">(προαιρετικό)</span></label><input type="text" id="school" placeholder="π.χ. 2ο Δημοτικό Σχολείο"></div>
    <div class="checks" style="align-items:end"><label><input type="checkbox" id="showSol"> Να τυπωθούν και οι λύσεις (σε χωριστή σελίδα)</label></div>
   </div>
   <div class="bar"><button class="btn" id="print" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Εκτύπωση ή PDF</button></div>
-  <div id="sheet" class="nosol"></div>
+  <div class="desk"><div id="sheet" class="nosol"></div></div>
  </section>
 
  <section class="card" id="pos" aria-labelledby="s4">
-  <h2 id="s4" style="font-size:26px;margin-bottom:14px">Πώς δουλεύει</h2>
+  <h2 id="s4" style="font-size:clamp(24px,3vw,30px);margin-bottom:16px">Πώς δουλεύει</h2>
   <div class="how">
    <div><h3>Η ύλη του βιβλίου</h3><p>Οι λίστες έχουν τους τίτλους των κεφαλαίων από τα σχολικά βιβλία του Δημοτικού, όπως είναι στο <a href="https://ebooks.edu.gr/" rel="noopener">ebooks.edu.gr</a> (σχολικό έτος 2026-27).</p></div>
    <div><h3>Η εντολή</h3><p>Ο βοηθός γράφει μια καθαρή, λεπτομερή εντολή: τάξη, ηλικία, είδος ασκήσεων, δυσκολία, μορφή και λύσεις.</p></div>
    <div><h3>Η τεχνητή νοημοσύνη</h3><p>Διαλέγεις όποια θέλεις. Το ChatGPT και το Duck.ai απαντούν χωρίς λογαριασμό. Εμείς δεν βλέπουμε και δεν κρατάμε τίποτα.</p></div>
    <div><h3>Το φύλλο</h3><p>Επικολλάς την απάντηση και παίρνεις καθαρό φύλλο Α4 με όνομα και ημερομηνία, έτοιμο για εκτύπωση ή PDF.</p></div>
   </div>
-  <div style="margin-top:18px">
+  <h2 style="font-size:22px;margin:30px 0 8px">Συχνές ερωτήσεις</h2>
+  <div class="faq">
    <details><summary>Κοστίζει κάτι;</summary><p>Όχι. Το εργαλείο είναι δωρεάν. Η απάντηση βγαίνει από τη δωρεάν έκδοση της τεχνητής νοημοσύνης που διαλέγετε.</p></details>
    <details><summary>Χρειάζομαι λογαριασμό;</summary><p>Όχι εδώ. Το ChatGPT και το Duck.ai απαντούν και χωρίς λογαριασμό. Άλλες υπηρεσίες ζητούν δωρεάν σύνδεση.</p></details>
    <details><summary>Είναι σωστό ό,τι γράφει η τεχνητή νοημοσύνη;</summary><p>Όχι πάντα. Η τεχνητή νοημοσύνη δεν έχει μπροστά της το βιβλίο σας και μπορεί να κάνει λάθη. Γι' αυτό η εντολή της ζητά να μην επινοεί σελίδες ή κείμενα. Διαβάστε και διορθώστε πριν μοιράσετε.</p></details>
@@ -219,11 +408,22 @@ footer{color:var(--muted);font-size:14px;padding:26px 0 40px;text-align:center}
  </section>
 </main>
 <footer>Βοηθός Δασκάλου · δωρεάν εργαλείο · <a href="/aporrito/">Απόρρητο</a> · <a href="/">Όλες οι σελίδες</a><br>Οι τίτλοι των κεφαλαίων προέρχονται από τα δημόσια ψηφιακά σχολικά βιβλία (ebooks.edu.gr). Τα κείμενα των βιβλίων δεν αναπαράγονται εδώ.</footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div role="region" aria-label="Ειδοποιήσεις"><div id="toast" popover="manual"></div></div>
+<div id="live" class="sr" aria-live="polite"></div>
 
 <script>
 const DATA=[{"g":1,"s":"Γλώσσα","src":"https://ebooks.edu.gr/ebooks/v/html/8547/1993/Glossa_A-Dimotikou_html-empl/","gr":[{"h":"","c":["1. Πού είναι ο Άρης;","2. Η παρέα","3. Μια παράσταση στην πλατεία","4. Το σύννεφο έφερε βροχή","5. Σκανταλιές","6. Το χαμένο κλειδί","7. Καράβια","8. Άνοιξη","9. Ο κόσμος των βιβλίων","10. Το κοχύλι"]}]},{"g":1,"s":"Μαθηματικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2156/Mathimatika_A-Dimotikou_html-empl/","gr":[{"h":"Ενότητα 1η","c":["1. Προσανατολισμός στο χώρο","2. Γεωμετρικά σχήματα","3. Σύγκριση και εκτίμηση ποσοτήτων","4. Oι αριθμοί από το 1 έως το 5","5. Αρίθμηση, ανάγνωση και γραφή των αριθμών (I)","6. Αρίθμηση, ανάγνωση και γραφή των αριθμών (IΙ)","7. Πρόσθεση και ανάλυση των αριθμών μέχρι το 5 (Ι)","8. Eπαναληπτικό μάθημα"]},{"h":"Ενότητα 2η","c":["9. Σύγκριση μεγεθών – Ορολογία","10. Oι αριθμοί από το 6 μέχρι το 10 (Ι)","11. Oι αριθμοί από το 6 μέχρι το 10 (ΙΙ)","12. Σύγκριση αριθμών – Τα σύμβολα =, > και <","13. Πρόσθεση και ανάλυση των αριθμών μέχρι το 5 (II)","14. Γραφή της πρόσθεσης με τη χρήση συμβόλων","15. Προβλήματα","16. Επαναληπτικό μάθημα"]},{"h":"Ενότητα 3η","c":["17. Oι αριθμοί από το 10 μέχρι το 20","18. Αθροίσματα μέχρι το 10 – Αντιμεταθετική ιδιότητα της πρόσθεσης","19. Oι τακτικοί αριθμοί – Τα διπλά αθροίσματα","20. Τα νομίσματα μέχρι το 10","21. Προσθετική ανάλυση αριθμών από το 6 μέχρι το 10","22. Προβλήματα","23. Επαναληπτικό μάθημα"]},{"h":"Ενότητα 4η","c":["25. Οι αριθμοί μέχρι το 50","26. Xάραξη γραμμών","27. Μοτίβα","28. Αφαίρεση με αφαιρετέο μικρό αριθμό","29. Διάκριση των συμβόλων (+) και (–)","30. Αφαίρεση με αφαιρετέο μεγάλο αριθμό","31. Το συμπλήρωμα","32. Eπαναληπτικό μάθημα"]},{"h":"Ενότητα 5η","c":["33. Oργάνωση συλλογών – Αριθμοί μέχρι το 50","34. Μονάδες και δεκάδες (I)","35. Αθροίσματα με πολλούς όρους","36. Kίνηση σε τετραγωνισμένο χαρτί","37. Προβλήματα","38. Επαναληπτικό μάθημα"]},{"h":"Ενότητα 6η","c":["39. Μονάδες και δεκάδες (ΙΙ)","40. Γεωμετρικά σχήματα","41. O χρόνος","42. Προσθέσεις με υπέρβαση της δεκάδας","43. Επαναληπτικό μάθημα"]},{"h":"Ενότητα 7η","c":["45. Χαράξεις, παζλ και μωσαϊκά","46. Προσθέσεις και αφαιρέσεις διψήφιων και μονοψήφιων αριθμών","47. H πρόσθεση και η αφαίρεση ως αντίστροφες πράξεις – Η υπέρβαση της δεκάδας","48. Yπολογισμοί – Επιστροφή στην πεντάδα","49. Πρόσθεση και αφαίρεση – Διψήφιοι και μονοψήφιοι αριθμοί","50. Προβλήματα","51. Επαναληπτικό μάθημα"]},{"h":"Ενότητα 8η","c":["52. Οι αριθμοί μέχρι το 70","53. Εισαγωγή στον πολλαπλασιασμό","54. Μέτρηση Μεγεθών","55. Πρόσθεση και αφαίρεση διψήφιων αριθμών (Ι)","56. Eισαγωγή στη συμμετρία","57. Επαναληπτικό μάθημα"]},{"h":"Ενότητα 9η","c":["58. Oι αριθμοί μέχρι το 100 – Χρήμα","59. Πολλαπλασιασμός και διαίρεση","60. Βάρος – Λειτουργία ζυγαριάς","61. Χαράξεις σχημάτων – Παζλ – Πλακόστρωτο","62. Προβλήματα","63. Επαναληπτικό μάθημα","Χαρτοκοπτική"]}]},{"g":2,"s":"Γλώσσα","src":"https://ebooks.edu.gr/ebooks/v/html/8547/1995/Glossa_B-Dimotikou_html-empl/","gr":[{"h":"","c":["1. Στο δρόμο για το σχολείο","2. Με το \"σεις\" και με το \"σας\"","3. Στον κόσμο των κόμικς","4. Ετοιμασίες για το ταξίδι","5. Πάμε για ψώνια;","6. Είμαστε έτοιμοι;","7. Πώς λέμε ΟΧΙ;","8. Το ταξίδι στην Χωχαρούπα","9. «Που λες, είδα…»","10. ΠΡΟΣΟΧΗ! Τι λέει εκεί;","11. Τι βιβλίο είναι αυτό;","12. Ποπό! Κόσμος που περνά!","13. Μες στο μουσείο","14. Με προσκαλούν και προσκαλώ","15. Αλληλογραφώ","16. Νιώθω","17. Εφημερίδες! Εφημερίδες!","18. Ένα βιβλίο που σε ταξιδεύει","19. Τα μάθατε τα νέα;","20. Ποιος είναι; Τι κάνει;","21. Χρήσιμες οδηγίες","22. Πώς γίνεται; Πώς παίζεται;","23. Για να γελάσουμε...","24. Να σου πω τι έμαθα;"]}]},{"g":2,"s":"Μαθηματικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2164/Mathimatika_B-Dimotikou_html-empl/","gr":[{"h":"Ενότητα 1","c":["1. Τι έμαθα στην Α' τάξη","2. Φτιάχνω αριθμούς μέχρι το 100 και τους συγκρίνω","3. Λύνω προβλήματα με ζωγραφική και παιχνίδια","4. Μετρώ με εκατοστόμετρα","5. Λύνω προβλήματα: Τα βήματα που ακολουθώ","6. Βρίσκω την αξία των ψηφίων στους διψήφιους αριθμούς","7. Βρίσκω το μισό και το ολόκληρο","8. Ανακαλύπτω τη συμμετρία γύρω μου","Επαναληπτικό: Κεφάλαια 1-8"]},{"h":"Ενότητα 2","c":["9. Βρίσκω το μισό και το διπλάσιο στους αριθμούς 0-100","10. Φτιάχνω διψήφιους αριθμούς με προϋποθέσεις","11. Γνωρίζω καλύτερα τα κέρματα του ευρώ (€)","12. Υπολογίζω τα ρέστα","13. Γνωρίζω καλύτερα τα γεωμετρικά στερεά","14. Φτιάχνω γεωμετρικά σχήματα","15. Μετρώ ευθύγραμμα τμήματα","Επαναληπτικό: Κεφάλαια 9-15"]},{"h":"Ενότητα 3","c":["16. Γνωρίζω καλύτερα τα γεωμετρικά μοτίβα","17. Υπολογίζω με πολλούς τρόπους μέχρι το 100. Εισαγωγή στην προπαίδεια","18. Φτιάχνω διψήφιους αριθμούς με πρόσθεση ίδιων ή διαφορετικών αριθμών","19. Γνωρίζω τα αριθμητικά μοτίβα. Εισαγωγή στην προπαίδεια","20. Ελέγχω, διορθώνω και συμπληρώνω προβλήματα","21. Λύνω σύνθετα προβλήματα (α)","22. Αναλύω αριθμούς μέχρι το 100. Εισαγωγή στην προπαίδεια","23. Υπολογίζω με πολλούς τρόπους: Το συμπλήρωμα του 100","Επαναληπτικό: Κεφάλαια 16-23"]},{"h":"Ενότητα 4","c":["24. Βρίσκω την προπαίδεια του 10 και του 5","25. Βρίσκω την προπαίδεια του 2 και του 4","26. Βρίσκω την προπαίδεια του 8","27. Βρίσκω την προπαίδεια του 7","28. Βρίσκω την προπαίδεια του 3 και του 6","Επαναληπτικό: Κεφάλαια 24-28"]},{"h":"Ενότητα 5","c":["29. Βρίσκω την προπαίδεια του 9 και του 11","30, Μοιράζομαι δίκαια με τους φίλους μου","31. Καλύπτω επιφάνειες","32. Μετρώ το χρόνο που πέρασε","33. Γνωρίζω καλύτερα τις μονάδες μέτρησης χρόνου","Επαναληπτικό: Κεφάλαια 29-33"]},{"h":"Ενότητα 6","c":["34. Υπολογίζω ένα αποτέλεσμα κάνοντας κάθετη πρόσθεση με κρατούμενο","35. Υπολογίζω ένα αποτέλεσμα κάνοντας κάθετη αφαίρεση με δανεικό (α)","36. Υπολογίζω ένα αποτέλεσμα και ελέγχω με κάθετη αφαίρεση με δανεικό (β)","37. Λύνω σύνθετα προβλήματα (β)","38. Μετρώ το βάρος (α)","39. Μετρώ το βάρος: Το κιλό και το γραμμάριο (β)","40. Γνωρίζω τα χαρτονομίσματα των 5, 10, 20, 50 και 100 ευρώ","Επαναληπτικό: Κεφάλαια 34-40"]},{"h":"Ενότητα 7","c":["41. Γνωρίζω τους αριθμούς μέχρι το 1000","42. Γνωρίζω το μέτρο","43. Φτιάχνω τριψήφιους αριθμούς και τους συγκρίνω","44. Λύνω προβλήματα με μεγάλους αριθμούς","Επαναληπτικό: Κεφάλαια 41-44"]},{"h":"Ενότητα 8","c":["45. Λύνω σύνθετα προβλήματα (γ)","46. Λύνω προβλήματα: Στρατηγικές νοερών υπολογισμών (α)","47. Διαβάζω το ρολόι: Η ώρα \"ακριβώς\"","48. Διαβάζω το ρολόι: Η ώρα \"και μισή\"","49. Λύνω σύνθετα προβλήματα (δ). Η εκτίμηση στους υπολογισμούς","50. Λύνω προβλήματα: Στρατηγικές νοερών υπολογισμών (β)","Επαναληπτικό: Κεφάλαια 45-50"]},{"h":"Ενότητα 9","c":["51. Αναγνωρίζω τις κάθετες ευθείες","52. Αναγνωρίζω τις παράλληλες ευθείες","53. Λύνω και φτιάχνω σύνθετα προβλήματα (ε)","54. Αναγνωρίζω τους τετραψήφιους αριθμούς","Επαναληπτικό: Κεφάλαια 51-54"]}]},{"g":3,"s":"Γλώσσα","src":"https://ebooks.edu.gr/ebooks/v/html/8547/1997/Glossa_G-Dimotikou_html-empl/","gr":[{"h":"","c":["1. Πάλι μαζί!","2. Στο σπίτι και στη γειτονιά","3. Στη γη και στη θάλασσα","4. Ο κόσμος γύρω μας","5. Η πατρίδα μας γιορτάζει","6. Η γραμματική μου","7. Πολιτείες ντυμένες στα λευκά","8. Ιστορίες του χειμώνα","9. Έλα στην παρέα μας!","10. Άνθρωποι και μηχανές","11. Γιορτάζω και θυμάμαι","12. Η γραμματική μου","13. Ο εγωιστής Γίγαντας (συνέχεια)","14. Ήτανε μια φορά…","15. Του κόσμου το ψωμί","16. Όλοι μια αγκαλιά","17. Γιορτή και ξενοιασιά","18. Η γραμματική μου"]}]},{"g":3,"s":"Μαθηματικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2170/Mathimatika_G-Dimotikou_html-empl/","gr":[{"h":"Ενότητα 1η: Αριθμοί μέχρι το 1.000 - Οι τέσσερις πράξεις - Γεωμετρικά σχήματα","c":["1. Αριθμοί μέχρι το 1.000","2. Προσθέσεις διψήφιων και τριψήφιων αριθμών","3. Γεωμετρικά σχήματα και στερεά σώματα","4. Πολλαπλασιασμός, προπαίδεια (Ι)","5. Πολλαπλασιασμός, προπαίδεια (ΙI)","6. Πολλαπλασιασμός και διαίρεση","7. Επαναληπτικό μάθημα"]},{"h":"Ενότητα 2η: Μετρήσεις μήκους - Πράξεις αφαίρεσης και πολλαπλασιασμού - Στερεά σώματα","c":["8. Μέτρηση μηκών με εκατοστά και χιλιοστά","9. Στερεά σώματα - Αναπτύγματα","10. Αφαιρέσεις διψήφιων και τριψήφιων αριθμών","11. Πολλαπλασιασμός διψήφιου με μονοψήφιο αριθμό","12. Προβλήματα","13. Επαναληπτικό μάθημα"]},{"h":"Ενότητα 3η: Αριθμοί μέχρι το 3.000 - Οι τέσσερις πράξεις - Χαράξεις, ορθές γωνίες","c":["14. Αριθμοί μέχρι το 3.000","15. Προσθέσεις και αφαιρέσειςτριψήφιων αριθμών","16. Χαράξεις με διαβήτη και χάρακα.Ορθές γωνίες.","17. Πολλαπλασιασμοί","18. Διαιρέσεις","19. Προβλήματα","20. Επαναληπτικό μάθημα"]},{"h":"Ενότητα 4η: Εισαγωγή στα απλά κλάσματα","c":["22. Εισαγωγή στα κλάσματα","23. Οι κλασματικές μονάδες","24. Οι κλασματικές μονάδεςκαι οι απλοί κλασματικοί αριθμοί","25. Ισοδύναμα κλάσματα","26. Επαναληπτικό μάθημα"]},{"h":"Ενότητα 5η: Προσθέσεις και αφαιρέσεις.Αλγόριθμος του πολλαπλασιασμού","c":["27. Προσθέσεις και αφαιρέσεις με τετραψήφιους αριθμούς","28. Προς τον πολλλαπλασιασμό (Ι)","29. Προς τον πολλλαπλασιασμό (ΙΙ)","30. Ο αλγόριθμος του πολλαπλασιασμού","31. Προβλήματα","32. Επαναληπτικό μάθημα"]},{"h":"Ενότητα 6η: Εισαγωγή στους δεκαδικούς αριθμούς","c":["33. Πολλαπλασιασμός και διαίρεση με το 10, το 100 και το 1.000","34. Δεκαδικά κλάσματα","35. Δεκαδικά κλάσματα και δεκαδικοί αριθμοί","36. Δεκαδικοί αριθμοί","37. Πρόσθεση και αφαίρεση με δεκαδικούς αριθμούς","38. Επαναληπτικό μάθημα"]},{"h":"Ενότητα 7η: Αριθμοί μέχρι το 7.000 - Μέτρηση Μάζας - Πάζλ,πλακόστρωτα,μωσαικά,συμμετρία","c":["40. Αριθμοί μέχρι το 7.000","41. Μέτρηση μάζας","42. Παζλ, πλακόστρωτα και μωσαϊκά","43. Η συμμετρία","44. Προβλήματα","45. Επαναληπτικό μάθημα"]},{"h":"Ενότητα 8η: Πολλαπλασιασμοί και διαιρέσεις - Μοτίβα - Μέτρηση χρόνου και επιφάνειας","c":["46. Πολλαπλασιασμοί","47. Διαιρέσεις","48. Μοτίβα","49. Μέτρηση του χρόνου","50. Μέτρηση της επιφάνειας","51. Προβλήματα","52. Επαναληπτικό μάθημα"]},{"h":"Ενότητα 9η: Αριθμοί μέχρι τα 10.000- Κλάσματα και δεκαδικοί - Πράξεις-Γεωμετρία","c":["53. Αριθμοί μέχρι το 10.000","54. Επαναληπτικό μάθημα στη γεωμετρία","55. Διαιρέσεις (Ι)","56. Διαιρέσεις (ΙΙ)","57. Κλάσματα και δεκαδικοί","58. Προβλήματα","59. Επαναληπτικό μάθημα"]}]},{"g":3,"s":"Μελέτη Περιβάλλοντος","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2260/Meleti-Perivallontos_G-Dimotikou_html-empl/","gr":[{"h":"ΕΝΟΤΗΤΑ 1: Zούμε μαζί","c":["Κεφάλαιο 1. Ζούμε μαζί και συνεργαζόμαστε Χρειαζόμαστε ο ένας τον άλλον","Κεφάλαιο 2. Για να ζούμε μαζί, χρειαζόμαστε κανόνες","Κεφάλαιο 3. Ενδιαφερόμαστε για την κοινοτητα","Κεφάλαιο 4. Ενημερωνόμαστε: ποιοι αποφασίζουν και τι αποφασίζουν","Κεφάλαιο 5. Εκλογές στο δήμο"]},{"h":"ΕΝΟΤΗΤΑ 2 : Ο Τόπος μας","c":["Κεφάλαιο 1. Ένας τόπος με χίλια πρόσωπα","Κεφάλαιο 2. Χωριά και πόλεις του τόπου μας","Κεφάλαιο 3. Δημιουργήματα της φύσης και έργα του ανθρώπου","Κεφάλαιο 4. Ενδιαφερόμαστε για το περιβάλλον","Κεφάλαιο 5. Ο χάρτης μια εικόνα του τόπου μας","Κεφάλαιο 6. Ένας χάρτης μας πληροφορεί (α)","Κεφάλαιο 7. Ένας χάρτης μας πληροφορεί (β)"]},{"h":"ΕΝΟΤΗΤΑ 3 : Μέσα συγκοινωνίας και μεταφοράς","c":["Κεφάλαιο 1. Τρένα, αυτοκίνητα, πλοία, αεροπλάνα","Κεφάλαιο 2. Τα μέσα συγκοινωνίας και μεταφοράς στη ζωή","Κεφάλαιο 3. Κυκλοφορούμε με ασφάλεια"]},{"h":"ΕΝΟΤΗΤΑ 4 : Φυτά και ζώα του τόπου μας","c":["Κεφάλαιο 1. Φυτά του τόπου μας (α)","Κεφάλαιο 2. Φυτά του τόπου μας (β)","Κεφάλαιο 3. Ο βλαστός, τα φύλλα και οι ρίζες των φυτών","Κεφάλαιο 4. Κατηγορίες φυτών","Κεφάλαιο 5. Τα φυτά και το περιβάλλον τους","Κεφάλαιο 6. Κατοικίδια ζώα","Κεφάλαιο 7. Αγρίμια και πουλιά του βουνού και του δάσους","Κεφάλαιο 8. Ζώα της θάλασσας","Κεφάλαιο 9. Ζώα του γλυκού νερού","Κεφάλαιο 10. Ένα ζωάκι γεννιέται"]},{"h":"ΕΝΟΤΗΤΑ 5 : Τροφή και ενέργεια","c":["Κεφάλαιο 1. Από πού παίρνουμε ενέργεια;","Κεφάλαιο 2. Ενέργεια, τροφή, ζωή"]},{"h":"ΕΝΟΤΗΤΑ 6 : Τι χρειαζόμαστε για να ζήσουμε","c":["Κεφάλαιο 1. Άνθρωποι και ανάγκες","Κεφάλαιο 2. Είμαστε παιδιά και έχουμε δικαιώματα","Κεφάλαιο 3. Άντρες και γυναίκες ίσοι στη ζωή και στην εργασία","Κεφάλαιο 4. Χρειαζόμαστε όλα αυτά που αγοράζουμε;","Κεφάλαιο 5. Διαφημίσεις παντού!!!","Κεφάλαιο 6. Οι συσκευασίες μας πληροφορούν"]},{"h":"ΕΝΟΤΗΤΑ 7 : Ο Πολιτισμός μας","c":["Κεφάλαιο 1. Ο πολιτισμός των αρχαίων Ελλήνων","Κεφάλαιο 2. Η παράσταση αρχίζει!","Κεφάλαιο 3. «Μαλαματένιος αργαλειός κι ελεφαντένιο χτένι…»","Κεφάλαιο 4. Ο πολιτισμός σε κάθε βήμα","Κεφάλαιο 5. Νους και Σώμα"]},{"h":"ΕΝΟΤΗΤΑ 8 : Επικοινωνούμε και ενημερωνόμαστε","c":["Κεφάλαιο 1. Επικοινωνούμε και ενημερωνόμαστε","Κεφάλαιο 2. Ξεπερνούμε τις δυσκολίες στην επικοινωνία","Κεφάλαιο 3. Ενημέρωση με χίλιους τρόπους ;","Κεφάλαιο 4. Μπροστά στην τηλεόραση…","Κεφάλαιο 5. Οι εφημερίδες και τα περιοδικά μάς ενημερώνουν…"]}]},{"g":3,"s":"Ιστορία","src":"https://ebooks.edu.gr/ebooks/v/html/8547/1999/Istoria_G-Dimotikou/","gr":[{"h":"Η μυθολογία","c":["1. Η ΔΗΜΙΟΥΡΓΙΑ ΤΟΥ ΚΟΣΜΟΥ","2. Ο ΗΡΑΚΛΗΣ","3. Ο ΘΗΣΕΑΣ","4. Η ΑΡΓΟΝΑΥΤΙΚΗ ΕΚΣΤΡΑΤΕΙΑ","5. Ο ΤΡΩΙΚΟΣ ΠΟΛΕΜΟΣ","6. ΟΙ ΠΕΡΙΠΕΤΕΙΕΣ ΤΟΥ ΟΔΥΣΣΕΑ"]},{"h":"Προ-ιστορία","c":["7. Η ΕΠΟΧΗ ΤΟΥ ΛΙΘΟΥ","8. Ο ΚΥΚΛΑΔΙΚΟΣ ΠΟΛΙΤΙΣΜΟΣ","9. Ο ΜΙΝΩΙΚΟΣ ΠΟΛΙΤΙΣΜΟΣ","10. Ο ΜΥΚΗΝΑΪΚΟΣ ΠΟΛΙΤΙΣΜΟΣ"]}]},{"g":3,"s":"Αγγλικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2276/Agglika_G-Dimotikou-Magic-Book-2_html-empl/","gr":[{"h":"","c":["Unit 1: Kelly","Unit 2: Captain Cook","Unit 3: The ant and the cricket","Unit 4: The weasel and the mole","Unit 5: The animal school","Unit 6: The emperor's new clothes","Unit 7: Arthur and his family","Unit 8: Daedalus and Icarus","Unit 9: Planet Recyclon","Unit 10: The magic island"]}]},{"g":4,"s":"Γλώσσα","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2192/Glossa_D-Dimotikou_html-empl/","gr":[{"h":"","c":["1η Ενότητα: Ένα ακόμα σκαλί...","2η Ενότητα: Pώτα το νερό. . . τι τρέχει","3η Ενότητα: To σχολείο γιορτάζει την ελευθερία και τη δημοκρατία","4η Ενότητα: Eμένα με νοιάζει","5η Ενότητα: Aσφαλώς. . . κυκλοφορώ","6η Ενότητα: Ιστορίες παιδιών","7η Ενότητα: Η ελιά","8η Ενότητα: Χριστός γεννάται","9η Ενότητα: Η παράσταση αρχίζει ...","10η Ενότητα: Λέξεις φτερουγίζουν πέρα, ταξιδεύουν στον αγέρα","11η Ενότητα: Γελάσαμε με την ψυχή μας","12η Ενότητα: Χαίρε, ω χαίρε, Ελευθεριά!","13η Ενότητα: Όλοι διαφορετικοί, όλοι ίδιοι","14η Ενότητα: Το ανθρώπινο θαύμα","15η Ενότητα: Χριστός Ανέστη!","16η Ενότητα: Tαξίδια στην Ελλάδα","Γραμματική α΄, β΄, γ΄ τεύχους"]}]},{"g":4,"s":"Μαθηματικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2176/Mathimatika_D-Dimotikou_html-empl/","gr":[{"h":"Α' Περίοδος","c":["1. Θυμάμαι ό,τι έμαθα από τη Γ' τάξη","2. Διαχειρίζομαι αριθμούς ως το 10.000","3. Γνωρίζω τους αριθμούς ως το 20.000","4. Αναλύω και συγκρίνω αριθμούς ως το 20.000","5. Μαθαίνω για τα πολύγωνα","6. Οργάνωση δεδομένων και πληροφοριών","7. Αξιολογώ και οργανώνω πληροφορίες","8. Προσθέτω και αφαιρώ","9. Πολλαπλασιάζω με διάφορους τρόπους","10. Επιλύω προβλήματα","11. Πολλαπλασιάζω και διαιρώ","12. Διαιρώ με διάφορους τρόπους","13. Τέλεια και ατελής διαίρεση","14. Διαχειρίζομαι προβλήματα","15. Θυμάμαι τους δεκαδικούς αριθμούς","16. Νομίσματα και δεκαδικοί αριθμοί","17. Μετρώ και εκφράζω το μήκος","18. Μετρώ το βάρος","19. Προσθέτω και αφαιρώ δεκαδικούς αριθμούς (1)","20. Προσθέτω και αφαιρώ δεκαδικούς αριθμούς (2)"]},{"h":"B' Περίοδος","c":["21. Γνωρίζω καλύτερα τους δεκαδικούς","22. Διαχειρίζομαι δεκαδικούς αριθμούς","23. Υπολογίζω με συμμιγείς και δεκαδικούς","24. Διαιρώ με 10, 100, 1000","25. Επιλύω προβλήματα","26. Διαχειρίζομαι δεκαδικούς αριθμούς","27. Γνωρίζω τις παράλληλες και τις τεμνόμενες ευθείες","28. Σχεδιάζω κάθετες μεταξύ τους ευθείες","29. Σχεδιάζω παράλληλες μεταξύ τους ευθείες","30. Διακρίνω το περίγραμμα από την επιφάνεια","31. Μετρώ την επιφάνεια, βρίσκω το εμβαδόν","32. Μαθαίνω για τα παραλληλόγραμμα","33. Υπολογίζω περιμέτρους και εμβαδά","34. Επεξεργάζομαι συμμετρικά σχήματα","35. Διαχειρίζομαι αριθμούς ως το 20.000","36. Γνωρίζω τους αριθμούς ως το 100.000","37. Γνωρίζω τους αριθμούς ως το 200.000","38. Διαχειρίζομαι προβλήματα","39. Εκτιμώ και υπολογίζω με το νου","40. Πολλαπλασιάζω και διαιρώ"]},{"h":"Γ' Περίοδος","c":["41. Πολλαπλασιάζω με τριψήφιο πολλαπλασιαστή","42. Διαιρώ με διψήφιο διαιρέτη","43. Αντίστροφα προβλήματα","44. Μαθαίνω για την αναγωγή στη μονάδα","45. Διαχειρίζομαι σύνθετα προβλήματα","46. Διατυπώνω και επιλύω προβλήματα","47. Γνωρίζω τους αριθμούς ως το 1.000.000","48. Διαχειρίζομαι αριθμούς ως το 1.000.000","49. Διαχειρίζομαι προβλήματα με μεγάλους αριθμούς","50. Μετρώ το χρόνο (1)","51. Μετρώ το χρόνο (2)","52 Μαθαίνω για τα στερεά σώματα","53. Κατασκευάζω στερεά","54. Μαθαίνω για τη χωρητικότητα","55. Μοτίβα","56. Διαχειρίζομαι πληροφορίες","Γλωσσάρι"]}]},{"g":4,"s":"Μελέτη Περιβάλλοντος","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2280/Meleti-Perivallontos_D-Dimotikou_html-empl/","gr":[{"h":"Ενότητα 1 : Ελλάδα η χώρα μας (Τόπος)","c":["1. Πρώτη γνωριμία με την Ελλάδα","2. Γνωρίζουμε καλύτερα τα γεωγραφικά διαμερίσματα της Eλλάδας","3. Το γεωγραφικό διαμέρισμα όπου ζούμε","4. Πολιτικός χάρτης της Eλλάδας: Mια άλλη ματιά στα γεωγραφικά διαμερίσματα","5. O τόπος μας: Tα φυσικά χαρακτηριστικά του","6. O τόπος μας: O τρόπος ζωής άλλοτε και τώρα","7. O τόπος μας: Mέρη με ιστορία","8. Σημαντικά έργα","9. Πώς κατασκευάζεται ένα έργο","10. Πώς ένα σημαντικό έργο αλλάζει τη ζωή μας;"]},{"h":"Ενότητα 2 : O πολιτισμός των Ελλήνων και των άλλων λαών (Πολιτισμός)","c":["1. O πολιτισμός των Eλλήνων","2. H παράδοσή μας: Όσα «έφτασαν» σε μας από παλιά","3. Ένας διάλογος με τον πολιτισμό","4. Θρησκευτικά μνημεία στον τόπο μας","5. Aπό πολιτισμό σε πολιτισμό","6. Aθλητισμός και πολιτισμός"]},{"h":"Ενότητα 3 : Η φύση είναι το σπίτι μας (Φυσικό Περιβάλλον και Προστασία)","c":["1. Oικοσυστήματα της Eλλάδας","2. Oικοσυστήματα του τόπου μας","3. Σπονδυλωτά και ασπόνδυλα ζώα","4. Διαδρομές της γύρης, ταξίδια των σπόρων. O πολλαπλασιασμός των φυτών","5. Eμείς και το περιβάλλον σήμερα","6. H ρύπανση του αέρα","7. Aπορρίμματα: υπάρχουν λύσεις!","8. Tο νερό, πολύτιμες σταγόνες","9. Θέλουμε καθαρές θάλασσες και ακτές!","10. Tα δάση εκπέμπουν σήμα κινδύνου","11. Tο πράσινο στις πόλεις","12. Zώα που κινδυνεύουν να εξαφανιστούν"]},{"h":"Ενότητα 4 : Επαγγέλματα και προϊόντα στον τόπο μας (Οικονομία και Επαγγέλματα)","c":["1. Eργαζόμαστε όλοι!","2. Eπαγγέλματα της στεριάς και της θάλασσας","3. Bιομηχανία και επαγγέλματα","4. Eπαγγέλματα που προσφέρουν υπηρεσίες","5. Πολλά επαγγέλματα, ένα προϊόν"]},{"h":"Ενότητα 5 : Γνωρίζουμε και προσέχουμε το σώμα μας (Άτομο-Άνθρωπος)","c":["1. Tο σώμα μας","2. Φροντίζω το σώμα μου"]},{"h":"Ενότητα 6 : Μελετάμε το φυσικό κόσμο (Φυσικές Επιστήμες)","c":["1. Aναμειγνύουμε υλικά","2. Πώς διαχωρίζουμε το μείγματα;","3. Πώς μετράμε τη θερμοκρασία των σωμάτων;","4. Πού υπάρχει αέρας;","5. Πάγος, νερό, υδρατμοί: Tι μένει ίδιο, τι αλλάζει;","6. Tο φως ταξιδεύει... και «συναντά» σώματα"]},{"h":"Ενότητα 7 : Οι άνθρωποι επικοινωνούμε και ενημερωνόμαστε (Επικοινωνία και Ενημέρωση)","c":["1. Διαφορετικοί λαοί, διαφορετικές γλώσσες","2. Διαβάζουμε εφημερίδες, περιοδικά και βιβλία","3. Aκούμε ραδιόφωνο, παρακολουθούμε τηλεόραση","4. Nέοι «δρόμοι» επικοινωνίας και ενημέρωσης","5. Eνημερωνόμαστε με πολλούς τρόπους","6. Γινόμαστε μικροί ερευνητές"]}]},{"g":4,"s":"Ιστορία","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2174/Istoria_D-Dimotikou_html-empl/","gr":[{"h":"ΓΕΩΜΕΤΡΙΚΑ ΧΡΟΝΙΑ","c":["1. Η κάθοδος των Δωριέων","2. Oι Έλληνες δημιουργούν αποικίες","3. Η ποίηση και η θρησκεία των Ελλήνων","4. Η τέχνη και η γραφή"]},{"h":"ΑΡΧΑΪΚΑ ΧΡΟΝΙΑ","c":["5. Νέες αποικίες των ελλήνων","6. Τα Πολιτεύματα στην αρχαϊκή Ελλάδα","7. Oι δεσμοί που ένωναν τους Έλληνες","8. Η τέχνη της αρχαϊκής εποχής","9. Τα γράμματα","10. Σπάρτη: Η κοινωνία και το πολίτευμα","11. Σπάρτη: Η ζωή στην Πόλη","12. Το παλιό πολίτευμα της Αθήνας","13. Oι νόμοι του Σόλωνα. O Πεισίστρατος γίνεται τύραννος","14. O Κλεισθένης θεμελιώνει τη δημοκρατία"]},{"h":"ΚΛΑΣΙΚΑ ΧΡΟΝΙΑ","c":["15. Νέες αποικίες των ελλήνων","16. O περσικός κίνδυνος","17. Η μάχη των Θερμοπυλών","18. Η ναυμαχία της Σαλαμίνας","19. Η μάχη των Πλαταιών και η ναυμαχία της Μυκάλης","20. Η Αθήνα γίνεται η πιο ισχυρή πόλη","21. Το πολίτευμα και η κοινωνία της Αθήνας στα χρόνια του Περικλή","22. Η καθημερινή ζωή και η εκπαίδευση των Αθηναίων","23. O «χρυσός αιώνας» της τέχνης","24. Η Αθήνα γίνεται «σχολείο της Ελλάδας»","25. Αιτίες και αφορμές του πολέμου","26. Oι κυριότερες φάσεις του πολέμου","27. Η ηγεμονία της Σπάρτης","28. Η Θήβα και η βοιωτική συμμαχία","29. Η ηγεμονία της Θήβας","30. Η Μακεδονία, μια νέα ελληνική δύναμη","31. O Μ. Αλέξανδρος καταλαμβάνει τη Μ. Ασία και την Αίγυπτο","32. Η πορεία προς την Ινδία. Το τέλος της εκστρατείας","33. O θάνατος του Μ. Αλεξάνδρου"]},{"h":"ΕΛΛΗΝΙΣΤΙΚΑ ΧΡΟΝΙΑ","c":["34. Η αυτοκρατορία του Μ. Αλεξάνδρου χωρίζεται","35. O Πύρρος, ο βασιλιάς της Ηπείρου","36. Η καθημερινή ζωή στα ελληνιστικά χρόνια","37. Oι τέχνες και τα γράμματα στα ελληνιστικά χρόνια","38. Το ρωμαϊκό κράτος","39. Η Καρχηδόνα συγκρούεται με τη Ρώμη","40. Η υποταγή του ελληνικού κόσμου","ΘΕΜΑΤΑ ΑΠΟ ΤΗΝ ΑΡΧΑΙΑ ΙΣΤΟΡΙΑ","41α. Μια παράσταση αρχαίου θεάτρου","41β. Η γλώσσα που μιλάω","42. Μια μέρα στην αρχαία Oλυμπία","ΘΕΜΑΤΑ ΤΟΠΙΚΗΣ ΙΣΤΟΡΙΑΣ","43. Η ιστορία του τόπου μου"]}]},{"g":4,"s":"Αγγλικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2266/Agglika_D-Dimotikou_html-empl/","gr":[{"h":"Unit 1: BACK TO SCHOOL","c":["Lesson 1: A new student in class","Lesson 2: My timetable","Lesson 3: This is my school !"]},{"h":"Unit 2: WHAT'S YOUR FAVOURITE HOBBY OR SPORT?","c":["Lesson 1: My favourite sport","Lesson 2: Have you got a hobby?","Lesson 3: The Olympic Games"]},{"h":"Unit 3: THIS IS WHERE I LIVE","c":["Lesson 1: My country","Lesson 2: My city","Lesson 3: Let's talk about Greece"]},{"h":"Unit 4: TIME","c":["Lesson 1: Happy Birthday!","Lesson 2: What's the weather like?","Lesson 3: Weather around the world"]},{"h":"Unit 5: HABITS AND CUSTOMS","c":["Lesson 1: It's only a dream !","Lesson 2: British customs","Lesson 3: Finding out about habits and customs"]},{"h":"Unit 6: Animals","c":["Lesson 1: My pet","Lesson 2: A visit to the Sea Turtle Rescue Centre","Lesson 3: Animals in danger"]},{"h":"Unit 7: WHAT ARE YOU DOING?","c":["Lesson 1: Helping around the house","Lesson 2: What do you do?","Lesson 3: Tell me about your job"]},{"h":"Unit 8: AROUND THE CITY","c":["Lesson 1: At the park","Lesson 2: A traffic warden visits our school","Lesson 3: Walking in the street"]},{"h":"Unit 9: THE SCHOOL PARTY","c":["Lesson 1: At the supermarket","Lesson 2: Let's make some sandwiches","Lesson 3: Recipes from around the world"]},{"h":"Unit 10: ENJOY YOUR HOLIDAYS!","c":["Lesson 1: Our yearbook","Lesson 2: \"Dairy the fairy\"","Lesson 3: Your yearbook","Appendix I: Work at your own pace","Appendix II: My grammar corner","Appendix III: Glossary","Appendix IV: Maps","Appendix V: Acknowledgements"]}]},{"g":5,"s":"Γλώσσα","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2001/Glossa_E-Dimotikou_html-empl/","gr":[{"h":"","c":["Ενότητα 1: Ο φίλος μας το περιβάλλον","Ενότητα 2: Η ζωή στην πόλη","Ενότητα 3: 28η Οκτωβρίου","Ενότητα 4: Τα ζώα που ζουν κοντά μας","Ενότητα 5: 17η Νοέμβρη","Ενότητα 6: Οι φίλοι μας, οι φίλες μας","Ενότητα 7: Μουσική","Ενότητα 8: Χριστούγεννα","Ενότητα 9: Βιβλία - Βιβλιοθήκες","Ενότητα 10: Μυστήρια - επιστημονική φαντασία","Ενότητα 11: Παιχνίδια, παιχνίδια, παιχνίδια","Ενότητα 12: 25η Μαρτίου","Ενότητα 13: Κατασκευές","Ενότητα 14: Πάσχα","Ενότητα 15: Τηλεόραση","Ενότητα 16: Αθλήματα - σπορ","Ενότητα 17: Ταξίδια στο διάστημα"]}]},{"g":5,"s":"Μαθηματικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2282/Mathimatika_E-Dimotikou_html-empl/","gr":[{"h":"Ενότητα 1","c":["1. 1 Υπενθύμιση - Α΄ μέρος","1. 2 Υπενθύμιση - B΄ μέρος","1. 3 Πώς λύνουμε ένα πρόβλημα","1. 4 Οι φυσικοί αριθμοί","1. 5 Αξία θέσης ψηφίου στους φυσικούς αριθμούς","1. 6 Σύγκριση και διάταξη στους φυσικούς αριθμούς","1. 7 Στρογγυλοποίηση στους φυσικούς αριθμούς","Επαναληπτικό 1"]},{"h":"Ενότητα 2","c":["2. 8 Η πρόσθεση και η αφαίρεση στους φυσικούς αριθμούς","2. 9 Ο πολλαπλασιασμός στους φυσικούς αριθμούς","2. 10 Πολλαπλάσια και διαιρέτες","2. 11 Κριτήρια διαιρετότητας","2. 12 Η διαίρεση στους φυσικούς αριθμούς","Επαναληπτικό 2"]},{"h":"Ενότητα 3","c":["3. 13 Οι κλασματικοί αριθμοί","3. 14 Κλάσματα μεγαλύτερα της ακέραιης μονάδας","3. 15 Το κλάσμα ως πηλίκο διαίρεσης","3. 16 Ισοδυναμία κλασμάτων – Απλοποίηση κλασμάτων","3. 17 Σύγκριση και διάταξη κλασμάτων","3. 18 Πρόσθεση και αφαίρεση κλασμάτων","3. 19 Πολλαπλασιασμός φυσικού αριθμού ή κλάσματος με κλάσμα – Αντίστροφοι αριθμοί","3. 20 Διαίρεση κλασμάτων","3. 21 Αναγωγή στην κλασματική μονάδα","Επαναληπτικό 3"]},{"h":"Ενότητα 4","c":["4. 22 Συλλογή, οργάνωση και αναπαράσταση δεδομένων","4. 23 Χαρακτηριστικές τιμές δεδομένων – Mέση τιμή","4. 24 Πιθανότητες","Επαναληπτικό 4"]},{"h":"Ενότητα 5","c":["5. 25 Δεκαδικά κλάσματα – Δεκαδικοί αριθμοί","5. 26 Διάταξη δεκαδικών αριθμών – Αξία θέσης ψηφίου στους δεκαδικούς","5. 27 Η στρογγυλοποίηση στους δεκαδικούς αριθμούς","5. 28 Πρόσθεση και αφαίρεση με δεκαδικούς αριθμούς","5. 29 Ο πολλαπλασιασμός στους δεκαδικούς αριθμούς","5. 30 Η διαίρεση στους δεκαδικούς αριθμούς","5. 31 Η έννοια του ποσοστού","5. 32 Διαφορετικές εκφράσεις των αριθμών","Επαναληπτικό 5"]},{"h":"Ενότητα 6","c":["6. 33 Οι αρνητικοί αριθμοί","6. 34 Γεωμετρικά και αριθμητικά μοτίβα","6. 35 Ισότητες και ανισότητες","Επαναληπτικό 6"]},{"h":"Ενότητα 7","c":["7. 36 Mετράω και σχεδιάζω σε κλίμακες","7. 37 Προσανατολισμός στον χώρο","7. 38 Είδη γωνιών","7. 39 Μέτρηση γωνιών","7. 40 Είδη τριγώνων ως προς τις γωνίες","7. 41 Eίδη τριγώνων ως προς τις πλευρές","7. 42 Καθετότητα - Ύψη τριγώνου","7. 43 Συμμετρία","7. 44 Κύκλος - Μήκος κύκλου","Επαναληπτικό 7"]},{"h":"Ενότητα 8","c":["8. 45 Μονάδες μέτρησης του μήκους","8. 46 Γεωμετρικά σχήματα – Η περίμετρος","8. 47 Μονάδες μέτρησης της επιφάνειας","8. 48 Εμβαδό τετραγώνου, ορθογωνίου και ορθογώνιου τριγώνου","8. 49 Γεωμετρικά στερεά – Ο όγκος","8. 50 Μονάδες μέτρησης του όγκου και της χωρητικότητας","8. 51 Μονάδες μέτρησης της μάζας","8. 52 Μονάδες μέτρησης του χρόνου","Επαναληπτικό 8","Παράρτημα","Παράρτημα","Παράρτημα"]}]},{"g":5,"s":"Ιστορία","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2178/Istoria_E-Dimotikou_html-empl/","gr":[{"h":"","c":["Α. Οι Έλληνες και οι Ρωμαίοι","Β. Η Ρωμαϊκή αυτοκρατορία μεταμορφώνεται","Γ. Το βυζαντινό κράτος, μια δύναμη που μεγαλώνει","Δ. Το βυζαντινό κράτος και οι γειτονικοί λαοί","Ε. Η μεγάλη ακμή του βυζαντινού κράτους","ΣΤ. Το βυζάντιο παρακμάζει και υποκύπτει σε κατακτητές","Ζ. Θέματα από τη βυζαντινή ιστορία"]}]},{"g":5,"s":"Γεωγραφία","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2278/Geografia_E-Dimotikou_html-empl/","gr":[{"h":"A΄ Ενότητα: Οι χάρτες. Ένα εργαλείο για τη μελέτη του κόσμου","c":["Κεφάλαιο 1: Ο χάρτης","Κεφάλαιο 2: Τα είδη χαρτών","Κεφάλαιο 3: Η ταυτότητα του χάρτη: Τίτλος και Yπόμνημα","Κεφάλαιο 4: Η ταυτότητα του χάρτη: Κλίμακα","Κεφάλαιο 5: Προσανατολισμός"]},{"h":"B΄ Ενότητα: Το φυσικό περιβάλλον της Ελλάδας","c":["Κεφάλαιο 6: Η μορφή και το σχήμα της Ελλάδας","Κεφάλαιο 7: Η θέση της Ελλάδας","Κεφάλαιο 8: Οι ακτές της Ελλάδας","Κεφάλαιο 9: Οι θάλασσες της Ελλάδας","Κεφάλαιο 10: Μεγάλα νησιωτικά συμπλέγματα και νησιά της Ελλάδας","Κεφάλαιο 11: Η ζωή στα νησιά","Κεφάλαιο 12: Οι παραθαλάσσιοι οικισμοί της Ελλάδας","Κεφάλαιο 13: Τα βουνά της Ελλάδας","Κεφάλαιο 14: Οι πεδιάδες της Ελλάδας","Κεφάλαιο 15: Η ζωή στα βουνά και στις πεδιάδες","Κεφάλαιο 16: Η έννοια του κλίματος – Διαφορές καιρού και κλίματος","Κεφάλαιο 17: Το κλίμα της Ελλάδας","Κεφάλαιο 18: Καιρός, κλίμα και ανθρώπινες δραστηριότητες","Κεφάλαιο 19: Οι ποταμοί της Ελλάδας","Κεφάλαιο 20: Οι λίμνες της Ελλάδας","Κεφάλαιο 21: Η ζωή στα ποτάμια και τις λίμνες της Ελλάδας","Κεφάλαιο 22: Η χλωρίδα και η πανίδα της Ελλάδας","Κεφάλαιο 23: Η βλάστηση της Ελλάδας","Κεφάλαιο 24: Χαρακτηριστικά οικοσυστήματα της Ελλάδας","Κεφάλαιο 25: Αλλαγές στην επιφάνεια της Γης","Κεφάλαιο 26: Ο ρόλος των ηφαιστείων και των σεισμών στις αλλαγές της φύσης","Κεφάλαιο 27: Οι φυσικές καταστροφές στο χώρο της Ελλάδας"]},{"h":"Γ΄ Ενότητα: Το ανθρωπογενές περιβάλλον της Ελλάδας","c":["Κεφάλαιο 28: Οι Έλληνες: Ένας λαός με μεγάλη και συνεχή ιστορία","Κεφάλαιο 29: Ο πληθυσμός της Ελλάδας","Κεφάλαιο 30: Η γεωγραφική κατανομή του πληθυσμού της Ελλάδας","Κεφάλαιο 31: Τα μεγάλα αστικά κέντρα της Ελλάδας","Κεφάλαιο 32: Οι πόλεις της Ελλάδας","Κεφάλαιο 33: H διοικητική διαίρεση της Ελλάδας","Κεφάλαιο 34: Τα γεωγραφικά διαμερίσματα και οι περιφέρειες της Ελλάδας","Κεφάλαιο 35: Οι νομοί της Ελλάδας","Κεφάλαιο 36: Η αγροτική παραγωγή στην Ελλάδα","Κεφάλαιο 37: H κτηνοτροφική παραγωγή και η αλιεία στην Ελλάδα","Κεφάλαιο 38: Ο δασικός και ο ορυκτός πλούτος της Ελλάδας","Κεφάλαιο 39: H βιομηχανική παραγωγή στην Ελλάδα","Κεφάλαιο 40: Οι Yπηρεσίες στην Ελλάδα","Κεφάλαιο 41: Οι συγκοινωνίες στην Ελλάδα","Κεφάλαιο 42: Οι χώρες της Ευρωπαϊκής Ένωσης","Κεφάλαιο 43: Η σημασία της Ευρωπαϊκής Ένωσης"]},{"h":"Δ΄ Ενότητα: Ελληνισμός εκτός συνόρων","c":["Κεφάλαιο 44: Κύπρος: Το φυσικό περιβάλλον","Κεφάλαιο 45: Κύπρος: Το ανθρωπογενές περιβάλλον","Κεφάλαιο 46: Ο ελληνισμός της διασποράς","Κεφάλαιο 47: Το ελληνικό στοιχείο στις αρχαίες ελληνικές εστίες"]}]},{"g":5,"s":"Φυσικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2190/Fysika_E-Dimotikou_html-empl/","gr":[{"h":"","c":["1. Υλικά Σώματα","2. Μίγματα","3. Ενέργεια","4. Πεπτικό Σύστημα","5. Θερμότητα","6. Ηλεκτρισμός","7. Φως","8. Ήχος","9. Μηχανική"]}]},{"g":5,"s":"Αγγλικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2268/Agglika_E-Dimotikou_html-empl/","gr":[{"h":"Unit 1: INTERNET FRIENDS AROUND EUROPE","c":["Lesson 1: Do you like computers","Lesson 2: Internet friends","Lesson 3: The United Kingdom"]},{"h":"Unit 2: SCHOOL LIFE AND THE WORLD AROUND US","c":["Lesson 1: School life and feelings","Lesson 2: Talking about habits - Good & Bad","Lesson 3: Customs around the world"]},{"h":"Unit 3: PLACES","c":["Lesson 1: The place we live in","Lesson 2: How can I get to...?","Lesson 3: Talking about a city in Greece"]},{"h":"Unit 4: CHRISTMAS EVERYWHERE","c":["Lesson 1: Getting ready for Christmas","Lesson 2: Kostas is in New York for Christmas","Lesson 3: A Christmas song"]},{"h":"Unit 5: READY FOR ACTION","c":["Lesson 1: An ambitious class project","Lesson 2: Let's do it!","Lesson 3: My work can make a difference"]},{"h":"Unit 6: GOOD, BETTER, BEST!","c":["Lesson 1: Choosing a present","Lesson 2: World records","Lesson 3: A knowledge quiz"]},{"h":"Unit 7: GOING BACK IN TIME!","c":["Lesson 1: Famous People of the Past","Lesson 2: Past Experiences","Lesson 3: Alexander the Great"]},{"h":"Unit 8: ALL ABOUT STORIES","c":["Lesson 1: Fairy Tales","Lesson 2: What an experience!","Lesson 3: A traditional story"]},{"h":"Unit 9: AMAZING PEOPLE AND PLACES","c":["Lesson 1: She has helped save gorillas","Lesson 2: A trip to Dubai!","Lesson 3: Newspapers & headlines"]},{"h":"Unit 10: SUMMER IS HERE!","c":["Lesson 1: At the airport","Lesson 2: Tourists love visiting places","Lesson 3: Myths and legends","APPENDIX: It's your choice!","APPENDIX: Discover Grammar","APPENDIX: Irregular Verbs","APPENDIX: Maps"]}]},{"g":6,"s":"Γλώσσα","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2005/Glossa_ST-Dimotikou_html-empl/","gr":[{"h":"","c":["Ενότητα 1: Ταξίδια, τόποι, μεταφορικά μέσα","Ενότητα 2: Κατοικία","Ενότητα 3: 28η Οκτωβρίου","Ενότητα 4: Διατροφή","Ενότητα 5: 17η Νοέμβρη","Ενότητα 6: Η ζωή σε άλλους τόπους","Ενότητα 7: Η ζωή έξω από την πόλη","Ενότητα 8: Χριστούγεννα","Ενότητα 9: Συσκευές","Ενότητα 10: Aτυχήματα","Ενότητα 11: Συγγενικές σχέσεις","Ενότητα 12: 25η Μαρτίου","Ενότητα 13: Tρόποι ζωής και επαγγέλματα","Ενότητα 14: Πάσχα","Ενότητα 15: Κινηματογράφος - Θέατρο","Ενότητα 16: Μουσεία","Ενότητα 17: Πόλεμος και Eιρήνη"]}]},{"g":6,"s":"Μαθηματικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2186/Mathimatika_ST-Dimotikou_html-empl/","gr":[{"h":"Θεματική Ενότητα 1","c":["1. 1 Φυσικοί αριθμοί","1. 2 Δεκαδικοί αριθμοί","1. 3 Mετατροπή δεκαδικών σε κλάσματα και αντίστροφα","1. 4 Σύγκριση φυσικών ή δεκαδικών αριθμών","1. 5 Πρόσθεση και αφαίρεση φυσικών και δεκαδικών αριθμών","1. 6 Πολλαπλασιασμός φυσικών και δεκαδικών αριθμών","1. 7 Διαίρεση φυσικών και δεκαδικών αριθμών","1. 8 Πράξεις με μεικτές αριθμητικές παραστάσεις","1. 9 Λύνω σύνθετα προβλήματα των 4 πράξεων","1. 10 Η χρήση του υπολογιστή τσέπης","1. 11 Στρογγυλοποίηση φυσικών και δεκαδικών αριθμών","1. 12 Διαιρέτες ενός αριθμού – Μ.Κ.Δ. αριθμών","1. 13 Κριτήρια διαιρετότητας","1. 14 Πρώτοι και σύνθετοι αριθμοί","1. 15 Παραγοντοποίηση φυσικών αριθμών","1. 16 Πολλαπλάσια ενός αριθμού – Ε.Κ.Π.","1. 17 Δυνάμεις","1. 18 Δυνάμεις του 10","1. 19 Κλάσματα ομώνυμα και ετερώνυμα","1. 20 Το κλάσμα ως ακριβές πηλίκο διαίρεσης","1. 21 Ισοδύναμα κλάσματα","1. 22 Σύγκριση – Διάταξη κλασμάτων","1. 23 Προβλήματα με πρόσθεση και αφαίρεση κλασμάτων","1. 24 Προβλήματα με πολλαπλασιασμό και διαίρεση κλασμάτων","Aνακεφαλαίωση: Aριθμοί και πράξεις"]},{"h":"Θεματική Ενότητα 2","c":["2. 25 H έννοια της μεταβλητής","2. 26 Εξισώσεις στις οποίες ο άγνωστος είναι προσθετέος","2. 27 Εξισώσεις στις οποίες ο άγνωστος είναι μειωτέος ή αφαιρετέος","2. 28 Εξισώσεις στις οποίες ο άγνωστος είναι παράγοντας γινομένου","2. 29 Εξισώσεις στις οποίες ο άγνωστος είναι διαιρετέος ή διαιρέτης","Aνακεφαλαίωση: Εξισώσεις"]},{"h":"Θεματική Ενότητα 3","c":["3. 30 Λόγος δυο μεγεθών","3. 31 Από τους λόγους στις αναλογίες","3. 32 Από τους λόγους στις αναλογίες","3. 33 Σταθερά και μεταβλητά ποσά","3. 34 Ανάλογα ποσά","3. 35 Λύνω προβλήματα με ανάλογα ποσά","3. 36 Αντιστρόφως ανάλογα ή αντίστροφα ποσά","3. 37 Λύνω προβλήματα με αντιστρόφως ανάλογα ποσά","3. 38 Η απλή μέθοδος των τριών στα ανάλογα ποσά","3. 39 Η απλή μέθοδος των τριών στα αντίστροφα ποσά","3. 40 Εκτιμώ το ποσοστό","3. 41 Βρίσκω το ποσοστό","3. 42 Λύνω προβλήματα με ποσοστά: Βρίσκω την τελική τιμή","3. 43 Λύνω προβλήματα με ποσοστά: Βρίσκω την αρχική τιμή","3. 44 Λύνω προβλήματα με ποσοστά: Βρίσκω το ποσοστό στα εκατό","Aνακεφαλαίωση: Λόγοι - Aναλογίες"]},{"h":"Θεματική Ενότητα 4","c":["4. 45 Απεικονίζω δεδομένα με ραβδόγραμμα ή εικονόγραμμα","4. 46 Ταξινομώ δεδομένα – εξάγω συμπεράσματα","4. 47 Άλλοι τύποι γραφημάτων","4. 48 Βρίσκω το μέσο όρο"]},{"h":"Θεματική Ενότητα 5","c":["5. 49 Mετρώ το μήκος","5. 50 Μετρώ και λογαριάζω","5. 51 Μετρώ το χρόνο","5. 52 Μετρώ την αξία με χρήματα","5. 53 Γεωμετρικά μοτίβα","5. 54 Αριθμητικά μοτίβα","5. 55 Σύνθετα μοτίβα","Aνακεφαλαίωση: Συλλογή και επεξεργασία δεδομένων"]},{"h":"Θεματική Ενότητα 6","c":["6. 56 Γεωμετρικά σχήματα - Πολύγωνα","6. 57 Γωνίες","6. 58 Σχεδιάζω γωνίες","6. 59 Μεγεθύνω – μικραίνω σχήματα","6. 60 Αξονική συμμετρία","6. 61 Μετρώ επιφάνειες","6. 62 Βρίσκω το εμβαδό παραλληλογράμμου","6. 63 Βρίσκω το εμβαδό τριγώνου","6. 64 Βρίσκω το εμβαδό τραπεζίου","6. 65 Βρίσκω το εμβαδό κυκλικού δίσκου","6. 66 Κύβος και ορθογώνιο παραλληλεπίπεδο: έδρες και αναπτύγματα","6. 67 Κύβος και ορθογώνιο παραλληλεπίπεδο: ακμές και κορυφές","6. 68 Κύλινδρος","6. 69 Όγκος – Χωρητικότητα","6. 70 Όγκος κύβου και ορθογωνίου παραλληλεπιπέδου","6. 71 Όγκος κυλίνδρου","Aνακεφαλαίωση: Γεωμετρία","Αλφαβητικό ευρετήριο όρων και ονομάτων","Πίνακας φωτογραφικών απεικονίσεων"]}]},{"g":6,"s":"Ιστορία","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2188/Istoria_ST-Dimotikou_html-empl/","gr":[{"h":"Α. Οι εξελίξεις στην Ευρώπη κατά τους Νεότερους Χρόνους (μέσα 15ου αιώνα - αρχές 19ου αιώνα)","c":["1. Η Αναγέννηση και η θρησκευτική Μεταρρύθμιση","2. Από τις Γεωγραφικές Ανακαλύψεις στο Διαφωτισμό","3. Η Αμερικανική και η Γαλλική Επανάσταση"]},{"h":"Β. Οι Έλληνες κάτω από την οθωμανική και τη λατινική κυριαρχία (1453-1821)","c":["1. Η κατάκτηση της ελληνικής Χερσονήσου","2 Οι συνθήκες ζωής των υποδούλων.","3. Η θρησκευτική και η πολιτική οργάνωση των Ελλήνων","4. Οι Κλέφτες και οι Αρματολοί","5. Η οικονομική ζωή","6. Οι Έλληνες των παροικιών και των Παραδουνάβιων Ηγεμονιών","7. Οι δάσκαλοι του Γένους","8. Ο Ρήγας Βελεστινλής και ο Αδαμάντιος Κοραής","9. Τα κυριότερα επαναστατικά κινήματα","10. Οι αγώνες των Σουλιωτών"]},{"h":"Γ. Η Μεγάλη Επανάσταση (1821-1830)","c":["1. Η Φιλική Εταιρεία","2. Η εξέγερση στη Μολδοβλαχία","3. Η επανάσταση στην Πελοπόννησο","4. Η επανάσταση στη Στερεά Ελλάδα","5. Η επανάσταση στα νησιά του Αιγαίου","6. Η επανάσταση στην Ήπειρο, τη Θεσσαλία και τη Μακεδονία","7. Η άλωση της Τριπολιτσάς","8. Οι αγώνες του Κανάρη","9. Η εκστρατεία του Δράμαλη - Δερβενάκια","10. Ο Μάρκος Μπότσαρης","11. Ο Ιμπραήμ στην Πελοπόννησο - ο Παπαφλέσσας","12. Η δεύτερη πολιορκία του Μεσολογγίου - ο Διονύσιος Σολωμός","13. Οι αγώνες του Καραϊσκάκη","14. Ο Φιλελληνισμός","15. Η παρέμβαση των Μεγάλων Δυνάμεων και η Ναυμαχία του Ναυαρίνου","16. Οι Εθνοσυνελεύσεις και η πολιτική οργάνωση του Αγώνα","17. Ο Ιωάννης Καποδίστριας και το έργο του","18. Το τέλος της Επανάστασης και η ελληνική ανεξαρτησία"]},{"h":"Δ. Η Ελλάδα στον 19° αιώνα","c":["1. Η βασιλεία του Όθωνα - ο Ιωάννης Κωλέττης","2. Η βασιλεία του Γεωργίου Α' - ο Χαρίλαος Τρικούπης","3. Επαναστατικά κινήματα στη Μακεδονία και την Κρήτη","4 Η Ελλάδα στα τέλη του 19ου αιώνα.","5. Η Θράκη, η Μικρά Ασία και ο Πόντος, ακμαία ελληνικά κέντρα","6. Η κρίση στα Βαλκάνια"]},{"h":"Ε. Η Ελλάδα στον 20° αιώνα","c":["1. Από τον Ελληνοτουρκικό Πόλεμο του 1897 στον Μακεδονικό Αγώνα","2. Το κίνημα στο Γουδί και η κυβέρνηση Βενιζέλου","3. Οι Βαλκανικοί Πόλεμοι","4. Η Ελλάδα στον Α' Παγκόσμιο Πόλεμο","5. Η Μικρασιατική Εκστρατεία και η Καταστροφή","6. Ο Μεσοπόλεμος","7. Το Αλβανικό Έπος","8. Η γερμανική επίθεση και ο Β' Παγκόσμιος Πόλεμος","9. Μία δεκαετία αγώνων και θυσιών για την ελευθερία (1941 -1949)","10. Η μεταπολεμική ανασυγκρότηση της Ελλάδας (1950 - 1974)","11. Το Κυπριακό ζήτημα","12. Η Ελλάδα και η ευρωπαϊκή της πορεία","Βιβλιογραφία","Βιβλιογραφία"]}]},{"g":6,"s":"Γεωγραφία","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2272/Geografia_ST-Dimotikou_html-empl/","gr":[{"h":"Α. H Γη ως ουράνιο σώμα","c":["1. Tο σχήμα και οι κινήσεις της Γης","2. Οι πόλοι, ο Ισημερινός, οι παράλληλοι κύκλοι και οι μεσημβρινοί της Γης","3. Οι γεωγραφικές συντεταγμένες της Γης","4. Ο άξονας και η περιστροφή της Γης − Ημέρα και Νύχτα","5. Η περιφορά της Γης − Οι εποχές","6. Το ηλιακό μας σύστημα"]},{"h":"Β. Το φυσικό περιβάλλον","c":["7. Η κατανομή των ηπείρων και των ωκεανών","8. Ωκεανοί και θάλασσες","9. Η ατμόσφαιρα","10. Οι κλιματικές ζώνες της Γης Ζώνες βλάστησης","11. Ζώνες βλάστησης","12. Το ανάγλυφο της Γης","13. Οι μεγάλες οροσειρές, οι μεγάλες πεδιάδες","14. Τα μεγαλύτερα ποτάμια και οι μεγαλύτερες λίμνες της Γης","15. Η σημασία του υδρογραφικού δικτύου στη ζωή των ανθρώπων","16. Οι φυσικές καταστροφές και οι συνέπειές τους στη ζωή των ανθρώπων","17. Οι ανθρώπινες δραστηριότητες ως παράγοντας μεταβολών στην επιφάνεια της Γης"]},{"h":"Γ. Η Γη ως χώρος ζωής του ανθρώπου","c":["18. Η κατανομή των ηπείρων και των ωκεανών","19. Γλώσσες και θρησκείες","20. Η ζωή στην έρημο","21. Η ζωή στις πολικές περιοχές","22. Η ζωή στα τροπικά δάση","23. Η ζωή στις εύκρατες περιοχές"]},{"h":"Δ. Οι ήπειροι","c":["24. H ταυτότητα της Eυρώπης","25. Ο οριζόντιος διαμελισμός της Ευρώπης","26. Ο κατακόρυφος διαμελισμός της Ευρώπης","27. Το κλίμα της Ευρώπης και οι ανθρώπινες δραστηριότητες","28. Η χλωρίδα και η πανίδα − Η βλάστηση της Ευρώπης","29. Οι κάτοικοι και τα κράτη της Ευρώπης","30. Πολιτιστικά χαρακτηριστικά των λαών της Ευρώπης","31. Αξιοθέατα, μνημεία και ιστορική συνέχεια των λαών της Ευρώπης","32. Τομείς παραγωγής αγαθών και παροχής υπηρεσιών","33. Οι σχέσεις των κρατών της Ευρώπης και η Ευρωπαϊκή Ένωση","34. Η θέση και το φυσικό περιβάλλον της Ασίας","35. Τα κράτη της Ασίας","36. Οι κάτοικοι της Ασίας","37. Η θέση και το φυσικό περιβάλλον της Αφρικής","38. Οι κάτοικοι και τα κράτη της Αφρικής","39. Η θέση και το φυσικό περιβάλλον της Βόρειας Αμερικής","40. Οι κάτοικοι της Βόρειας Αμερικής","41. Τα κράτη της Βόρειας Αμερικής","42. Η θέση και το φυσικό περιβάλλον της Νότιας Αμερικής","43. Οι κάτοικοι και τα κράτη της Νότιας Αμερικής","44. Η θέση και το φυσικό περιβάλλον της Ωκεανίας","45. Τα κράτη και οι κάτοικοι της Ωκεανίας","Παράρτημα"]}]},{"g":6,"s":"Φυσικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2011/Fysika_ST-Dimotikou_html-empl/","gr":[{"h":"","c":["Κεφάλαιο 1.Ενέργεια","Κεφάλαιο 2.Θερμοκρασία - Θερμότητα","Κεφάλαιο 3.Έμβια - Άβια","Κεφάλαιο 4.Φυτά","Κεφάλαιο 5.Ζώα","Κεφάλαιο 6.Οικοσυστήματα","Κεφάλαιο 7.Αναπνευστικό","Κεφάλαιο 8.Κυκλοφορικό","Κεφάλαιο 9.Ηλεκτρομαγνητισμός","Κεφάλαιο 10.Φως","Κεφάλαιο 11.Οξέα - Βάσεις - Άλατα","Κεφάλαιο 12.Μεταδοτικές Ασθένειες","Κεφάλαιο 13.Αναπαραγωγικό Σύστημα"]}]},{"g":6,"s":"Αγγλικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2270/Agglika_ST-Dimotikou_html-empl/","gr":[{"h":"Unit 1: Our Multicultural Class","c":["1. Meeting the Newcomers","2. At the school lab","3. A Geography Project"]},{"h":"Unit 2: Going shopping","c":["1. At the supermarket","2. At the mall","3. E-shopping"]},{"h":"Unit 3: Imaginary creatures","c":["1. Old and Modern Creatures","2. Do you believe in ghosts?","3. Classroom theatre"]},{"h":"Unit 4: The history of the aeroplane","c":["1. A Day at the Museum","2. An air-pocket","3. The Fall of Icarus"]},{"h":"Unit 5: Travelling through time","c":["1. Diaries","2. Trans-portation","3. The Museum Leaflet"]},{"h":"Unit 6: Me, myself and my future job","c":["1. Talking about jobs & careers","2. What do they do?","3. What the future holds for you"]},{"h":"Unit 7: Share your experiences","c":["1. Famous Record Holders","2. Top Stories on the Radio","3. Going for the Gold"]},{"h":"Unit 8: Blow your own trumpet","c":["1. Harmony, Melody and Rhythm","2. Feel the Rhythm","3. The Problem Page"]},{"h":"Unit 9: Earth Day everyday","c":["1. An Earth Day Story","2. Save the Endangered Species","3. The Awful 5"]},{"h":"Unit 10: Time for fun","c":["1. The Different Faces of a Super Spy","2. The Film Festival","3. A Film Review","Appendix","Appendix I","Appendix II","Appendix III","Appendix IV","Appendix V","Appendix VI"]}]}];
 const G=["Α΄","Β΄","Γ΄","Δ΄","Ε΄","ΣΤ΄"];
+const I={
+ test:'<path d="M9 4h6v3H9z"/><path d="M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2"/><path d="M8.5 12l2 2 4-4M8.5 17.5h7"/>',
+ fyllo:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+ epipeda:'<path d="M4 20h4v-6H4zM10 20h4V9h-4zM16 20h4V4h-4z"/>',
+ quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6M12 17v.01"/>',
+ sxedio:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h3M7.5 17.5h6"/>',
+ katanoisi:'<path d="M2 6.5C4 5 7 5 12 7c5-2 8-2 10-.5V19c-2-1.5-5-1.5-10 .5-5-2-8-2-10-.5z"/><path d="M12 7v12.5"/>',
+ paixnidi:'<rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4M15.5 11.5v.01M17.5 13.5v.01"/>',
+ epanalipsi:'<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5M9 12.5l2 2 4-4"/>'
+};
 const TYPES=[
  ["test","Τεστ αξιολόγησης","Ποικιλία ερωτήσεων με βαθμολογία"],
  ["fyllo","Φύλλο εργασίας","Ασκήσεις για την τάξη ή το σπίτι"],
@@ -248,16 +448,16 @@ function drawChapters(){
  b.gr.forEach((g,gi)=>{const o=g.c.map((c,ci)=>`<option value="${gi}:${ci}">${esc(c)}</option>`).join("");h+=g.h?`<optgroup label="${esc(g.h)}">${o}</optgroup>`:o});
  $("#chapter").innerHTML=h;if(st.ch&&st.g==grade&&st.s==subj)$("#chapter").value=st.ch;
 }
-function drawTypes(){$("#types").innerHTML=TYPES.map(([v,t,s])=>`<label><input type="radio" name="t" value="${v}"${type==v?" checked":""}><span class="t"><strong>${t}</strong><small>${s}</small></span></label>`).join("")}
+function drawTypes(){$("#types").innerHTML=TYPES.map(([v,t,s])=>`<label><input type="radio" name="t" value="${v}"${type==v?" checked":""}><span class="t"><svg viewBox="0 0 24 24" aria-hidden="true">${I[v]}</svg><strong>${t}</strong><small>${s}</small></span></label>`).join("")}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
 function build(){
  const n=$("#count").value, lvl=$("#level").value, age=`${grade+5}-${grade+6}`, gname=G[grade-1]+" Δημοτικού";
- let where;
- if(subj==="Άλλο"){where=`Μάθημα/θέμα: ${$("#otherSubj").value.trim()||"(γράψε το μάθημα και το θέμα)"}.`}
+ let where, chapName="";
+ if(subj==="Άλλο"){where=`Μάθημα/θέμα: ${$("#otherSubj").value.trim()||"(γράψε το μάθημα και το θέμα)"}.`;chapName=$("#otherSubj").value.trim()}
  else{const b=DATA.find(b=>b.g==grade&&b.s==subj),v=$("#chapter").value;
-  if(v){const [gi,ci]=v.split(":").map(Number),g=b.gr[gi];where=`Μάθημα: ${subj}. Σχολικό βιβλίο «${subj} ${gname}» (ebooks.edu.gr)${g.h?", "+g.h:""}, κεφάλαιο «${g.c[ci].replace(/^\d+(\.\d+)?\.?\s*/,"")}».`}
-  else where=`Μάθημα: ${subj}. Όλη η ύλη του σχολικού βιβλίου «${subj} ${gname}» (ebooks.edu.gr).`}
+  if(v){const [gi,ci]=v.split(":").map(Number),g=b.gr[gi];chapName=g.c[ci].replace(/^\d+(\.\d+)?\.?\s*/,"");where=`Μάθημα: ${subj}. Σχολικό βιβλίο «${subj} ${gname}» (ebooks.edu.gr)${g.h?", "+g.h:""}, κεφάλαιο «${chapName}».`}
+  else{where=`Μάθημα: ${subj}. Όλη η ύλη του σχολικού βιβλίου «${subj} ${gname}» (ebooks.edu.gr).`;chapName="Όλο το βιβλίο"}}
  const focus=$("#focus").value.trim(), text=$("#text").value.trim();
  const T={
   test:`ένα τεστ αξιολόγησης με ${n} ερωτήσεις. Βάλε ποικιλία: σωστό-λάθος, πολλαπλή επιλογή, συμπλήρωση κενών, αντιστοίχιση και σύντομη απάντηση. Γράψε δίπλα σε κάθε ερώτηση πόσους βαθμούς έχει (σύνολο 100).`,
@@ -282,32 +482,44 @@ function build(){
  if(text)p+=`\n\nΚείμενο:\n"""\n${text.slice(0,6000)}\n"""`;
  $("#prompt").value=p;
  links(p);
+ const tname=TYPES.find(t=>t[0]==type)[1];
+ $("#summary").innerHTML=[G[grade-1]+" τάξη",subj==="Άλλο"?"Άλλο μάθημα":subj,chapName&&chapName.length>48?chapName.slice(0,46)+"…":chapName,tname,n+" ερωτήσεις"].filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("");
  localStorage.setItem("dask",JSON.stringify({grade,subj,type,g:grade,s:subj,ch:$("#chapter").value}));
 }
 
+/* [όνομα, περιγραφή, url, δέχεται ?q=, κύριο, μονόγραμμα, χρώμα] */
 const AIS=[
- ["ChatGPT","Απαντά αμέσως, και χωρίς λογαριασμό",p=>"https://chatgpt.com/?q="+encodeURIComponent(p),true,true],
- ["Duck.ai","Δωρεάν, ιδιωτικό, χωρίς λογαριασμό",p=>"https://duck.ai/?q="+encodeURIComponent(p),true],
- ["Claude","Πολύ καλά ελληνικά· θέλει δωρεάν λογαριασμό",p=>"https://claude.ai/new?q="+encodeURIComponent(p),true],
- ["Grok","Ρωτά «Send» πριν στείλει",p=>"https://grok.com/?q="+encodeURIComponent(p),true],
- ["Gemini","Της Google · με επικόλληση",()=>"https://gemini.google.com/app"],
- ["Copilot","Της Microsoft · με επικόλληση",()=>"https://copilot.microsoft.com/"],
- ["DeepSeek","Με επικόλληση",()=>"https://chat.deepseek.com/"],
- ["Le Chat (Mistral)","Ευρωπαϊκό · με επικόλληση",()=>"https://chat.mistral.ai/chat"],
- ["Perplexity","Με επικόλληση",()=>"https://www.perplexity.ai/"]
+ ["ChatGPT","Απαντά αμέσως, και χωρίς λογαριασμό",p=>"https://chatgpt.com/?q="+encodeURIComponent(p),true,true,"C",""],
+ ["Duck.ai","Δωρεάν, ιδιωτικό, χωρίς λογαριασμό",p=>"https://duck.ai/?q="+encodeURIComponent(p),true,false,"D","#d45a2a"],
+ ["Claude","Πολύ καλά ελληνικά · δωρεάν λογαριασμός",p=>"https://claude.ai/new?q="+encodeURIComponent(p),true,false,"Cl","#b8643f"],
+ ["Grok","Ρωτά «Send» πριν στείλει",p=>"https://grok.com/?q="+encodeURIComponent(p),true,false,"G","#2b2b2b"],
+ ["Gemini","Της Google",()=>"https://gemini.google.com/app",false,false,"Ge","#3f6fd8"],
+ ["Copilot","Της Microsoft",()=>"https://copilot.microsoft.com/",false,false,"Co","#1d8a8a"],
+ ["DeepSeek","Δωρεάν λογαριασμός",()=>"https://chat.deepseek.com/",false,false,"Ds","#4d63c9"],
+ ["Le Chat","Ευρωπαϊκό (Mistral)",()=>"https://chat.mistral.ai/chat",false,false,"M","#e0691f"],
+ ["Perplexity","Με πηγές",()=>"https://www.perplexity.ai/",false,false,"P","#1f7f86"]
 ];
-function links(p){document.querySelectorAll("#ai a").forEach(a=>{const ai=AIS[a.dataset.i];let u=ai[2](p);const paste=!ai[3]||u.length>7500;if(paste)u=ai[2]("").split("?")[0];a.href=u;if(paste)a.dataset.paste=1;else delete a.dataset.paste})}
+function links(p){document.querySelectorAll("#ai a").forEach(a=>{const ai=AIS[a.dataset.i];let u=ai[2](p);const paste=!ai[3]||u.length>7500;if(paste)u=ai[2]("").split("?")[0];a.href=u;if(paste)a.dataset.paste=1;else delete a.dataset.paste;a.querySelector(".tag").hidden=!paste})}
 function drawAI(){
- $("#ai").innerHTML=AIS.map((a,i)=>`<a href="#" data-i="${i}" class="${a[4]?"main":""}" target="_blank" rel="noopener"><strong>${a[0]}</strong><small>${a[1]}</small></a>`).join("")+
- `<button type="button" id="copy"><strong>Μόνο αντιγραφή</strong><small>Για όποια άλλη θέλεις</small></button>`;
+ $("#ai").innerHTML=AIS.map((a,i)=>`<a href="#" data-i="${i}" class="${a[4]?"main":""}" target="_blank" rel="noopener">${a[4]?'<span class="badge">Προτείνεται</span>':""}<span class="mono" style="--c:${a[6]}" aria-hidden="true">${a[5]}</span><strong>${a[0]}<span class="tag">επικόλληση</span></strong><small>${a[1]}</small></a>`).join("")+
+ `<button type="button" id="copy"><span class="mono" aria-hidden="true"><svg class="cp" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>Μόνο αντιγραφή</strong><small>Για όποια άλλη θέλεις</small></button>`;
 }
 async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=$("#prompt");a.select();try{return document.execCommand("copy")}catch(_){return false}}}
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),3200)}
+let lastMsg="";
+function toast(m){
+ const t=$("#toast");t.textContent=m;
+ if(t.showPopover){try{t.showPopover()}catch(_){}}else t.style.display="block";
+ let say=m;if(say===lastMsg)say+=" ";lastMsg=say;
+ if(document.ariaNotify)document.ariaNotify(say);else{$("#live").textContent="";requestAnimationFrame(()=>$("#live").textContent=say)}
+ clearTimeout(t._t);t._t=setTimeout(()=>{if(t.hidePopover){try{t.hidePopover()}catch(_){}}else t.style.display="none"},3600);
+}
+function flag(btn){clearTimeout(btn._t);btn.setAttribute("data-copied","");btn._t=setTimeout(()=>btn.removeAttribute("data-copied"),2000)}
 
 document.addEventListener("click",async e=>{
  const a=e.target.closest("#ai a");
  if(a){if(a.dataset.paste){copy($("#prompt").value);toast("Η εντολή αντιγράφηκε. Στη σελίδα που άνοιξε: πάτα στο κουτί και Ctrl+V.")}return}
- if(e.target.closest("#copy")){toast(await copy($("#prompt").value)?"Η εντολή αντιγράφηκε.":"Επίλεξε το κείμενο και αντέγραψέ το.")}
+ const c=e.target.closest("#copy");
+ if(c){const ok=await copy($("#prompt").value);if(ok)flag(c);toast(ok?"Η εντολή αντιγράφηκε.":"Επίλεξε το κείμενο και αντέγραψέ το.")}
  if(e.target.closest("#print")){if(!$("#answer").value.trim()){toast("Επικόλλησε πρώτα την απάντηση.");$("#answer").focus();return}window.print()}
 });
 document.addEventListener("change",e=>{
