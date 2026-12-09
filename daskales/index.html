@@ -277,13 +277,135 @@ footer a{color:var(--muted)}
  .stepper a{padding:7px 10px;font-size:14px}.stepper a span{display:none}
  .stats{gap:18px}.stats b{font-size:24px}
 }
+
+/* ===== 2026-12 refresh: colour, depth, clear order ===== */
+:root{--c1:#0f9f7a;--c1b:#0b7a5e;--c2:#5b5bd6;--c2b:#4343b8;--c3:#ee6a3c;--c3b:#c94f24;--pink:#ff7aa8;--sky:#53b7ff}
+header.hero{background:
+  radial-gradient(520px 360px at 92% 8%,rgba(255,122,168,.30),transparent 62%),
+  radial-gradient(620px 420px at 70% 105%,rgba(83,183,255,.26),transparent 60%),
+  radial-gradient(900px 420px at 88% -8%,rgba(244,201,93,.26),transparent 60%),
+  radial-gradient(700px 500px at -10% 120%,rgba(143,211,173,.22),transparent 60%),
+  linear-gradient(160deg,#173f30 0%,#1f4d3a 45%,#16392b 100%)}
+.hero h1 em{background:linear-gradient(90deg,#f8d36a,#ffb36b 55%,#ff8fb1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.art{perspective:1100px}
+.art .sheet{box-shadow:0 2px 0 #e9e2cf,0 40px 70px -24px rgba(0,0,0,.6),0 12px 24px -12px rgba(0,0,0,.35)}
+.art .sheet:not(.back){transform:rotateY(-14deg) rotateX(6deg) rotate(3deg)}
+.art .sheet.back{background:linear-gradient(160deg,#c9c3ff,#9f9af0);opacity:.9}
+@media (prefers-reduced-motion:no-preference){
+ .art .sheet:not(.back){animation:float 6s ease-in-out 3}
+ @keyframes float{50%{transform:rotateY(-10deg) rotateX(4deg) rotate(2deg) translateY(-8px)}}
+}
+.stats li{padding:10px 16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+/* stepper with progress */
+.stepper a{transition:background-color .2s,color .2s}
+.stepper li:nth-child(1) a b{background:var(--c1)}.stepper li:nth-child(2) a b{background:var(--c2)}.stepper li:nth-child(3) a b{background:var(--c3)}
+.stepper a[aria-current]{background:light-dark(#1b2822,#e6eee9);color:light-dark(#fff,#0d1511)}
+.stepper a.done b{position:relative;color:transparent}
+.stepper a.done b::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:14px}
+/* step cards: own colour, top band, depth */
+.card.st1{--st:var(--c1);--stb:var(--c1b)}.card.st2{--st:var(--c2);--stb:var(--c2b)}.card.st3{--st:var(--c3);--stb:var(--c3b)}
+.card.st1,.card.st2,.card.st3{position:relative;overflow:clip;border-top:0;
+ background:radial-gradient(420px 220px at 100% 0%,color-mix(in oklab,var(--st) 12%,transparent),transparent 70%),var(--card);
+ box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 2px 4px rgba(20,30,25,.05),0 24px 50px -28px color-mix(in oklab,var(--st) 55%,rgba(0,0,0,.4))}
+.card.st1::before,.card.st2::before,.card.st3::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--st),color-mix(in oklab,var(--st) 55%,#f4c95d))}
+.card .step b{width:58px;height:58px;border-radius:18px;font-size:28px;color:#fff;
+ background:linear-gradient(150deg,color-mix(in oklab,var(--st,#eab93f) 70%,#fff),var(--st,#eab93f) 55%,var(--stb,#c99a38));
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -5px 0 rgba(0,0,0,.18),0 12px 22px -10px var(--st,#eab93f);text-shadow:0 1px 0 rgba(0,0,0,.2)}
+.card.done .step b{position:relative;color:transparent;text-shadow:none}.card.done .step b::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:30px}
+.step h2{font-size:clamp(24px,3.2vw,30px)}
+legend,.lbl{display:flex;align-items:center;gap:9px;font-size:15.5px;color:var(--ink)}
+.sub{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;font:700 14px var(--sans);font-style:normal;color:#fff;background:var(--st,var(--accent));box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+/* 3D key chips */
+.seg span{border-bottom-width:4px;border-bottom-color:light-dark(#d9d1bd,#26352d);transition:background-color .15s,border-color .15s,color .15s,translate .1s}
+.seg input:checked+span{background:linear-gradient(180deg,color-mix(in oklab,var(--st,var(--accent)) 82%,#fff),var(--st,var(--accent)));border-color:var(--stb,var(--accent));color:#fff;translate:0 2px;border-bottom-width:2px;margin-bottom:2px;box-shadow:0 8px 16px -10px var(--st,var(--accent))}
+@media (prefers-reduced-motion:no-preference){.seg label:hover span{translate:0 -1px}}
+/* type cards: each its own colour */
+#types label:nth-child(1){--h:#0f9f7a}#types label:nth-child(2){--h:#3a86ff}#types label:nth-child(3){--h:#8b5cf6}#types label:nth-child(4){--h:#ee6a3c}
+#types label:nth-child(5){--h:#e0a100}#types label:nth-child(6){--h:#ff5d8f}#types label:nth-child(7){--h:#14a3c7}#types label:nth-child(8){--h:#6a9a1f}
+.types .t{border-bottom-width:3px;transition:border-color .15s,background-color .15s,box-shadow .15s,translate .15s}
+.types .t svg{background:color-mix(in oklab,var(--h) 14%,transparent);color:var(--h)}
+.types input:checked+.t{border-color:var(--h);box-shadow:inset 0 0 0 1.5px var(--h),0 14px 26px -16px var(--h);background:color-mix(in oklab,var(--h) 8%,var(--field))}
+.types input:checked+.t svg{background:var(--h);color:#fff}
+@media (prefers-reduced-motion:no-preference){.types label:hover .t{translate:0 -2px}}
+/* next-step button */
+.next{display:flex;justify-content:center;margin-top:26px}
+.nextbtn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;color:#fff;font-weight:700;font-size:17px;text-decoration:none;
+ background:linear-gradient(180deg,color-mix(in oklab,var(--st) 80%,#fff),var(--st));box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 14px 26px -14px var(--st)}
+.nextbtn:hover{filter:brightness(1.07)}
+.btn#print,.copybig{box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 12px 22px -14px rgba(0,0,0,.5)}
+.st3 .btn#print{background:linear-gradient(180deg,#f58a5f,var(--c3));color:#fff;font-size:17px;padding:14px 26px}
+.ai a,.ai button{border-bottom-width:3px}
+/* printable sheet */
+#sheet{print-color-adjust:exact;-webkit-print-color-adjust:exact;--ac:var(--c2)}
+#sheet .shd{margin:0 0 6mm}
+#sheet .shd-top{display:flex;justify-content:space-between;gap:12px;font:500 12.5px Commissioner,system-ui,sans-serif;color:#555;padding-bottom:5px;border-bottom:1px solid #ddd}
+#sheet .shd-kind{display:inline-block;margin:12px 0 2px;padding:3px 12px;border-radius:999px;background:#eef0ff;color:#3d3db0;font:700 12px Commissioner,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+#sheet .shd h1{font-size:26px;text-align:left;margin:6px 0 12px;line-height:1.2}
+#sheet .shd-f{display:grid;grid-template-columns:1.6fr 1fr auto;gap:14px;align-items:end;font:600 13.5px Commissioner,sans-serif;color:#333}
+#sheet .shd-f span{display:flex;align-items:end;gap:6px}
+#sheet .shd-f i{flex:1;border-bottom:1.4px solid #333;height:1.2em}
+#sheet .score{flex-direction:column;align-items:center!important;gap:2px!important}
+#sheet .score i{flex:none;width:58px;height:58px;border:2px solid var(--ac);border-radius:50%;position:relative}
+#sheet .score i::after{content:"/ 20";position:absolute;right:-2px;bottom:-4px;font:600 10px Commissioner,sans-serif;color:#777;display:none}
+#sheet .score small{font-size:11px;color:#666}
+#sheet .shb h2{font-size:18px;margin:18px 0 8px;padding:5px 12px;border-left:5px solid var(--ac);background:linear-gradient(90deg,#f1f1ff,transparent);border-radius:0 8px 8px 0;break-after:avoid}
+#sheet .shb h3{break-after:avoid}
+#sheet ol>li::marker{font-weight:800;color:var(--ac)}
+#sheet ul>li::marker{color:var(--ac)}
+#sheet .blank{border-bottom-style:dotted;border-bottom-width:2px;min-width:7.5em}
+#sheet table{border-radius:6px;overflow:hidden}
+#sheet th,#sheet tr:first-child td{background:#f3f3ff;font-weight:700}
+#sheet .sol h2{border-left:0;background:none;padding:0}
+@media (max-width:680px){#sheet .shd-f{grid-template-columns:1fr 1fr}#sheet .score{display:none!important}.card .step b{width:48px;height:48px;font-size:24px}}
+
+/* ===== glass + gloss (owner 9/12: «γυάλινα χρώματα, όχι ματ») ===== */
+body{background:
+  radial-gradient(40vw 34vw at 6% 28%,light-dark(rgba(15,159,122,.30),rgba(15,159,122,.22)),transparent 70%),
+  radial-gradient(38vw 32vw at 96% 46%,light-dark(rgba(91,91,214,.30),rgba(91,91,214,.26)),transparent 70%),
+  radial-gradient(42vw 34vw at 12% 78%,light-dark(rgba(238,106,60,.26),rgba(238,106,60,.18)),transparent 70%),
+  radial-gradient(36vw 30vw at 88% 92%,light-dark(rgba(255,122,168,.24),rgba(255,122,168,.16)),transparent 70%),
+  var(--paper);background-attachment:fixed}
+.card.st1,.card.st2,.card.st3,.how div,.books div,.faq{--glass:light-dark(rgba(255,255,255,.72),rgba(21,31,26,.72))}
+.card.st1,.card.st2,.card.st3{
+ background:linear-gradient(135deg,light-dark(rgba(255,255,255,.55),rgba(255,255,255,.07)) 0%,transparent 38%),
+  radial-gradient(420px 220px at 100% 0%,color-mix(in oklab,var(--st) 16%,transparent),transparent 70%),var(--glass);
+ backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);
+ border:1px solid light-dark(rgba(255,255,255,.85),rgba(255,255,255,.12));
+ box-shadow:inset 0 1.5px 0 light-dark(rgba(255,255,255,.95),rgba(255,255,255,.14)),inset 0 -1px 0 rgba(0,0,0,.04),
+  0 2px 6px rgba(20,30,25,.06),0 30px 60px -30px color-mix(in oklab,var(--st) 60%,rgba(0,0,0,.45))}
+#pos.card{background:var(--glass,var(--card));backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-color:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.12));box-shadow:inset 0 1.5px 0 light-dark(#fff,rgba(255,255,255,.12)),var(--shadow)}
+.stepper ol{background:light-dark(rgba(255,255,255,.62),rgba(21,31,26,.62));backdrop-filter:blur(18px) saturate(180%);border-color:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.14));box-shadow:inset 0 1.5px 0 light-dark(#fff,rgba(255,255,255,.15)),0 14px 30px -14px rgba(0,0,0,.35)}
+/* glossy gems, chips, buttons: a light «lens» on the top half */
+.card .step b,.sub,.seg input:checked+span,.nextbtn,.st3 .btn#print,.copybig,.cta .go,.stepper a b,.ai .mono{position:relative;overflow:hidden;isolation:isolate}
+.card .step b::before,.sub::before,.seg input:checked+span::before,.nextbtn::before,.st3 .btn#print::before,.copybig::before,.cta .go::before,.stepper a b::before,.ai .mono::before{
+ content:"";position:absolute;left:6%;right:6%;top:3%;height:48%;border-radius:999px 999px 40% 40%/100% 100% 30% 30%;
+ background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.08));pointer-events:none;z-index:1}
+.card .step b{border-radius:20px;box-shadow:inset 0 2px 1px rgba(255,255,255,.6),inset 0 -6px 10px rgba(0,0,0,.18),0 14px 26px -10px var(--st,#eab93f),0 0 0 1px rgba(255,255,255,.5)}
+.seg span{background:light-dark(linear-gradient(180deg,#fff,#f3efe4),linear-gradient(180deg,#22302a,#1a2620));box-shadow:inset 0 1.5px 0 light-dark(#fff,rgba(255,255,255,.12))}
+.seg input:checked+span{background:linear-gradient(180deg,color-mix(in oklab,var(--st,var(--accent)) 70%,#fff) 0%,var(--st,var(--accent)) 55%,var(--stb,var(--accent)) 100%);box-shadow:inset 0 -3px 6px rgba(0,0,0,.18),0 10px 20px -10px var(--st,var(--accent))}
+.seg input:checked+span>*{position:relative;z-index:2}
+.types .t{background:light-dark(rgba(255,255,255,.7),rgba(26,38,32,.7));box-shadow:inset 0 1.5px 0 light-dark(#fff,rgba(255,255,255,.1))}
+.types .t svg{background:linear-gradient(160deg,color-mix(in oklab,var(--h) 24%,light-dark(#fff,#0d1511)),color-mix(in oklab,var(--h) 10%,transparent));box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.8),rgba(255,255,255,.12))}
+.types input:checked+.t svg{background:linear-gradient(160deg,color-mix(in oklab,var(--h) 65%,#fff),var(--h) 60%,color-mix(in oklab,var(--h) 80%,#000));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),0 8px 16px -8px var(--h)}
+.ai a,.ai button{background:light-dark(rgba(255,255,255,.75),rgba(26,38,32,.75));box-shadow:inset 0 1.5px 0 light-dark(#fff,rgba(255,255,255,.1))}
+.ai .main{background:linear-gradient(180deg,#2f7a5c,#1f4d3a);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),0 14px 26px -14px #1f4d3a}
+.ai .mono{background:linear-gradient(160deg,color-mix(in oklab,var(--c,#555) 70%,#fff),var(--c,#555) 60%)}
+.nextbtn,.st3 .btn#print,.copybig,.cta .go{background-image:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.06))}
+.nextbtn{background-color:var(--st)}.st3 .btn#print{background-color:var(--c3)}
+input[type=text],select,textarea{background:light-dark(rgba(255,255,255,.85),rgba(17,26,21,.8));box-shadow:inset 0 2px 4px rgba(0,0,0,.05)}
+.desk{background-color:light-dark(rgba(235,229,214,.7),rgba(10,16,13,.7))}
+.stats li{backdrop-filter:blur(10px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.25),0 10px 24px -14px rgba(0,0,0,.5)}
+@media (prefers-contrast:more){.card.st1,.card.st2,.card.st3,#pos.card,.stepper ol{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
+ .card .step b::before,.sub::before,.seg input:checked+span::before,.nextbtn::before,.st3 .btn#print::before,.copybig::before,.cta .go::before,.stepper a b::before,.ai .mono::before{display:none}}
 @media print{
- body{background:#fff}
+ body{background:#fff!important}
  body>*:not(main),main>*:not(#out),#out>*:not(.desk),.desk>*:not(#sheet){display:none!important}
  main{margin:0}
  #out,.desk{border:0;box-shadow:none;padding:0;margin:0;background:#fff;animation:none}
+ #out::before{display:none!important}
+ #out{overflow:visible!important}
  #sheet{border:0;padding:0;margin:0;max-width:none;box-shadow:none}
- @page{size:A4;margin:15mm}
+ @page{size:A4;margin:14mm 15mm 16mm;@bottom-right{content:counter(page) " / " counter(pages);font:9pt Commissioner,sans-serif;color:#888}@bottom-left{content:"Βοηθός Δασκάλου · ktsiminakis.github.io/daskales";font:8pt Commissioner,sans-serif;color:#aaa}}
  #sheet{font-size:13pt}
 }
 </style>
@@ -332,19 +454,19 @@ footer a{color:var(--muted)}
 <nav class="stepper" aria-label="Βήματα"><ol><li><a href="#s1"><b>1</b><span>Επιλογές</span></a></li><li><a href="#s2"><b>2</b><span>Τεχνητή νοημοσύνη</span></a></li><li><a href="#s3"><b>3</b><span>Εκτύπωση</span></a></li></ol></nav>
 
 <main class="wrap">
- <section class="card" aria-labelledby="s1">
-  <div class="step"><b>1</b><div><h2 id="s1">Τι χρειάζεσαι;</h2><p>Τάξη, μάθημα, κεφάλαιο και είδος υλικού.</p></div></div>
+ <section class="card st1" aria-labelledby="s1">
+  <div class="step"><b>1</b><div><h2 id="s1">Τι χρειάζεσαι;</h2><p>Τέσσερις επιλογές, με τη σειρά: α, β, γ, δ.</p></div></div>
 
-  <fieldset><legend>Τάξη</legend><div class="seg grade" id="grades"></div></fieldset>
-  <fieldset><legend>Μάθημα</legend><div class="seg" id="subjects"></div></fieldset>
+  <fieldset><legend><i class="sub">α</i>Τάξη</legend><div class="seg grade" id="grades"></div></fieldset>
+  <fieldset><legend><i class="sub">β</i>Μάθημα</legend><div class="seg" id="subjects"></div></fieldset>
 
   <div class="row">
    <div id="chapBox">
-    <label class="lbl" for="chapter">Κεφάλαιο του βιβλίου</label>
+    <label class="lbl" for="chapter"><i class="sub">γ</i>Κεφάλαιο του βιβλίου</label>
     <select id="chapter" name="chapter"></select>
    </div>
    <div id="otherBox" hidden>
-    <label class="lbl" for="otherSubj">Μάθημα και θέμα</label>
+    <label class="lbl" for="otherSubj"><i class="sub">γ</i>Μάθημα και θέμα</label>
     <input type="text" id="otherSubj" autocomplete="off" placeholder="π.χ. Θρησκευτικά: τα Χριστούγεννα">
    </div>
    <div>
@@ -353,7 +475,7 @@ footer a{color:var(--muted)}
    </div>
   </div>
 
-  <fieldset style="margin-top:22px"><legend>Είδος υλικού</legend><div class="types" id="types"></div></fieldset>
+  <fieldset style="margin-top:22px"><legend><i class="sub">δ</i>Τι να φτιάξω</legend><div class="types" id="types"></div></fieldset>
 
   <div class="row">
    <div>
@@ -382,10 +504,11 @@ footer a{color:var(--muted)}
    <p class="hint">Π.χ. το κείμενο του μαθήματος ή τις σημειώσεις σου. Οι ερωτήσεις θα βασιστούν σε αυτό. Μην γράφετε ονόματα μαθητών.</p>
    <textarea id="text" autocomplete="off" placeholder="Επικόλληση κειμένου…"></textarea>
   </details>
+  <div class="next"><a href="#s2" class="nextbtn">Έτοιμο! Πάμε στο βήμα 2 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
  </section>
 
- <section class="card" aria-labelledby="s2">
-  <div class="step"><b>2</b><div><h2 id="s2">Στείλ' το στην τεχνητή νοημοσύνη</h2><p>Η εντολή είναι έτοιμη. Διάλεξε πού θα πάει.</p></div></div>
+ <section class="card st2" aria-labelledby="s2">
+  <div class="step"><b>2</b><div><h2 id="s2">Στείλ' το στην τεχνητή νοημοσύνη</h2><p>Η εντολή γράφτηκε μόνη της. Πάτα ένα κουμπί από κάτω.</p></div></div>
   <ul class="summary" id="summary" aria-label="Οι επιλογές σου"></ul>
   <div class="ptop"><label class="lbl" for="prompt">Η εντολή <span class="opt">(μπορείς να την αλλάξεις)</span></label>
    <span class="copywrap"><button type="button" class="btn copybig" id="copyTop" aria-describedby="copyTip"><svg class="cp" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="ok" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lab">Αντιγραφή εντολής</span></button><span class="tip" id="copyTip" role="status"></span></span></div>
@@ -394,10 +517,11 @@ footer a{color:var(--muted)}
   <div class="ai" id="ai"></div>
   <p class="hint">Στα κουμπιά με «επικόλληση», η εντολή αντιγράφεται μόνη της. Μόλις ανοίξει η σελίδα, πάτα στο κουτί και Ctrl+V (στο κινητό: παρατεταμένο πάτημα → Επικόλληση).</p>
   <div class="warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19z" stroke-linejoin="round"/><path d="M12 10v4M12 17.5v.01" stroke-linecap="round"/></svg><div><strong>Πάντα έλεγχος:</strong> η τεχνητή νοημοσύνη κάνει λάθη. Διάβασε και διόρθωσε το υλικό πριν το δώσεις στα παιδιά.</div></div>
+  <div class="next"><a href="#s3" class="nextbtn">Πήρες απάντηση; Πάμε στο βήμα 3 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
  </section>
 
- <section class="card" id="out" aria-labelledby="s3">
-  <div class="step"><b>3</b><div><h2 id="s3">Κάν' το όμορφο φύλλο για εκτύπωση</h2><p>Επικόλλησε την απάντηση και τύπωσε ή κράτα PDF.</p></div></div>
+ <section class="card st3" id="out" aria-labelledby="s3">
+  <div class="step"><b>3</b><div><h2 id="s3">Κάν' το όμορφο φύλλο για εκτύπωση</h2><p>Αντέγραψε την απάντηση της AI, επικόλλησέ την εδώ και πάτα «Εκτύπωση ή PDF».</p></div></div>
   <label class="lbl" for="answer">Επικόλλησε εδώ την απάντηση της τεχνητής νοημοσύνης</label>
   <textarea id="answer" autocomplete="off" placeholder="Επικόλληση απάντησης…" style="min-height:140px"></textarea>
   <div class="row" style="margin-top:14px">
@@ -543,11 +667,11 @@ function flag(btn){clearTimeout(btn._t);btn.setAttribute("data-copied","");btn._
 
 document.addEventListener("click",async e=>{
  const a=e.target.closest("#ai a");
- if(a){if(a.dataset.paste){copy($("#prompt").value);toast("Η εντολή αντιγράφηκε. Στη σελίδα που άνοιξε: πάτα στο κουτί και Ctrl+V.")}return}
+ if(a){stepDone(1);if(a.dataset.paste){copy($("#prompt").value);toast("Η εντολή αντιγράφηκε. Στη σελίδα που άνοιξε: πάτα στο κουτί και Ctrl+V.")}return}
  const ct=e.target.closest("#copyTop");
- if(ct){const ok=await copy($("#prompt").value),tip=$("#copyTip");if(ok)flag(ct);ct.querySelector(".lab").textContent=ok?"Αντιγράφηκε!":"Αντιγραφή εντολής";tip.textContent="";requestAnimationFrame(()=>tip.textContent=ok?"Τώρα επικόλληση (Ctrl+V) στην τεχνητή νοημοσύνη":"Επίλεξε το κείμενο και αντέγραψέ το");clearTimeout(tip._t);tip._t=setTimeout(()=>{tip.textContent="";ct.querySelector(".lab").textContent="Αντιγραφή εντολής"},2500);return}
+ if(ct){const ok=await copy($("#prompt").value),tip=$("#copyTip");if(ok){flag(ct);stepDone(1)}ct.querySelector(".lab").textContent=ok?"Αντιγράφηκε!":"Αντιγραφή εντολής";tip.textContent="";requestAnimationFrame(()=>tip.textContent=ok?"Τώρα επικόλληση (Ctrl+V) στην τεχνητή νοημοσύνη":"Επίλεξε το κείμενο και αντέγραψέ το");clearTimeout(tip._t);tip._t=setTimeout(()=>{tip.textContent="";ct.querySelector(".lab").textContent="Αντιγραφή εντολής"},2500);return}
  const c=e.target.closest("#copy");
- if(c){const ok=await copy($("#prompt").value);if(ok)flag(c);toast(ok?"Η εντολή αντιγράφηκε.":"Επίλεξε το κείμενο και αντέγραψέ το.")}
+ if(c){const ok=await copy($("#prompt").value);if(ok){flag(c);stepDone(1)}toast(ok?"Η εντολή αντιγράφηκε.":"Επίλεξε το κείμενο και αντέγραψέ το.")}
  if(e.target.closest("#print")){if(!$("#answer").value.trim()){toast("Επικόλλησε πρώτα την απάντηση.");$("#answer").focus();return}window.print()}
 });
 document.addEventListener("change",e=>{
@@ -583,14 +707,27 @@ function md(src){
 }
 function render(){
  const a=$("#answer").value;if(!a.trim()){$("#sheet").innerHTML="";return}
+ stepDone(2);
  const parts=a.split(/^\s*(?:#+\s*)?\**\s*ΛΥΣΕΙΣ\s*\**:?\s*$/m);
- let body=md(parts[0]);
+ /* name/date lines are printed in our own header, so drop the AI's copies */
+ const clean=parts[0].split("\n").filter(l=>!(/^[\s*#>-]*(Όνομα|Ονοματεπώνυμο|Ημερομηνία|Ημ\/νία|Τμήμα|Βαθμός)\s*:/i.test(l)&&l.length<120)).join("\n");
+ let body=md(clean);
  if(!/<h1/.test(body))body=body.replace(/^<(h2|h3|p)>(.*?)<\/\1>/,"<h1>$2</h1>");
- const school=$("#school").value.trim();
- $("#sheet").innerHTML=`<div class="school"><span>${esc(school||"Σχολείο: ______________________")}</span><span>Τάξη: ${G[grade-1]}</span></div>`+body+(parts[1]?`<div class="sol"><h2>Λύσεις</h2>${md(parts.slice(1).join("\n"))}</div>`:"");
+ let title="";body=body.replace(/<h1>(.*?)<\/h1>/,(m,x)=>{title=x;return""});
+ const school=$("#school").value.trim(),kind=(TYPES.find(t=>t[0]===type)||[,""])[1];
+ $("#sheet").innerHTML=`<header class="shd"><div class="shd-top"><span>${esc(school||"Σχολείο: ____________________")}</span><span>${esc(G[grade-1])} Δημοτικού${subj&&subj!=="Άλλο"?" · "+esc(subj):""}</span></div>`+
+  `<div class="shd-kind">${esc(kind)}</div><h1>${title||"Φύλλο εργασίας"}</h1>`+
+  `<div class="shd-f"><span class="f1">Όνομα:<i></i></span><span class="f2">Ημερομηνία:<i></i></span><span class="score"><i></i><small>Βαθμός</small></span></div></header>`+
+  `<div class="shb">${body}</div>`+(parts[1]?`<div class="sol"><h2>Λύσεις</h2>${md(parts.slice(1).join("\n"))}</div>`:"");
 }
 
 wipe();drawGrades();drawSubjects();drawTypes();drawAI();build();
+/* stepper: which step is on screen, which are done */
+{const links=[...document.querySelectorAll(".stepper a")],secs=["s1","s2","s3"].map(i=>document.getElementById(i).closest("section"));
+ const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const k=secs.indexOf(en.target);links.forEach((l,i)=>i===k?l.setAttribute("aria-current","step"):l.removeAttribute("aria-current"))}})},{rootMargin:"-45% 0px -50% 0px"});
+ secs.forEach(s=>io.observe(s));
+ window.stepDone=k=>{links[k]?.classList.add("done");secs[k]?.classList.add("done")};
+ stepDone(0);}
 </script>
 </body>
 </html>
