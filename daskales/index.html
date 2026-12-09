@@ -345,11 +345,11 @@ footer a{color:var(--muted)}
    </div>
    <div id="otherBox" hidden>
     <label class="lbl" for="otherSubj">Μάθημα και θέμα</label>
-    <input type="text" id="otherSubj" placeholder="π.χ. Θρησκευτικά: τα Χριστούγεννα">
+    <input type="text" id="otherSubj" autocomplete="off" placeholder="π.χ. Θρησκευτικά: τα Χριστούγεννα">
    </div>
    <div>
     <label class="lbl" for="focus">Τι να δώσει έμφαση <span class="opt">(προαιρετικό)</span></label>
-    <input type="text" id="focus" placeholder="π.χ. ουσιαστικά σε -ος, προπαίδεια του 7">
+    <input type="text" id="focus" autocomplete="off" placeholder="π.χ. ουσιαστικά σε -ος, προπαίδεια του 7">
    </div>
   </div>
 
@@ -380,7 +380,7 @@ footer a{color:var(--muted)}
   <details class="more">
    <summary>Έχεις δικό σου κείμενο; Επικόλλησέ το εδώ <span class="opt">(προαιρετικό)</span></summary>
    <p class="hint">Π.χ. το κείμενο του μαθήματος ή τις σημειώσεις σου. Οι ερωτήσεις θα βασιστούν σε αυτό. Μην γράφετε ονόματα μαθητών.</p>
-   <textarea id="text" placeholder="Επικόλληση κειμένου…"></textarea>
+   <textarea id="text" autocomplete="off" placeholder="Επικόλληση κειμένου…"></textarea>
   </details>
  </section>
 
@@ -389,7 +389,7 @@ footer a{color:var(--muted)}
   <ul class="summary" id="summary" aria-label="Οι επιλογές σου"></ul>
   <div class="ptop"><label class="lbl" for="prompt">Η εντολή <span class="opt">(μπορείς να την αλλάξεις)</span></label>
    <span class="copywrap"><button type="button" class="btn copybig" id="copyTop" aria-describedby="copyTip"><svg class="cp" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="ok" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lab">Αντιγραφή εντολής</span></button><span class="tip" id="copyTip" role="status"></span></span></div>
-  <textarea id="prompt" spellcheck="false"></textarea>
+  <textarea id="prompt" autocomplete="off" spellcheck="false"></textarea>
   <p class="hint" style="margin-top:6px">Πάτα «Αντιγραφή εντολής» και μετά επικόλληση (Ctrl+V) σε ChatGPT, Gemini ή όποια τεχνητή νοημοσύνη θέλεις.</p>
   <div class="ai" id="ai"></div>
   <p class="hint">Στα κουμπιά με «επικόλληση», η εντολή αντιγράφεται μόνη της. Μόλις ανοίξει η σελίδα, πάτα στο κουτί και Ctrl+V (στο κινητό: παρατεταμένο πάτημα → Επικόλληση).</p>
@@ -399,9 +399,9 @@ footer a{color:var(--muted)}
  <section class="card" id="out" aria-labelledby="s3">
   <div class="step"><b>3</b><div><h2 id="s3">Κάν' το όμορφο φύλλο για εκτύπωση</h2><p>Επικόλλησε την απάντηση και τύπωσε ή κράτα PDF.</p></div></div>
   <label class="lbl" for="answer">Επικόλλησε εδώ την απάντηση της τεχνητής νοημοσύνης</label>
-  <textarea id="answer" placeholder="Επικόλληση απάντησης…" style="min-height:140px"></textarea>
+  <textarea id="answer" autocomplete="off" placeholder="Επικόλληση απάντησης…" style="min-height:140px"></textarea>
   <div class="row" style="margin-top:14px">
-   <div><label class="lbl" for="school">Σχολείο <span class="opt">(προαιρετικό)</span></label><input type="text" id="school" placeholder="π.χ. 2ο Δημοτικό Σχολείο"></div>
+   <div><label class="lbl" for="school">Σχολείο <span class="opt">(προαιρετικό)</span></label><input type="text" id="school" autocomplete="off" placeholder="π.χ. 2ο Δημοτικό Σχολείο"></div>
    <div class="checks" style="align-items:end"><label><input type="checkbox" id="showSol"> Να τυπωθούν και οι λύσεις (σε χωριστή σελίδα)</label></div>
   </div>
   <div class="bar"><button class="btn" id="print" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Εκτύπωση ή PDF</button></div>
@@ -455,7 +455,10 @@ const TYPES=[
  ["epanalipsi","Επανάληψη κεφαλαίου","Σύνοψη και ασκήσεις"]
 ];
 const $=s=>document.querySelector(s);
-const st=JSON.parse(localStorage.getItem("dask")||"{}");
+function wipe(){["#otherSubj","#focus","#text","#prompt","#answer","#school"].forEach(i=>{const e=document.querySelector(i);if(e)e.value=""});const sh=document.querySelector("#sheet");if(sh)sh.innerHTML=""}
+addEventListener("pageshow",e=>{if(e.persisted){location.reload();return}setTimeout(()=>{wipe();drawGrades();drawSubjects();drawTypes();build()},0)});
+try{localStorage.removeItem("dask")}catch(e){}
+const st={}; /* privacy: nothing from the previous visitor is kept (shared school computers) */
 let grade=st.grade||3, subj=st.subj||"Γλώσσα", type=st.type||"test";
 {const q=new URLSearchParams(location.search);
  if(q.get("g")&&q.get("s")){const g=+q.get("g");if(g>=1&&g<=6){st.grade=st.g=g;st.subj=st.s=q.get("s");st.ch=q.get("ch")||"";grade=g;subj=q.get("s")}}
@@ -507,7 +510,7 @@ function build(){
  links(p);
  const tname=TYPES.find(t=>t[0]==type)[1];
  $("#summary").innerHTML=[G[grade-1]+" τάξη",subj==="Άλλο"?"Άλλο μάθημα":subj,chapName&&chapName.length>48?chapName.slice(0,46)+"…":chapName,tname,n+" ερωτήσεις"].filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("");
- localStorage.setItem("dask",JSON.stringify({grade,subj,type,g:grade,s:subj,ch:$("#chapter").value}));
+ 
 }
 
 /* [όνομα, περιγραφή, url, δέχεται ?q=, κύριο, μονόγραμμα, χρώμα] */
@@ -587,7 +590,7 @@ function render(){
  $("#sheet").innerHTML=`<div class="school"><span>${esc(school||"Σχολείο: ______________________")}</span><span>Τάξη: ${G[grade-1]}</span></div>`+body+(parts[1]?`<div class="sol"><h2>Λύσεις</h2>${md(parts.slice(1).join("\n"))}</div>`:"");
 }
 
-drawGrades();drawSubjects();drawTypes();drawAI();build();
+wipe();drawGrades();drawSubjects();drawTypes();drawAI();build();
 </script>
 </body>
 </html>
