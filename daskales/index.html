@@ -233,6 +233,11 @@ details.more summary{cursor:pointer;font-weight:600}
 #sheet .sol{break-before:page;border-top:2px dashed #aaa;margin-top:22px;padding-top:12px;font-size:14px;color:#333}
 #sheet.nosol .sol{display:none}
 
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.books div{background:var(--field);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.books h3{font-size:17px;margin-bottom:8px}
+.books a{display:inline-block;margin:0 6px 6px 0;padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:14px;font-weight:600;text-decoration:none}
+.books a:hover{background:var(--accent);color:var(--on-accent)}
 /* how + faq */
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;counter-reset:h}
 .how div{background:var(--field);border:1px solid var(--line);border-radius:16px;padding:18px}
@@ -288,7 +293,7 @@ footer a{color:var(--muted)}
  <div class="wrap">
   <nav>
    <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#f4c95d"/><path d="M18 44l6-22 8 14 8-14 6 22" fill="none" stroke="#1f4d3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Βοηθός Δασκάλου</a>
-   <div class="links"><a href="#pos">Πώς δουλεύει</a><a href="/">Όλες οι σελίδες</a></div>
+   <div class="links"><a href="#vivlia">Ανά τάξη</a><a href="#pos">Πώς δουλεύει</a><a href="/">Όλες οι σελίδες</a></div>
   </nav>
   <div class="hero-grid">
    <div>
@@ -403,6 +408,7 @@ footer a{color:var(--muted)}
   <div class="desk"><div id="sheet" class="nosol"></div></div>
  </section>
 
+ <section class="card" id="vivlia" aria-labelledby="s5"><h2 id="s5" style="font-size:clamp(24px,3vw,30px);margin-bottom:6px">Ανά τάξη και μάθημα</h2><p class="hint" style="margin:0 0 16px">Όλα τα κεφάλαια κάθε βιβλίου, με έτοιμα κουμπιά για τεστ, φύλλο εργασίας, κουίζ και επανάληψη.</p><div class="books"><div><h3>Α΄ Δημοτικού</h3><a href="/daskales/glossa-a/">Γλώσσα</a><a href="/daskales/mathimatika-a/">Μαθηματικά</a></div><div><h3>Β΄ Δημοτικού</h3><a href="/daskales/glossa-b/">Γλώσσα</a><a href="/daskales/mathimatika-b/">Μαθηματικά</a></div><div><h3>Γ΄ Δημοτικού</h3><a href="/daskales/glossa-g/">Γλώσσα</a><a href="/daskales/mathimatika-g/">Μαθηματικά</a><a href="/daskales/meleti-perivallontos-g/">Μελέτη Περιβάλλοντος</a><a href="/daskales/istoria-g/">Ιστορία</a><a href="/daskales/agglika-g/">Αγγλικά</a></div><div><h3>Δ΄ Δημοτικού</h3><a href="/daskales/glossa-d/">Γλώσσα</a><a href="/daskales/mathimatika-d/">Μαθηματικά</a><a href="/daskales/meleti-perivallontos-d/">Μελέτη Περιβάλλοντος</a><a href="/daskales/istoria-d/">Ιστορία</a><a href="/daskales/agglika-d/">Αγγλικά</a></div><div><h3>Ε΄ Δημοτικού</h3><a href="/daskales/glossa-e/">Γλώσσα</a><a href="/daskales/mathimatika-e/">Μαθηματικά</a><a href="/daskales/istoria-e/">Ιστορία</a><a href="/daskales/geografia-e/">Γεωγραφία</a><a href="/daskales/fysika-e/">Φυσικά</a><a href="/daskales/agglika-e/">Αγγλικά</a></div><div><h3>ΣΤ΄ Δημοτικού</h3><a href="/daskales/glossa-st/">Γλώσσα</a><a href="/daskales/mathimatika-st/">Μαθηματικά</a><a href="/daskales/istoria-st/">Ιστορία</a><a href="/daskales/geografia-st/">Γεωγραφία</a><a href="/daskales/fysika-st/">Φυσικά</a><a href="/daskales/agglika-st/">Αγγλικά</a></div></div></section>
  <section class="card" id="pos" aria-labelledby="s4">
   <h2 id="s4" style="font-size:clamp(24px,3vw,30px);margin-bottom:16px">Πώς δουλεύει</h2>
   <div class="how">
@@ -451,6 +457,9 @@ const TYPES=[
 const $=s=>document.querySelector(s);
 const st=JSON.parse(localStorage.getItem("dask")||"{}");
 let grade=st.grade||3, subj=st.subj||"Γλώσσα", type=st.type||"test";
+{const q=new URLSearchParams(location.search);
+ if(q.get("g")&&q.get("s")){const g=+q.get("g");if(g>=1&&g<=6){st.grade=st.g=g;st.subj=st.s=q.get("s");st.ch=q.get("ch")||"";grade=g;subj=q.get("s")}}
+ if(q.get("t")&&["test","fyllo","epipeda","quiz","sxedio","katanoisi","paixnidi","epanalipsi"].includes(q.get("t")))type=q.get("t");}
 
 function radio(name,val,text,checked){return `<label><input type="radio" name="${name}" value="${val}"${checked?" checked":""}><span>${text}</span></label>`}
 function subjects(){return [...new Set(DATA.filter(b=>b.g==grade).map(b=>b.s))]}
