@@ -193,6 +193,7 @@ details.more summary{cursor:pointer;font-weight:600}
 .ai .main .mono{background:var(--sun);color:#1b2a22}
 .ai .badge{position:absolute;top:-9px;right:12px;padding:2px 9px;border-radius:999px;background:var(--sun);color:#1b2a22;font-size:12px;font-weight:700}
 .ai .tag{display:inline-block;margin-left:4px;padding:0 6px;border-radius:6px;background:light-dark(#efe9da,#26332c);font-size:11.5px;font-weight:600;color:var(--muted);vertical-align:1px}
+.ai .tag[hidden]{display:none}
 .ai button .mono{background:light-dark(#e9e4d6,#26332c);color:var(--ink)}
 .ai button .mono svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
 .ai button .ok{display:none}
@@ -202,6 +203,15 @@ details.more summary{cursor:pointer;font-weight:600}
 .warn{display:flex;gap:12px;align-items:flex-start;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:14px;padding:14px 16px;font-size:15px;margin-top:16px}
 .warn svg{flex:none;width:22px;height:22px;color:#c58a12;fill:none;stroke:currentColor;stroke-width:2;margin-top:1px}
 
+.ptop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin-bottom:8px}
+.ptop .lbl{margin:0}
+.copywrap{position:relative;display:inline-flex}
+.copybig{min-height:44px;padding:10px 18px;background:var(--sun);color:#1b2a22}
+.copybig .ok{display:none}
+.copybig[data-copied]{background:var(--accent);color:var(--on-accent)}
+.copybig[data-copied] .ok{display:block}.copybig[data-copied] .cp{display:none}
+.copywrap .tip{position:absolute;right:0;top:calc(100% + 6px);padding:4px 10px;border-radius:8px;background:var(--ink);color:var(--paper);font-size:13px;white-space:nowrap;opacity:0;transition:opacity .15s;pointer-events:none}
+.copywrap .tip:not(:empty){opacity:1}
 /* step 3 */
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:0;background:var(--accent);color:var(--on-accent);font:650 16px var(--sans);cursor:pointer;text-decoration:none;transition:filter .15s}
 .btn:hover{filter:brightness(1.1)}
@@ -370,8 +380,10 @@ footer a{color:var(--muted)}
  <section class="card" aria-labelledby="s2">
   <div class="step"><b>2</b><div><h2 id="s2">Στείλ' το στην τεχνητή νοημοσύνη</h2><p>Η εντολή είναι έτοιμη. Διάλεξε πού θα πάει.</p></div></div>
   <ul class="summary" id="summary" aria-label="Οι επιλογές σου"></ul>
-  <label class="lbl" for="prompt">Η εντολή <span class="opt">(μπορείς να την αλλάξεις)</span></label>
+  <div class="ptop"><label class="lbl" for="prompt">Η εντολή <span class="opt">(μπορείς να την αλλάξεις)</span></label>
+   <span class="copywrap"><button type="button" class="btn copybig" id="copyTop" aria-describedby="copyTip"><svg class="cp" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="ok" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lab">Αντιγραφή εντολής</span></button><span class="tip" id="copyTip" role="status"></span></span></div>
   <textarea id="prompt" spellcheck="false"></textarea>
+  <p class="hint" style="margin-top:6px">Πάτα «Αντιγραφή εντολής» και μετά επικόλληση (Ctrl+V) σε ChatGPT, Gemini ή όποια τεχνητή νοημοσύνη θέλεις.</p>
   <div class="ai" id="ai"></div>
   <p class="hint">Στα κουμπιά με «επικόλληση», η εντολή αντιγράφεται μόνη της. Μόλις ανοίξει η σελίδα, πάτα στο κουτί και Ctrl+V (στο κινητό: παρατεταμένο πάτημα → Επικόλληση).</p>
   <div class="warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19z" stroke-linejoin="round"/><path d="M12 10v4M12 17.5v.01" stroke-linecap="round"/></svg><div><strong>Πάντα έλεγχος:</strong> η τεχνητή νοημοσύνη κάνει λάθη. Διάβασε και διόρθωσε το υλικό πριν το δώσεις στα παιδιά.</div></div>
@@ -518,6 +530,8 @@ function flag(btn){clearTimeout(btn._t);btn.setAttribute("data-copied","");btn._
 document.addEventListener("click",async e=>{
  const a=e.target.closest("#ai a");
  if(a){if(a.dataset.paste){copy($("#prompt").value);toast("Η εντολή αντιγράφηκε. Στη σελίδα που άνοιξε: πάτα στο κουτί και Ctrl+V.")}return}
+ const ct=e.target.closest("#copyTop");
+ if(ct){const ok=await copy($("#prompt").value),tip=$("#copyTip");if(ok)flag(ct);ct.querySelector(".lab").textContent=ok?"Αντιγράφηκε!":"Αντιγραφή εντολής";tip.textContent="";requestAnimationFrame(()=>tip.textContent=ok?"Τώρα επικόλληση (Ctrl+V) στην τεχνητή νοημοσύνη":"Επίλεξε το κείμενο και αντέγραψέ το");clearTimeout(tip._t);tip._t=setTimeout(()=>{tip.textContent="";ct.querySelector(".lab").textContent="Αντιγραφή εντολής"},2500);return}
  const c=e.target.closest("#copy");
  if(c){const ok=await copy($("#prompt").value);if(ok)flag(c);toast(ok?"Η εντολή αντιγράφηκε.":"Επίλεξε το κείμενο και αντέγραψέ το.")}
  if(e.target.closest("#print")){if(!$("#answer").value.trim()){toast("Επικόλλησε πρώτα την απάντηση.");$("#answer").focus();return}window.print()}
