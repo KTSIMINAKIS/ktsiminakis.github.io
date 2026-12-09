@@ -217,14 +217,15 @@ details.more summary{cursor:pointer;font-weight:600}
 .btn:hover{filter:brightness(1.1)}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .desk{margin-top:18px;padding:22px;border-radius:16px;background:light-dark(#ebe5d6,#0a100d);background-image:radial-gradient(light-dark(rgba(0,0,0,.05),rgba(255,255,255,.04)) 1px,transparent 1px);background-size:14px 14px;overflow:auto}
-#sheet{color-scheme:light;background:#fff;color:#111;border-radius:4px;padding:16mm 15mm;margin:0 auto;max-width:210mm;min-height:180px;font:15.5px/1.55 Literata,"Noto Serif",Georgia,serif;box-shadow:0 1px 2px rgba(0,0,0,.08),0 20px 40px -24px rgba(0,0,0,.45)}
+#sheet{color-scheme:light;background:#fff;color:#111;border-radius:4px;padding:16mm 15mm;margin:0 auto;max-width:210mm;min-height:180px;font:17px/1.75 Literata,"Noto Serif",Georgia,serif;font-variant-numeric:lining-nums;box-shadow:0 1px 2px rgba(0,0,0,.08),0 20px 40px -24px rgba(0,0,0,.45)}
 #sheet:empty{display:grid;place-items:center;text-align:center}
 #sheet:empty::before{content:"Εδώ θα εμφανιστεί το φύλλο σας, έτοιμο για εκτύπωση.";color:#9a9488;font-family:var(--sans)}
-#sheet .school{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:#444;border-bottom:1.5px solid #222;padding-bottom:6px;margin-bottom:14px}
-#sheet h1{font-size:22px;text-align:center;margin:4px 0 10px}
-#sheet h2{font-size:18px;margin:16px 0 6px}
+#sheet .school{font-family:Commissioner,system-ui,sans-serif;display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:#444;border-bottom:1.5px solid #222;padding-bottom:6px;margin-bottom:14px}
+#sheet h1{font-size:25px;text-align:center;margin:4px 0 10px}
+#sheet h2{font-size:19px;margin:16px 0 6px}
 #sheet h3{font-size:16px;margin:12px 0 4px}
 #sheet p{margin:6px 0}
+#sheet .blank{display:inline-block;min-width:6.5em;border-bottom:1.3px solid #333;height:1.1em;vertical-align:-2px}
 #sheet ol,#sheet ul{margin:6px 0;padding-left:24px}
 #sheet li{margin:6px 0;break-inside:avoid}
 #sheet table{border-collapse:collapse;width:100%;margin:8px 0}
@@ -278,6 +279,7 @@ footer a{color:var(--muted)}
  #out,.desk{border:0;box-shadow:none;padding:0;margin:0;background:#fff;animation:none}
  #sheet{border:0;padding:0;margin:0;max-width:none;box-shadow:none}
  @page{size:A4;margin:15mm}
+ #sheet{font-size:13pt}
 }
 </style>
 </head>
@@ -489,7 +491,7 @@ function build(){
 Οδηγίες:
 - Γράψε σε απλά και σωστά ελληνικά, στο μονοτονικό, κατάλληλα για την ηλικία.
 - Μείνε στην ύλη της τάξης όπως ορίζει το πρόγραμμα σπουδών. Μην επινοείς σελίδες, αποσπάσματα ή εικόνες του βιβλίου.${$("#easy").checked?"\n- Προσαρμογή για παιδιά με μαθησιακές δυσκολίες: σύντομες προτάσεις, μία οδηγία κάθε φορά, παράδειγμα στην αρχή κάθε άσκησης.":""}${$("#fun").checked?"\n- Ύφος ζωντανό και παιχνιδιάρικο, με παραδείγματα από την καθημερινή ζωή των παιδιών.":""}
-- Μορφή: στην αρχή έναν τίτλο, μετά τη γραμμή «Όνομα: ______________ Ημερομηνία: __________». Αρίθμησε τις ασκήσεις. Για τα κενά χρησιμοποίησε ______. Χωρίς emoji.`;
+- Μορφή: στην αρχή έναν τίτλο, μετά τη γραμμή «Όνομα: ______________ Ημερομηνία: __________». Αρίθμησε τις ασκήσεις. Για τα κενά χρησιμοποίησε ______. Μη δείχνεις τη σωστή απάντηση μέσα στις ερωτήσεις (π.χ. με έντονα γράμματα). Χωρίς emoji.`;
  p+=$("#sol").checked?`\n- Στο τέλος γράψε σε δική της γραμμή τη λέξη ΛΥΣΕΙΣ και μετά τις σωστές απαντήσεις για τον δάσκαλο.`:`\n- Μη δώσεις λύσεις.`;
  if(text)p+=`\n\nΚείμενο:\n"""\n${text.slice(0,6000)}\n"""`;
  $("#prompt").value=p;
@@ -549,7 +551,7 @@ document.addEventListener("input",e=>{
  if(["answer","school"].includes(e.target.id))render();
 });
 
-function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<em>$2</em>")}
+function inline(s){return esc(s).replace(/_{3,}/g,'<span class="blank"></span>').replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<em>$2</em>")}
 function md(src){
  const L=src.replace(/\r/g,"").split("\n");let h="",list=null,tbl=null;
  const close=()=>{if(list){h+=`</${list}>`;list=null}if(tbl){h+="</table>";tbl=null}};
