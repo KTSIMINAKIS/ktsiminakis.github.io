@@ -357,6 +357,8 @@ legend,.lbl{display:flex;align-items:center;gap:9px;font-size:15.5px;color:var(-
 #sheet .shb h3{break-after:avoid}
 #sheet ol>li::marker{font-weight:800;color:var(--ac)}
 #sheet ul>li::marker{color:var(--ac)}
+#sheet ul.opts{list-style:none;padding-left:30px;display:flex;flex-wrap:wrap;gap:2px 28px;margin:2px 0 10px}
+#sheet ul.opts li{margin:2px 0}
 #sheet .blank{border-bottom-style:dotted;border-bottom-width:2px;min-width:7.5em}
 #sheet table{border-radius:6px;overflow:hidden}
 #sheet th,#sheet tr:first-child td{background:#f3f3ff;font-weight:700}
@@ -693,8 +695,10 @@ document.addEventListener("input",e=>{
 });
 
 function inline(s){return esc(s).replace(/\s*[☐□▢◻⬜❏❑]\uFE0F?\s*/g,' <span class="cb"></span>').replace(/_{3,}/g,'<span class="blank"></span>').replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<em>$2</em>")}
+function unesc(src){ /* copied answers keep markdown escapes: \_\_\_ for blanks, 1\. for numbers */
+ return src.replace(/(?:\\_)+/g,m=>"_".repeat(m.length/2)).replace(/\\([\\`*{}\[\]()#+\-.!|~>=])/g,(m,c)=>c==="*"?"\u2217":c)}
 function md(src){
- const L=src.replace(/\r/g,"").split("\n");let h="",list=null,tbl=null;
+ const L=unesc(src).replace(/\r/g,"").split("\n");let h="",list=null,tbl=null;
  const close=()=>{if(list){h+=`</${list}>`;list=null}if(tbl){h+="</table>";tbl=null}};
  for(let raw of L){const l=raw.trim();
   if(!l){close();continue}
@@ -724,6 +728,8 @@ function render(){
   `<div class="shd-kind">${esc(kind)}</div><h1>${title||"Φύλλο εργασίας"}</h1>`+
   `<div class="shd-f"><span class="f1">Όνομα:<i></i></span><span class="f2">Ημερομηνία:<i></i></span><span class="score"><i></i><small>Βαθμός</small></span></div></header>`+
   `<div class="shb">${body}</div>`+(parts[1]?`<div class="sol"><h2>Λύσεις</h2>${md(parts.slice(1).join("\n"))}</div>`:"");
+ /* answer choices α) β) γ) as a clean option list */
+ $("#sheet").querySelectorAll("ul").forEach(u=>{const li=[...u.children];if(li.length&&li.every(x=>/^\s*\(?[α-ωa-dΑ-Δ][.)]\s/.test(x.textContent)))u.classList.add("opts")});
 }
 
 wipe();drawGrades();drawSubjects();drawTypes();drawAI();build();
