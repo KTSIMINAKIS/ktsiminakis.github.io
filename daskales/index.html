@@ -338,6 +338,9 @@ legend,.lbl{display:flex;align-items:center;gap:9px;font-size:15.5px;color:var(-
 /* printable sheet */
 #sheet{print-color-adjust:exact;-webkit-print-color-adjust:exact;--ac:var(--c2)}
 #sheet .shd{margin:0 0 6mm}
+#sheet .cb{display:inline-block;width:.95em;height:.95em;border:1.6px solid #333;border-radius:3px;vertical-align:-.12em;margin:0 .3em 0 .15em;background:#fff}
+
+
 #sheet .shd-top{display:flex;justify-content:space-between;gap:12px;font:500 12.5px Commissioner,system-ui,sans-serif;color:#555;padding-bottom:5px;border-bottom:1px solid #ddd}
 #sheet .shd-kind{display:inline-block;margin:12px 0 2px;padding:3px 12px;border-radius:999px;background:#eef0ff;color:#3d3db0;font:700 12px Commissioner,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 #sheet .shd h1{font-size:26px;text-align:left;margin:6px 0 12px;line-height:1.2}
@@ -348,6 +351,8 @@ legend,.lbl{display:flex;align-items:center;gap:9px;font-size:15.5px;color:var(-
 #sheet .score i{flex:none;width:58px;height:58px;border:2px solid var(--ac);border-radius:50%;position:relative}
 #sheet .score i::after{content:"/ 20";position:absolute;right:-2px;bottom:-4px;font:600 10px Commissioner,sans-serif;color:#777;display:none}
 #sheet .score small{font-size:11px;color:#666}
+/* print: the variable sans breaks some glyphs (Σ) in Chrome PDFs → the sheet uses Literata only */
+#sheet .shd .shd-top,#sheet .shd .shd-f,#sheet .shd .shd-kind,#sheet .school{font-family:Literata,"Noto Serif",Georgia,serif}
 #sheet .shb h2{font-size:18px;margin:18px 0 8px;padding:5px 12px;border-left:5px solid var(--ac);background:linear-gradient(90deg,#f1f1ff,transparent);border-radius:0 8px 8px 0;break-after:avoid}
 #sheet .shb h3{break-after:avoid}
 #sheet ol>li::marker{font-weight:800;color:var(--ac)}
@@ -403,7 +408,7 @@ input[type=text],select,textarea{background:light-dark(rgba(255,255,255,.85),rgb
  main{margin:0}
  #out,.desk{border:0;box-shadow:none;padding:0;margin:0;background:#fff;animation:none}
  #out::before{display:none!important}
- #out{overflow:visible!important}
+ #out,.desk,#sheet{overflow:visible!important;border-radius:0!important}
  #sheet{border:0;padding:0;margin:0;max-width:none;box-shadow:none}
  @page{size:A4;margin:14mm 15mm 16mm;@bottom-right{content:counter(page) " / " counter(pages);font:9pt Commissioner,sans-serif;color:#888}@bottom-left{content:"Βοηθός Δασκάλου · ktsiminakis.github.io/daskales";font:8pt Commissioner,sans-serif;color:#aaa}}
  #sheet{font-size:13pt}
@@ -687,7 +692,7 @@ document.addEventListener("input",e=>{
  if(["answer","school"].includes(e.target.id))render();
 });
 
-function inline(s){return esc(s).replace(/_{3,}/g,'<span class="blank"></span>').replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<em>$2</em>")}
+function inline(s){return esc(s).replace(/\s*[☐□▢◻⬜❏❑]\uFE0F?\s*/g,' <span class="cb"></span>').replace(/_{3,}/g,'<span class="blank"></span>').replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<em>$2</em>")}
 function md(src){
  const L=src.replace(/\r/g,"").split("\n");let h="",list=null,tbl=null;
  const close=()=>{if(list){h+=`</${list}>`;list=null}if(tbl){h+="</table>";tbl=null}};
@@ -696,7 +701,7 @@ function md(src){
   if(/^\|.*\|$/.test(l)){if(/^\|[\s:|-]+\|$/.test(l))continue;if(list){h+=`</${list}>`;list=null}if(!tbl){h+="<table>";tbl=1}h+="<tr>"+l.slice(1,-1).split("|").map(c=>`<td>${inline(c.trim())}</td>`).join("")+"</tr>";continue}
   if(tbl){h+="</table>";tbl=null}
   let m;
-  if(m=l.match(/^(#{1,4})\s+(.*)$/)){close();const k=Math.min(m[1].length,3);h+=`<h${k}>${inline(m[2].replace(/\*\*/g,""))}</h${k}>`;continue}
+  if(m=l.match(/^(#{1,4})\s+(.*)$/)){close();const k=Math.min(m[1].length,3);h+=`<h${k}>${inline(m[2].replace(/\*\*/g,"").replace(/^(?:[\p{Extended_Pictographic}\u{1F537}-\u{1F539}\uFE0F\u200D]+\s*)+/u,""))}</h${k}>`;continue}
   if(/^(-{3,}|\*{3,}|_{3,})$/.test(l)){close();continue}
   if(m=l.match(/^(\d+)[.)]\s+(.*)$/)){if(list!=="ol"){close();h+=`<ol start="${m[1]}">`;list="ol"}h+=`<li>${inline(m[2])}</li>`;continue}
   if(m=l.match(/^[-*•]\s+(.*)$/)){if(list!=="ul"){close();h+="<ul>";list="ul"}h+=`<li>${inline(m[1])}</li>`;continue}
