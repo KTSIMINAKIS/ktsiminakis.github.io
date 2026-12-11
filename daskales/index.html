@@ -227,6 +227,17 @@ details.more summary{cursor:pointer;font-weight:600}
 #sheet h3{font-size:16px;margin:12px 0 4px}
 #sheet p{margin:6px 0}
 #sheet .blank{display:inline-block;min-width:6.5em;border-bottom:1.3px solid #333;height:1.1em;vertical-align:-2px}
+#sheet .fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.15;margin:0 .12em}
+#sheet .fr>span{display:block;padding:0 .2em}#sheet .fr>.fd{border-top:1.4px solid currentColor}
+#sheet .fr .blank{min-width:1.6em;height:1em}#sheet .sq{border-top:1.3px solid currentColor;padding:0 .1em}
+#sheet .bx{display:inline-block;border:1.3px solid currentColor;min-width:1.4em;min-height:1.1em;padding:0 .2em;vertical-align:middle;line-height:1.1}
+#sheet .pic{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px;vertical-align:middle;max-width:100%;margin:2px .2em}
+#sheet .pic svg{width:1.7em;height:1.7em}#sheet .pic .gap{width:.5em}
+#sheet .kouti{display:inline-block;width:1.7em;height:1.7em;border:2px solid #333;border-radius:6px;vertical-align:middle;margin:0 .15em}
+/* the youngest (Α΄–Β΄): big letters, room to write with a thick pencil */
+#sheet.g12{font-size:22px;line-height:1.95}#sheet.g12 .shb h1,#sheet.g12 h1{font-size:29px}
+#sheet.g12 li{margin:16px 0}#sheet.g12 .blank{min-width:4.2em;height:1.3em}#sheet.g12 .pic svg{width:1.9em;height:1.9em}
+#sheet.g34{font-size:19px;line-height:1.85}#sheet.g34 li{margin:10px 0}
 #sheet ol,#sheet ul{margin:6px 0;padding-left:24px}
 #sheet li{margin:6px 0;break-inside:avoid}
 #sheet table{border-collapse:collapse;width:100%;margin:8px 0}
@@ -336,6 +347,11 @@ legend,.lbl{display:flex;align-items:center;gap:9px;font-size:15.5px;color:var(-
 .btn#print,.copybig{box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 12px 22px -14px rgba(0,0,0,.5)}
 .st3 .btn#print{background:linear-gradient(180deg,#f58a5f,var(--c3));color:#fff;font-size:17px;padding:14px 26px}
 .ai a,.ai button{border-bottom-width:3px}
+.pastebox{display:grid;gap:6px;margin:4px 0 14px}.pastebox .hint{margin:0}
+.st3 .btn.pastebtn{justify-self:start;background:linear-gradient(180deg,#f58a5f,var(--c3));color:#fff;font-size:18px;padding:15px 28px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 12px 22px -14px rgba(0,0,0,.5)}
+.pastebtn.call{animation:callme 1.2s ease-in-out 3}
+@keyframes callme{50%{transform:scale(1.06);box-shadow:0 0 0 8px color-mix(in srgb,var(--c3) 30%,transparent)}}
+@media (prefers-reduced-motion:reduce){.pastebtn.call{animation:none;outline:3px solid var(--c3)}}
 /* printable sheet */
 #sheet{print-color-adjust:exact;-webkit-print-color-adjust:exact;--ac:var(--c2)}
 #sheet .shd{margin:0 0 6mm}
@@ -530,7 +546,9 @@ input[type=text],select,textarea{background:light-dark(rgba(255,255,255,.85),rgb
 
  <section class="card st3" id="out" aria-labelledby="s3">
   <div class="step"><b>3</b><div><h2 id="s3">Κάν' το όμορφο φύλλο για εκτύπωση</h2><p>Αντέγραψε την απάντηση της AI, επικόλλησέ την εδώ και πάτα «Εκτύπωση ή PDF».</p></div></div>
-  <label class="lbl" for="answer">Επικόλλησε εδώ την απάντηση της τεχνητής νοημοσύνης</label>
+  <div class="pastebox"><button type="button" class="btn pastebtn" id="pasteBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/></svg>Επικόλληση απάντησης</button>
+   <p class="hint">Στο ChatGPT ή στο Gemini πάτα το κουμπί αντιγραφής <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-2px"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg> κάτω από την απάντηση, έλα πίσω εδώ και πάτα «Επικόλληση απάντησης».</p></div>
+  <label class="lbl" for="answer">ή επικόλλησέ την εδώ (Ctrl+V)</label>
   <textarea id="answer" autocomplete="off" placeholder="Επικόλληση απάντησης…" style="min-height:140px"></textarea>
   <div class="row" style="margin-top:14px">
    <div><label class="lbl" for="school">Σχολείο <span class="opt">(προαιρετικό)</span></label><input type="text" id="school" autocomplete="off" placeholder="π.χ. 2ο Δημοτικό Σχολείο"></div>
@@ -588,7 +606,28 @@ const TYPES=[
 ];
 const $=s=>document.querySelector(s);
 function wipe(){["#otherSubj","#focus","#text","#prompt","#answer","#school"].forEach(i=>{const e=document.querySelector(i);if(e)e.value=""});const sh=document.querySelector("#sheet");if(sh)sh.innerHTML=""}
-addEventListener("pageshow",e=>{if(e.persisted){location.reload();return}setTimeout(()=>{wipe();drawGrades();drawSubjects();drawTypes();build()},0)});
+addEventListener("pageshow",e=>{if(e.persisted){location.reload();return}setTimeout(()=>{/* easier round trip: one-click paste, and a nudge when the teacher comes back from the AI tab */
+let waitingAI=false;
+function afterPaste(){render();if($("#answer").value.trim()){$("#sheet").scrollIntoView({behavior:"smooth",block:"start"});toast("Έτοιμο! Έλεγξε το φύλλο και πάτα «Εκτύπωση ή PDF».")}}
+$("#pasteBtn").addEventListener("click",async()=>{
+ toast("Αν ο browser ρωτήσει για το πρόχειρο, πάτα «Να επιτρέπεται».");
+ let t="";try{t=await Promise.race([navigator.clipboard.readText(),new Promise((_,no)=>setTimeout(()=>no("slow"),8000))])}catch(e){}
+ if(t&&t.trim()){$("#answer").value=t;waitingAI=false;afterPaste()}
+ else{$("#answer").focus();toast("Πάτα τώρα Ctrl+V (στο κινητό: παρατεταμένο πάτημα → Επικόλληση).")}
+});
+$("#answer").addEventListener("paste",e=>{waitingAI=false;
+ /* a whole new answer replaces the old one instead of landing in the middle of it */
+ const t=e.clipboardData&&e.clipboardData.getData("text/plain");const a=$("#answer");
+ if(t&&t.length>150&&a.value.trim()&&a.selectionStart===a.selectionEnd){e.preventDefault();a.value=t}
+ setTimeout(afterPaste,50)});
+document.addEventListener("click",e=>{if(e.target.closest("#ai a,#ai button,#copyTop"))waitingAI=true});
+document.addEventListener("visibilitychange",()=>{
+ if(document.visibilityState!=="visible"||!waitingAI||$("#answer").value.trim())return;
+ $("#out").scrollIntoView({behavior:"smooth",block:"start"});
+ const b=$("#pasteBtn");b.classList.remove("call");void b.offsetWidth;b.classList.add("call");b.focus({preventScroll:true});
+ toast("Καλώς ήρθες πίσω! Αντέγραψες την απάντηση; Πάτα «Επικόλληση απάντησης».");
+});
+wipe();drawGrades();drawSubjects();drawTypes();build()},0)});
 try{localStorage.removeItem("dask")}catch(e){}
 const st={}; /* privacy: nothing from the previous visitor is kept (shared school computers) */
 let grade=st.grade||3, subj=st.subj||"Γλώσσα", type=st.type||"test";
@@ -635,7 +674,9 @@ function build(){
 Οδηγίες:
 - Γράψε σε απλά και σωστά ελληνικά, στο μονοτονικό, κατάλληλα για την ηλικία.
 - Μείνε στην ύλη της τάξης όπως ορίζει το πρόγραμμα σπουδών. Μην επινοείς σελίδες, αποσπάσματα ή εικόνες του βιβλίου.${$("#easy").checked?"\n- Προσαρμογή για παιδιά με μαθησιακές δυσκολίες: σύντομες προτάσεις, μία οδηγία κάθε φορά, παράδειγμα στην αρχή κάθε άσκησης.":""}${$("#fun").checked?"\n- Ύφος ζωντανό και παιχνιδιάρικο, με παραδείγματα από την καθημερινή ζωή των παιδιών.":""}
-- Μορφή: στην αρχή έναν τίτλο, μετά τη γραμμή «Όνομα: ______________ Ημερομηνία: __________». Αρίθμησε τις ασκήσεις. Για τα κενά χρησιμοποίησε ______. Μη δείχνεις τη σωστή απάντηση μέσα στις ερωτήσεις (π.χ. με έντονα γράμματα). Χωρίς emoji.`;
+- Μορφή: στην αρχή έναν τίτλο, μετά τη γραμμή «Όνομα: ______________ Ημερομηνία: __________». Αρίθμησε τις ασκήσεις. Για τα κενά χρησιμοποίησε ______. Μη δείχνεις τη σωστή απάντηση μέσα στις ερωτήσεις (π.χ. με έντονα γράμματα). Χωρίς emoji. Χωρίς LaTeX και σύμβολα $: γράψε τα κλάσματα απλά, π.χ. 3/4, και τις πράξεις με × και :.`;
+ if(grade<=2&&!["sxedio"].includes(type))p+=`\n- Τα παιδιά τώρα μαθαίνουν να διαβάζουν: μία σύντομη οδηγία σε κάθε άσκηση, λίγες και απλές λέξεις, μικροί αριθμοί, το πολύ ${Math.min(+n,8)} ασκήσεις.\n- Βάλε εικόνες όπου βοηθούν (μέτρημα, πρόσθεση, αφαίρεση, σύγκριση): γράψε σε αγκύλες το αντικείμενο και πόσα, π.χ. «[μήλο×4] και [μήλο×2] κάνουν [κουτί]». Διάλεξε μόνο από: μήλο, αχλάδι, πορτοκάλι, μπάλα, αστέρι, ψάρι, λουλούδι, αυτοκίνητο, μολύβι, πουλί, καρδιά, μπαλόνι, καραμέλα, κύβος, φύλλο, βιβλίο, ήλιος, δέντρο. Μέχρι 10 από το καθένα. Για κουτάκι απάντησης γράψε [κουτί].`;
+ else if((grade===3||grade===4)&&subj==="Μαθηματικά"&&!["sxedio"].includes(type))p+=`\n- Αν βοηθά σε κάποια άσκηση, μπορείς να βάλεις εικόνες σε αγκύλες, π.χ. [μπάλα×6]. Μόνο από: μήλο, αχλάδι, πορτοκάλι, μπάλα, αστέρι, ψάρι, λουλούδι, αυτοκίνητο, μολύβι, πουλί, καρδιά, μπαλόνι, καραμέλα, κύβος, φύλλο, βιβλίο, ήλιος, δέντρο.`;
  p+=$("#sol").checked?`\n- Στο τέλος γράψε σε δική της γραμμή τη λέξη ΛΥΣΕΙΣ και μετά τις σωστές απαντήσεις για τον δάσκαλο.`:`\n- Μη δώσεις λύσεις.`;
  if(text)p+=`\n\nΚείμενο:\n"""\n${text.slice(0,6000)}\n"""`;
  $("#prompt").value=p;
@@ -683,7 +724,7 @@ document.addEventListener("click",async e=>{
  if(e.target.closest("#print")){if(!$("#answer").value.trim()){toast("Επικόλλησε πρώτα την απάντηση.");$("#answer").focus();return}window.print()}
 });
 document.addEventListener("change",e=>{
- if(e.target.name==="g"){grade=+e.target.value;drawSubjects()}
+ if(e.target.name==="g"){grade=+e.target.value;const c=$("#count");if(grade<=2&&c.value==="10")c.value=6;else if(grade>2&&c.value==="6")c.value=10;$("#countOut").textContent=c.value;drawSubjects()}
  if(e.target.name==="s"){subj=e.target.value;drawChapters()}
  if(e.target.name==="t")type=e.target.value;
  if(e.target.id==="showSol")$("#sheet").classList.toggle("nosol",!e.target.checked);
@@ -695,11 +736,66 @@ document.addEventListener("input",e=>{
  if(["answer","school"].includes(e.target.id))render();
 });
 
-function inline(s){return esc(s).replace(/\s*[☐□▢◻⬜❏❑]\uFE0F?\s*/g,' <span class="cb"></span>').replace(/_{3,}/g,'<span class="blank"></span>').replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<em>$2</em>")}
+function inline(s){return esc(s).replace(/\s*-+&gt;\s*/g," → ").replace(/\s*=&gt;\s*/g," ⇒ ").replace(/\s*[☐□▢◻⬜❏❑]\uFE0F?\s*/g,' <span class="cb"></span>').replace(/_{3,}/g,'<span class="blank"></span>').replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<em>$2</em>")}
 function unesc(src){ /* copied answers keep markdown escapes: \_\_\_ for blanks, 1\. for numbers */
  return src.replace(/(?:\\_)+/g,m=>"_".repeat(m.length/2)).replace(/\\([\\`*{}\[\]()#+\-.!|~>=])/g,(m,c)=>c==="*"?"\u2217":c)}
+
+
+/* pictures for the youngest: the AI writes [μήλο×4] and we draw 4 apples (our own line art, prints in black-and-white, can be coloured) */
+const PIC={"μήλο": "<path d=\"M24 15c-4-3-13-2-15 6-2 9 4 20 10 20 2 0 3-1 5-1s3 1 5 1c6 0 12-11 10-20-2-8-11-9-15-6z\" fill=\"#f7b2aa\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 15c0-4 1-7 3-9\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 11c3-3 7-3 9-1-3 3-6 3-9 1z\" fill=\"#b8dea3\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "αχλάδι": "<path d=\"M24 11c-3 0-5 3-5 7 0 4-7 7-7 14 0 6 5 9 12 9s12-3 12-9c0-7-7-10-7-14 0-4-2-7-5-7z\" fill=\"#dcebaa\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 11c0-3 1-5 2-6\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "πορτοκάλι": "<circle cx=\"24\" cy=\"26\" r=\"14\" fill=\"#fcd29f\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 12c1-3 4-5 8-5-1 4-4 6-8 5z\" fill=\"#b8dea3\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"19\" cy=\"23\" r=\".9\" fill=\"#222\"/><circle cx=\"28\" cy=\"29\" r=\".9\" fill=\"#222\"/><circle cx=\"25\" cy=\"21\" r=\".9\" fill=\"#222\"/>", "μπάλα": "<circle cx=\"24\" cy=\"24\" r=\"15\" fill=\"#bfe0f5\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9.5 20c9 4 20 4 29 0M12 33c7-4 17-4 24 0M24 9c-5 9-5 21 0 30\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "αστέρι": "<path d=\"M24 7l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z\" fill=\"#fde49b\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "ψάρι": "<path d=\"M8 24c5-8 15-11 24-4l8-6v20l-8-6c-9 7-19 4-24-4z\" fill=\"#bfe3f0\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"22\" r=\"1.6\" fill=\"#222\"/><path d=\"M22 18c2 4 2 8 0 12\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "λουλούδι": "<path d=\"M24 28v14M24 36c-4-4-9-4-11-2 3 3 8 3 11 2z\" fill=\"#b8dea3\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g fill=\"#f9c4dc\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"24\" cy=\"10\" r=\"5\"/><circle cx=\"32\" cy=\"16\" r=\"5\"/><circle cx=\"29\" cy=\"25\" r=\"5\"/><circle cx=\"19\" cy=\"25\" r=\"5\"/><circle cx=\"16\" cy=\"16\" r=\"5\"/></g><circle cx=\"24\" cy=\"18\" r=\"4\" fill=\"#fde49b\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "αυτοκίνητο": "<path d=\"M6 30v-6l4-1 5-8h16l6 8 5 1v6z\" fill=\"#f7c4c4\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17 17l-3 6h9v-6zM27 17v6h7l-4-6z\" fill=\"#e6f3fb\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"31\" r=\"4.5\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"35\" cy=\"31\" r=\"4.5\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "μολύβι": "<path d=\"M10 38l3-9 21-21 6 6-21 21z\" fill=\"#fde49b\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 29l6 6M10 38l3-1-2-2z\" fill=\"#444\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31 11l6 6\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "πουλί": "<path d=\"M10 26c0-8 7-13 15-11 2-5 9-6 12-1l5 2-5 2c1 9-6 18-16 17-6 0-11-4-11-9z\" fill=\"#c9e7c0\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 26c4 4 10 4 13-1\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"15\" r=\"1.4\" fill=\"#222\"/><path d=\"M20 39l-2 4M26 39l1 4\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "καρδιά": "<path d=\"M24 40C10 30 6 23 7 17c1-6 8-9 13-5l4 4 4-4c5-4 12-1 13 5 1 6-3 13-17 23z\" fill=\"#f7b2c4\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "μπαλόνι": "<path d=\"M24 32c-8 0-12-8-12-14s5-11 12-11 12 5 12 11-4 14-12 14z\" fill=\"#d6c9f5\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 32l2 3 2-3M24 35c-3 4 3 6 0 10\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "καραμέλα": "<path d=\"M16 18l-8-5v22l8-5M32 18l8-5v22l-8-5\" fill=\"#fde49b\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"9\" fill=\"#f7b2aa\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 19c4 2 6 6 6 11\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "κύβος": "<path d=\"M24 8l14 7v17l-14 8-14-8V15z\" fill=\"#cfe5f7\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 15l14 7 14-7M24 22v18\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 22l14-7v17l-14 8z\" fill=\"#a9cdec\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "φύλλο": "<path d=\"M10 38C8 22 18 10 39 9c1 19-11 30-29 29z\" fill=\"#b8dea3\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 38c8-9 15-17 24-24\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "βιβλίο": "<path d=\"M24 13c-5-3-11-3-16-1v25c5-2 11-2 16 1 5-3 11-3 16-1V12c-5-2-11-2-16 1z\" fill=\"#fde3c8\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 13v25\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "ήλιος": "<circle cx=\"24\" cy=\"24\" r=\"9\" fill=\"#fde49b\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4.2 4.2M33.3 33.3l4.2 4.2M10.5 37.5l4.2-4.2M33.3 14.7l4.2-4.2\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "δέντρο": "<path d=\"M21 30h6v12h-6z\" fill=\"#e3c39d\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 6c-8 0-13 6-12 12-4 3-3 12 5 12h14c8 0 9-9 5-12 1-6-4-12-12-12z\" fill=\"#b8dea3\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>"};
+const PICAL={"μήλα": "μήλο", "αχλάδια": "αχλάδι", "πορτοκάλια": "πορτοκάλι", "μπάλες": "μπάλα", "αστέρια": "αστέρι", "ψάρια": "ψάρι", "λουλούδια": "λουλούδι", "αυτοκίνητα": "αυτοκίνητο", "αμάξι": "αυτοκίνητο", "αμάξια": "αυτοκίνητο", "μολύβια": "μολύβι", "πουλιά": "πουλί", "καρδιές": "καρδιά", "καρδούλα": "καρδιά", "καρδούλες": "καρδιά", "μπαλόνια": "μπαλόνι", "καραμέλες": "καραμέλα", "κύβοι": "κύβος", "κύβους": "κύβος", "τουβλάκι": "κύβος", "τουβλάκια": "κύβος", "φύλλα": "φύλλο", "βιβλία": "βιβλίο", "ήλιοι": "ήλιος", "ήλιους": "ήλιος", "δέντρα": "δέντρο", "μήλο": "μήλο", "αχλάδι": "αχλάδι", "πορτοκάλι": "πορτοκάλι", "μπάλα": "μπάλα", "αστέρι": "αστέρι", "ψάρι": "ψάρι", "λουλούδι": "λουλούδι", "αυτοκίνητο": "αυτοκίνητο", "μολύβι": "μολύβι", "πουλί": "πουλί", "καρδιά": "καρδιά", "μπαλόνι": "μπαλόνι", "καραμέλα": "καραμέλα", "κύβος": "κύβος", "φύλλο": "φύλλο", "βιβλίο": "βιβλίο", "ήλιος": "ήλιος", "δέντρο": "δέντρο"};
+const deacc=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const PICKEY=Object.fromEntries(Object.entries(PICAL).map(([a,k])=>[deacc(a),k]));
+function picTok(src,M){
+ return src.replace(/\\?\[\s*([\p{L}]+)\s*(?:[×xXχ*·]\s*(\d{1,2}))?\s*\\?\]/gu,(m,w,n)=>{
+  const d=deacc(w);
+  if(d==="κουτι"||d==="κουτακι"){M.push('<span class="kouti"></span>');return`\u0000${M.length-1}\u0000`}
+  const k=PICKEY[d];if(!k)return m;
+  const c=Math.max(1,Math.min(+n||1,20));let h="";
+  for(let i=0;i<c;i++){if(i&&i%5===0)h+='<i class="gap"></i>';h+=`<svg viewBox="0 0 48 48" aria-hidden="true">${PIC[k]}</svg>`}
+  M.push(`<span class="pic" role="img" aria-label="${c} ${esc(w)}">${h}</span>`);return`\u0000${M.length-1}\u0000`})}
+/* AI answers often write maths in LaTeX (\frac{3}{4}, \(..\), $..$): turn it into real fractions/symbols */
+const TEXSYM={times:"×",div:":",cdot:"·",pm:"±",le:"≤",leq:"≤",ge:"≥",geq:"≥",neq:"≠",ne:"≠",approx:"≈",cdots:"⋯",ldots:"…",dots:"…",quad:" ",qquad:"  ",circ:"°",degree:"°",pi:"π",euro:"€",square:"□",Box:"□",lt:"<",gt:">",rightarrow:"→",to:"→",Rightarrow:"⇒",infty:"∞",ast:"∗",star:"⋆",bullet:"•",colon:":",mid:"|",percent:"%"};
+function tex(s){let i=0;
+ const grp=()=>{while(s[i]===" ")i++;if(s[i]==="{"){let d=1,j=i+1;while(j<s.length&&d){if(s[j]==="\\"){j+=2;continue}if(s[j]==="{")d++;else if(s[j]==="}")d--;j++}const r=s.slice(i+1,j-1);i=j;return tex(r)}
+  if(s[i]==="\\"){const m=s.slice(i).match(/^\\([a-zA-Z]+|.)/);i+=m[0].length;return tex(m[0])}return esc(s[i++]||"")};
+ let h="";
+ while(i<s.length){const c=s[i];
+  if(c==="\\"){const m=s.slice(i).match(/^\\([a-zA-Z]+|.)/);const w=m[1];i+=m[0].length;
+   if(/^[dt]?frac$/.test(w)){const a=grp(),b=grp();h+=`<span class="fr"><span class="fn">${a}</span><span class="fd">${b}</span></span>`}
+   else if(w==="sqrt"){h+=`√<span class="sq">${grp()}</span>`}
+   else if(w==="boxed"||w==="fbox"){h+=`<span class="bx">${grp()}</span>`}
+   else if(/^(text|textrm|mathrm|textbf|mathbf|textit|mathit|operatorname|mbox|textnormal|underline|overline)$/.test(w)){h+=grp()}
+   else if(w==="hspace"||w==="vspace"){grp();h+=" "}
+   else if(w==="left"||w==="right"||w==="displaystyle"||w==="big"||w==="Big"){}
+   else if(TEXSYM[w])h+=TEXSYM[w];
+   else if(w===","||w===";"||w===":"||w===" "||w==="!")h+=w==="!"?"":" ";
+   else if(w==="\\")h+="<br>";
+   else if(w.length===1)h+=esc(w);
+   else h+=esc(w);
+  }
+  else if(c==="^"){i++;const g=grp();h+=g==="°"?"°":`<sup>${g}</sup>`}
+  else if(c==="_"){const m=s.slice(i).match(/^_{2,}/);if(m){i+=m[0].length;h+='<span class="blank"></span>'}else{i++;h+=`<sub>${grp()}</sub>`}}
+  else if(c==="{"||c==="}"){i++}
+  else if(c==="~"){i++;h+=" "}
+  else{i++;h+=esc(c)}
+ }
+ return h.replace(/(?:\s*_\s*){2,}/g,'<span class="blank"></span>')}
+function mathTok(src,M){
+ const put=x=>{M.push(x);return`\u0000${M.length-1}\u0000`};
+ src=src.replace(/\\\[([\s\S]+?)\\\]|\$\$([\s\S]+?)\$\$|\\\(([\s\S]+?)\\\)/g,(m,a,b,c)=>put(tex(a??b??c)));
+ src=src.replace(/(^|[^\d\w$])\$(?=\S)([^$\n]+?)\$(?!\d)/g,(m,p,a)=>/[\\^{}=+×\d]/.test(a)?p+put(tex(a)):m);
+ /* bare commands outside delimiters, e.g. 2\frac{1}{3} or 3 \times 4 */
+ src=src.replace(/\\[dt]?frac\s*\{(?:[^{}]|\{[^{}]*\})*\}\s*\{(?:[^{}]|\{[^{}]*\})*\}|\\(?:sqrt|boxed)\s*\{(?:[^{}]|\{[^{}]*\})*\}|\\(?:times|div|cdot|pm|leq?|geq?|neq?|approx|square|Box|dots|ldots|circ)\b/g,m=>put(tex(m)));
+ return src}
+function plainFrac(src,M){ /* maths sheets: 3/4, 35/5, __/8, 3/□ → stacked fraction (not dates like 10/12/2026) */
+ const part=x=>/^(_{2,}|\.{3,}|…)$/.test(x)?'<span class="blank"></span>':esc(x);
+ return src.replace(/(^|[^\d\/.,_])(\d{1,4}|_{2,}|\.{3,}|…|□|\?)\s?\/\s?(\d{1,4}|_{2,}|\.{3,}|…|□|\?)(?![\d\/])/g,(m,p,a,b)=>{
+  if(!/\d/.test(a+b))return m;
+  M.push(`<span class="fr"><span class="fn">${part(a)}</span><span class="fd">${part(b)}</span></span>`);return`${p}\u0000${M.length-1}\u0000`})}
 function md(src){
- const L=unesc(src).replace(/\r/g,"").split("\n");let h="",list=null,tbl=null;
+ const M=[];let t=mathTok(picTok(src.replace(/\r/g,""),M),M);t=unesc(t);if(subj==="Μαθηματικά"||/κλάσμ/i.test(($("#focus")?.value||"")+($("#otherSubj")?.value||"")+t.slice(0,400)))t=plainFrac(t,M);
+ const L=t.split("\n");let h="",list=null,tbl=null;
  const close=()=>{if(list){h+=`</${list}>`;list=null}if(tbl){h+="</table>";tbl=null}};
  for(let raw of L){const l=raw.trim();
   if(!l){close();continue}
@@ -713,7 +809,7 @@ function md(src){
   if(list&&/^([α-ωa-d][.)]|\(?[α-δ]\))\s/i.test(l)){h=h.replace(/<\/li>$/,`<br>${inline(l)}</li>`);continue}
   close();h+=`<p>${inline(l)}</p>`;
  }
- close();return h;
+ close();return h.replace(/\u0000(\d+)\u0000/g,(m,k)=>M[k]);
 }
 function render(){
  const a=$("#answer").value;if(!a.trim()){$("#sheet").innerHTML="";return}
@@ -730,6 +826,7 @@ function render(){
   `<div class="shd-f"><span class="f1">Όνομα:<i></i></span><span class="f2">Ημερομηνία:<i></i></span><span class="score"><i></i><small>Βαθμός</small></span></div></header>`+
   `<div class="shb">${body}</div>`+(parts[1]?`<div class="sol"><h2>Λύσεις</h2>${md(parts.slice(1).join("\n"))}</div>`:"");
  /* answer choices α) β) γ) as a clean option list */
+ $("#sheet").classList.toggle("g12",grade<=2);$("#sheet").classList.toggle("g34",grade===3||grade===4);
  $("#sheet").querySelectorAll("ul").forEach(u=>{const li=[...u.children];if(li.length&&li.every(x=>/^\s*\(?[α-ωa-dΑ-Δ][.)]\s/.test(x.textContent)))u.classList.add("opts")});
 }
 
