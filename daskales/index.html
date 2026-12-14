@@ -232,11 +232,11 @@ details.more summary{cursor:pointer;font-weight:600}
 #sheet .fr .blank{min-width:1.6em;height:1em}#sheet .sq{border-top:1.3px solid currentColor;padding:0 .1em}
 #sheet .bx{display:inline-block;border:1.3px solid currentColor;min-width:1.4em;min-height:1.1em;padding:0 .2em;vertical-align:middle;line-height:1.1}
 #sheet .pic{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px;vertical-align:middle;max-width:100%;margin:2px .2em}
-#sheet .pic svg{width:1.7em;height:1.7em}#sheet .pic .gap{width:.5em}
+#sheet .pic svg{width:1.7em;height:1.7em}#sheet .pic svg.note{width:3.9em;height:2.3em}#sheet .pic .gap{width:.5em}
 #sheet .kouti{display:inline-block;width:1.7em;height:1.7em;border:2px solid #333;border-radius:6px;vertical-align:middle;margin:0 .15em}
 /* the youngest (Α΄–Β΄): big letters, room to write with a thick pencil */
 #sheet.g12{font-size:22px;line-height:1.95}#sheet.g12 .shb h1,#sheet.g12 h1{font-size:29px}
-#sheet.g12 li{margin:16px 0}#sheet.g12 .blank{min-width:4.2em;height:1.3em}#sheet.g12 .pic svg{width:1.9em;height:1.9em}
+#sheet.g12 li{margin:16px 0}#sheet.g12 .blank{min-width:4.2em;height:1.3em}#sheet.g12 .pic svg{width:1.9em;height:1.9em}#sheet.g12 .pic svg.note{width:4.3em;height:2.5em}
 #sheet.g34{font-size:19px;line-height:1.85}#sheet.g34 li{margin:10px 0}
 #sheet ol,#sheet ul{margin:6px 0;padding-left:24px}
 #sheet li{margin:6px 0;break-inside:avoid}
@@ -675,8 +675,8 @@ function build(){
 - Γράψε σε απλά και σωστά ελληνικά, στο μονοτονικό, κατάλληλα για την ηλικία.
 - Μείνε στην ύλη της τάξης όπως ορίζει το πρόγραμμα σπουδών. Μην επινοείς σελίδες, αποσπάσματα ή εικόνες του βιβλίου.${$("#easy").checked?"\n- Προσαρμογή για παιδιά με μαθησιακές δυσκολίες: σύντομες προτάσεις, μία οδηγία κάθε φορά, παράδειγμα στην αρχή κάθε άσκησης.":""}${$("#fun").checked?"\n- Ύφος ζωντανό και παιχνιδιάρικο, με παραδείγματα από την καθημερινή ζωή των παιδιών.":""}
 - Μορφή: στην αρχή έναν τίτλο, μετά τη γραμμή «Όνομα: ______________ Ημερομηνία: __________». Αρίθμησε τις ασκήσεις. Για τα κενά χρησιμοποίησε ______. Μη δείχνεις τη σωστή απάντηση μέσα στις ερωτήσεις (π.χ. με έντονα γράμματα). Χωρίς emoji. Χωρίς LaTeX και σύμβολα $: γράψε τα κλάσματα απλά, π.χ. 3/4, και τις πράξεις με × και :.`;
- if(grade<=2&&!["sxedio"].includes(type))p+=`\n- Τα παιδιά τώρα μαθαίνουν να διαβάζουν: μία σύντομη οδηγία σε κάθε άσκηση, λίγες και απλές λέξεις, μικροί αριθμοί, το πολύ ${Math.min(+n,8)} ασκήσεις.\n- Βάλε εικόνες όπου βοηθούν (μέτρημα, πρόσθεση, αφαίρεση, σύγκριση): γράψε σε αγκύλες το αντικείμενο και πόσα, π.χ. «[μήλο×4] και [μήλο×2] κάνουν [κουτί]». Διάλεξε μόνο από: μήλο, αχλάδι, πορτοκάλι, μπάλα, αστέρι, ψάρι, λουλούδι, αυτοκίνητο, μολύβι, πουλί, καρδιά, μπαλόνι, καραμέλα, κύβος, φύλλο, βιβλίο, ήλιος, δέντρο. Μέχρι 10 από το καθένα. Για κουτάκι απάντησης γράψε [κουτί].`;
- else if((grade===3||grade===4)&&subj==="Μαθηματικά"&&!["sxedio"].includes(type))p+=`\n- Αν βοηθά σε κάποια άσκηση, μπορείς να βάλεις εικόνες σε αγκύλες, π.χ. [μπάλα×6]. Μόνο από: μήλο, αχλάδι, πορτοκάλι, μπάλα, αστέρι, ψάρι, λουλούδι, αυτοκίνητο, μολύβι, πουλί, καρδιά, μπαλόνι, καραμέλα, κύβος, φύλλο, βιβλίο, ήλιος, δέντρο.`;
+ if(grade<=2&&!["sxedio"].includes(type))p+=`\n- Τα παιδιά τώρα μαθαίνουν να διαβάζουν: μία σύντομη οδηγία σε κάθε άσκηση, λίγες και απλές λέξεις, μικροί αριθμοί, το πολύ ${Math.min(+n,8)} ασκήσεις.\n- Βάλε εικόνες όπου βοηθούν (μέτρημα, πρόσθεση, αφαίρεση, σύγκριση): γράψε σε αγκύλες το αντικείμενο και πόσα, π.χ. «[μήλο×4] και [μήλο×2] κάνουν [κουτί]». Διάλεξε μόνο από: μήλο, αχλάδι, πορτοκάλι, μπάλα, αστέρι, ψάρι, λουλούδι, αυτοκίνητο, μολύβι, πουλί, καρδιά, μπαλόνι, καραμέλα, κύβος, φύλλο, βιβλίο, ήλιος, δέντρο. Μέχρι 10 από το καθένα. Για κουτάκι απάντησης γράψε [κουτί].\n- ΧΡΗΜΑΤΑ (ευρώ): σε κάθε άσκηση με ευρώ ΔΕΙΞΕ τα κέρματα ή τα χαρτονομίσματα που μετράει το παιδί, ΟΧΙ μπαλόνια, καραμέλες ή φρούτα. Γράψε: [1€×3] (τρία κέρματα του 1 ευρώ), [2€×2], [50λ×2] (κέρματα 50 λεπτών), [10λ×4], [5€], [10€], [20€]. Κέρματα: 1λ, 2λ, 5λ, 10λ, 20λ, 50λ, 1€, 2€. Χαρτονομίσματα: 5€, 10€, 20€, 50€. Π.χ. «Πόσα ευρώ έχει η Μαρία; [2€×2] [1€×3] = [κουτί] €».`;
+ else if((grade===3||grade===4)&&subj==="Μαθηματικά"&&!["sxedio"].includes(type))p+=`\n- Αν βοηθά σε κάποια άσκηση, μπορείς να βάλεις εικόνες σε αγκύλες, π.χ. [μπάλα×6]. Μόνο από: μήλο, αχλάδι, πορτοκάλι, μπάλα, αστέρι, ψάρι, λουλούδι, αυτοκίνητο, μολύβι, πουλί, καρδιά, μπαλόνι, καραμέλα, κύβος, φύλλο, βιβλίο, ήλιος, δέντρο. Για ευρώ δείξε κέρματα/χαρτονομίσματα: [2€×3], [50λ×2], [10€], [20€] (όχι μπαλόνια ή φρούτα).`;
  p+=$("#sol").checked?`\n- Στο τέλος γράψε σε δική της γραμμή τη λέξη ΛΥΣΕΙΣ και μετά τις σωστές απαντήσεις για τον δάσκαλο.`:`\n- Μη δώσεις λύσεις.`;
  if(text)p+=`\n\nΚείμενο:\n"""\n${text.slice(0,6000)}\n"""`;
  $("#prompt").value=p;
@@ -746,7 +746,21 @@ const PIC={"μήλο": "<path d=\"M24 15c-4-3-13-2-15 6-2 9 4 20 10 20 2 0 3-1 5
 const PICAL={"μήλα": "μήλο", "αχλάδια": "αχλάδι", "πορτοκάλια": "πορτοκάλι", "μπάλες": "μπάλα", "αστέρια": "αστέρι", "ψάρια": "ψάρι", "λουλούδια": "λουλούδι", "αυτοκίνητα": "αυτοκίνητο", "αμάξι": "αυτοκίνητο", "αμάξια": "αυτοκίνητο", "μολύβια": "μολύβι", "πουλιά": "πουλί", "καρδιές": "καρδιά", "καρδούλα": "καρδιά", "καρδούλες": "καρδιά", "μπαλόνια": "μπαλόνι", "καραμέλες": "καραμέλα", "κύβοι": "κύβος", "κύβους": "κύβος", "τουβλάκι": "κύβος", "τουβλάκια": "κύβος", "φύλλα": "φύλλο", "βιβλία": "βιβλίο", "ήλιοι": "ήλιος", "ήλιους": "ήλιος", "δέντρα": "δέντρο", "μήλο": "μήλο", "αχλάδι": "αχλάδι", "πορτοκάλι": "πορτοκάλι", "μπάλα": "μπάλα", "αστέρι": "αστέρι", "ψάρι": "ψάρι", "λουλούδι": "λουλούδι", "αυτοκίνητο": "αυτοκίνητο", "μολύβι": "μολύβι", "πουλί": "πουλί", "καρδιά": "καρδιά", "μπαλόνι": "μπαλόνι", "καραμέλα": "καραμέλα", "κύβος": "κύβος", "φύλλο": "φύλλο", "βιβλίο": "βιβλίο", "ήλιος": "ήλιος", "δέντρο": "δέντρο"};
 const deacc=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const PICKEY=Object.fromEntries(Object.entries(PICAL).map(([a,k])=>[deacc(a),k]));
+/* € money for counting (owner 14/12): our own simple coins/notes with the value written on them */
+function moneySvg(v,cents){
+ if(cents||v<=2){const lab=cents?v+"λ":v+"€",cu=cents&&v<=5,inner=cents?(cu?"#d08a4e":"#e6c158"):(v===1?"#cfd3d8":"#e6c158"),outer=cents?inner:(v===1?"#e6c158":"#cfd3d8");
+  return `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="${outer}" stroke="#222" stroke-width="2"/><circle cx="24" cy="24" r="${cents?17:14}" fill="${inner}" stroke="#222" stroke-width="1.2"/><text x="24" y="${lab.length>2?29:30}" text-anchor="middle" font-size="${lab.length>2?13:16}" font-weight="800" font-family="system-ui,sans-serif" fill="#222">${lab}</text></svg>`}
+ const col={5:"#b9bcc0",10:"#ef8f86",20:"#86aee0",50:"#f6b26b",100:"#93cf8f",200:"#e9d36a",500:"#c9a6e0"}[v]||"#ddd";
+ return `<svg class="note" viewBox="0 0 84 48" aria-hidden="true"><rect x="2" y="7" width="80" height="34" rx="4" fill="${col}" stroke="#222" stroke-width="2"/><rect x="7" y="12" width="16" height="24" rx="3" fill="#fff" opacity=".55"/><text x="53" y="33" text-anchor="middle" font-size="24" font-weight="800" font-family="system-ui,sans-serif" fill="#222">${v}€</text></svg>`}
+const COINS=[1,2,5,10,20,50],EUROS=[1,2,5,10,20,50,100,200,500];
+function moneyTok(src,M){
+ return src.replace(/\\?\[\s*(\d{1,3})\s*(€|ευρώ|ευρω|e|λ|λεπτά|λεπτα|c|σεντς)\s*(?:[×xXχ*·]\s*(\d{1,2}))?\s*\\?\]/giu,(m,num,u,n)=>{
+  const v=+num,cents=/^(λ|λεπτ|c|σεντ)/i.test(u);if(!(cents?COINS:EUROS).includes(v))return m;
+  const c=Math.max(1,Math.min(+n||1,20));let h="";const one=moneySvg(v,cents);
+  for(let i=0;i<c;i++){if(i&&i%5===0)h+='<i class="gap"></i>';h+=one}
+  M.push(`<span class="pic money" role="img" aria-label="${c} × ${v} ${cents?"λεπτά":"ευρώ"}">${h}</span>`);return`\u0000${M.length-1}\u0000`})}
 function picTok(src,M){
+ src=moneyTok(src,M);
  return src.replace(/\\?\[\s*([\p{L}]+)\s*(?:[×xXχ*·]\s*(\d{1,2}))?\s*\\?\]/gu,(m,w,n)=>{
   const d=deacc(w);
   if(d==="κουτι"||d==="κουτακι"){M.push('<span class="kouti"></span>');return`\u0000${M.length-1}\u0000`}
