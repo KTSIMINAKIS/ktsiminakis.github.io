@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Τεστ και διαγωνίσματα για το Γυμνάσιο με τεχνητή νοημοσύνη: Βοηθός Καθηγητή</title>
+<meta name="description" content="Δωρεάν εργαλείο για καθηγητές Γυμνασίου: διάλεξε τάξη, μάθημα και κεφάλαιο του σχολικού βιβλίου και φτιάξε σε ένα λεπτό τεστ, διαγώνισμα, φύλλο εργασίας ή σχέδιο μαθήματος με ChatGPT, Claude, Gemini και άλλες δωρεάν τεχνητές νοημοσύνες.">
+<link rel="canonical" href="https://ktsiminakis.github.io/gymnasio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Βοηθός Καθηγητή Γυμνασίου: τεστ και διαγωνίσματα σε ένα λεπτό">
+<meta property="og:description" content="Τάξη, μάθημα, κεφάλαιο → έτοιμο διαγώνισμα ή φύλλο εργασίας για το Γυμνάσιο με τη δωρεάν τεχνητή νοημοσύνη που προτιμάς.">
+<meta property="og:url" content="https://ktsiminakis.github.io/gymnasio/">
+<meta property="og:locale" content="el_GR">
+<meta property="og:image" content="https://ktsiminakis.github.io/daskales/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4d3a'/%3E%3Cpath d='M18 44l6-22 8 14 8-14 6 22' fill='none' stroke='%23f4c95d' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="/epitheta/assets/commissioner-greek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/epitheta/assets/literata-greek.woff2" as="font" type="font/woff2" crossorigin>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1360244648895302" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Βοηθός Καθηγητή Γυμνασίου","url":"https://ktsiminakis.github.io/gymnasio/","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":"el","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"audience":{"@type":"EducationalAudience","educationalRole":"teacher"},"description":"Φτιάχνει εντολές για τεχνητή νοημοσύνη ώστε ο καθηγητής να παίρνει τεστ, διαγωνίσματα, φύλλα εργασίας και σχέδια μαθήματος για κάθε κεφάλαιο των βιβλίων του Γυμνασίου."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Κοστίζει κάτι;","acceptedAnswer":{"@type":"Answer","text":"Όχι. Το εργαλείο είναι δωρεάν. Η απάντηση βγαίνει από τη δωρεάν έκδοση της τεχνητής νοημοσύνης που διαλέγετε (ChatGPT, Duck.ai, Claude, Gemini κ.ά.)."}},
+{"@type":"Question","name":"Χρειάζομαι λογαριασμό;","acceptedAnswer":{"@type":"Answer","text":"Όχι εδώ. Το ChatGPT και το Duck.ai απαντούν και χωρίς λογαριασμό. Άλλες υπηρεσίες ζητούν δωρεάν σύνδεση."}},
+{"@type":"Question","name":"Είναι σωστό ό,τι γράφει η τεχνητή νοημοσύνη;","acceptedAnswer":{"@type":"Answer","text":"Όχι πάντα. Διαβάστε και διορθώστε το υλικό πριν το δώσετε στους μαθητές. Η τεχνητή νοημοσύνη μπορεί να κάνει λάθη."}},
+{"@type":"Question","name":"Αποθηκεύετε κάτι από όσα γράφω;","acceptedAnswer":{"@type":"Answer","text":"Όχι. Όλα γίνονται μέσα στον browser σας. Μην γράφετε ονόματα ή στοιχεία μαθητών στις εντολές."}}
+]}]}
+</script>
+<style>
+@font-face{font-family:Commissioner;font-weight:300 800;font-display:swap;src:url(/epitheta/assets/commissioner-greek.woff2) format('woff2');unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:Commissioner;font-weight:300 800;font-display:swap;src:url(/epitheta/assets/commissioner-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:Literata;font-weight:500 700;font-display:swap;src:url(/epitheta/assets/literata-greek.woff2) format('woff2');unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:Literata;font-weight:500 700;font-display:swap;src:url(/epitheta/assets/literata-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+:root{
+ color-scheme:light dark;
+ --paper:light-dark(#f6f2e8,#0d1511);
+ --card:light-dark(#fffdf8,#151f1a);
+ --field:light-dark(#fff,#1a2620);
+ --ink:light-dark(#1b2822,#e6eee9);
+ --muted:light-dark(#56655d,#a2b2a9);
+ --line:light-dark(#e2dccd,#2a3a31);
+ --accent:light-dark(#1f4d3a,#8fd3ad);
+ --on-accent:light-dark(#fff,#0b1a12);
+ --accent-soft:light-dark(#edf6f0,#1b3227);
+ --link:light-dark(#2a6a4f,#9fdcb9);
+ --hover:light-dark(#f4f9f5,#1d2c24);
+ --green:#1f4d3a;--green2:#2f6b52;--sun:#f4c95d;
+ --warn-bg:light-dark(#fff5dc,#2a2412);--warn-line:light-dark(#efd28a,#5d4b1d);
+ --shadow:light-dark(0 1px 2px rgba(30,40,30,.06),0 1px 2px rgba(0,0,0,.4)),light-dark(0 18px 40px -24px rgba(30,50,40,.4),0 18px 40px -24px rgba(0,0,0,.8));
+ --r:20px;
+ --serif:Literata,"Noto Serif",Georgia,serif;
+ --sans:Commissioner,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+ accent-color:var(--accent);
+ scrollbar-color:light-dark(#9aa79f,#4a5b51) transparent;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);font-size-adjust:from-font}
+::selection{background:light-dark(#f8dd8f,#3b6b55);color:inherit}
+a{color:var(--link);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:650;line-height:1.18;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p,li,.hint{text-wrap:pretty}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* HERO */
+header.hero{position:relative;overflow:hidden;color:#f3efe3;padding:22px 0 96px;isolation:isolate;
+ background:
+  radial-gradient(900px 420px at 88% -8%,rgba(244,201,93,.22),transparent 60%),
+  radial-gradient(700px 500px at -10% 120%,rgba(143,211,173,.18),transparent 60%),
+  linear-gradient(160deg,#1a4434 0%,#1f4d3a 45%,#173d2e 100%)}
+header.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
+ background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+ background-size:32px 32px;mask-image:linear-gradient(180deg,#000 30%,transparent 95%)}
+.hero nav{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.01em}
+.brand svg{width:34px;height:34px}
+.hero nav .links{display:flex;gap:18px}
+.hero nav .links a{color:#e3dcc8;text-decoration:none}
+.hero nav .links a:hover{color:#fff}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;margin-top:44px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(244,201,93,.14);border:1px solid rgba(244,201,93,.35);color:#f8dd8f;font-size:14px;font-weight:600}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(244,201,93,.25)}
+.hero h1{font-size:clamp(32px,5.2vw,56px);margin:18px 0 16px;color:#fff}
+.hero h1 em{font-style:italic;color:var(--sun);font-weight:600}
+.hero .lead{max-width:600px;font-size:19px;color:#d9d2bf;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.cta a{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:650;text-decoration:none;transition:transform .15s,background-color .15s}
+.cta .go{background:var(--sun);color:#1b2a22;box-shadow:0 8px 24px -10px rgba(244,201,93,.7)}
+.cta .go:hover{background:#f8d677}
+.cta .sec{color:#fff;border:1px solid rgba(255,255,255,.3)}
+.cta .sec:hover{background:rgba(255,255,255,.08)}
+@media (prefers-reduced-motion:no-preference){.cta a:hover{transform:translateY(-1px)}}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin:30px 0 0;padding:0;list-style:none}
+.stats li{display:flex;flex-direction:column;line-height:1.2}
+.stats b{font:650 28px var(--serif);color:#fff}
+.stats span{font-size:14px;color:#c9c2ae}
+.art{position:relative;height:330px}
+.art .sheet{position:absolute;inset:10px 30px 0 40px;background:#fffdf7;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);transform:rotate(3deg);padding:22px 24px;color:#2a2a2a}
+.art .sheet.back{transform:rotate(-5deg) translate(-26px,14px);background:#efe9da;opacity:.85}
+.art .stamp{position:absolute;right:6px;top:-6px;width:92px;height:92px;transform:rotate(12deg)}
+.art .pencil{position:absolute;left:0;bottom:-6px;width:200px;transform:rotate(-28deg)}
+@media (prefers-reduced-motion:no-preference){
+ .art .sheet:not(.back){animation:float 7s ease-in-out infinite}
+ @keyframes float{50%{transform:rotate(2deg) translateY(-6px)}}
+}
+
+/* STEPPER */
+.stepper{position:sticky;top:10px;z-index:5;display:flex;justify-content:center;margin:-26px 0 18px;pointer-events:none}
+.stepper ol{pointer-events:auto;display:flex;gap:4px;margin:0;padding:6px;list-style:none;border-radius:999px;background:color-mix(in oklab,var(--card) 82%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:var(--shadow)}
+.stepper a{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap}
+.stepper a:hover{background:var(--hover)}
+.stepper a b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:13px}
+
+/* CARDS */
+main{position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:var(--shadow);margin-bottom:24px}
+.step{display:flex;gap:14px;align-items:center;margin-bottom:20px}
+.step b{flex:none;width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#f8d677,#eab93f);color:#1f3a2c;display:grid;place-items:center;font:700 20px var(--serif);box-shadow:0 6px 16px -8px rgba(234,185,63,.9)}
+.step h2{font-size:clamp(22px,3vw,27px)}
+.step p{margin:2px 0 0;color:var(--muted);font-size:15px}
+fieldset{border:0;margin:0 0 20px;padding:0;min-width:0}
+legend,.lbl{font-weight:650;font-size:14.5px;color:var(--muted);margin-bottom:9px;padding:0;display:block;letter-spacing:.01em}
+.opt{font-weight:400}
+
+/* chips */
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:9px 17px;border:1px solid var(--line);border-radius:999px;background:var(--field);font-weight:600;transition:background-color .15s,border-color .15s,color .15s}
+.seg label:hover span{border-color:var(--link)}
+.seg.grade span{min-width:60px;justify-content:center;font:650 20px var(--serif)}
+.seg input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.seg input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+
+/* type cards */
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.types label{position:relative;display:block}
+.types input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.types .t{display:grid;grid-template-columns:40px 1fr;gap:4px 12px;align-items:start;height:100%;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--field);transition:border-color .15s,background-color .15s,box-shadow .15s}
+.types .t svg{grid-row:span 2;width:40px;height:40px;padding:8px;border-radius:12px;background:var(--accent-soft);color:var(--accent);stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.types .t strong{font-size:16px;line-height:1.3}
+.types .t small{color:var(--muted);font-size:13.5px;line-height:1.4}
+.types label:hover .t{border-color:var(--link)}
+.types input:checked+.t{border-color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--accent-soft)}
+.types input:checked+.t svg{background:var(--accent);color:var(--on-accent)}
+.types input:focus-visible+.t{outline:3px solid var(--sun);outline-offset:2px}
+
+/* fields */
+select,input[type=text],textarea{width:100%;font:inherit;color:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--field);min-height:48px}
+select:hover,input[type=text]:hover,textarea:hover{border-color:light-dark(#c9c1ad,#3c4f44)}
+select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in oklab,var(--sun) 60%,transparent);border-color:var(--link)}
+textarea{min-height:96px;resize:vertical}
+::placeholder{color:light-dark(#8d958f,#6f7f76)}
+@supports (appearance:base-select){
+ select,select::picker(select){appearance:base-select}
+ select{display:flex;align-items:center;gap:8px;cursor:pointer}
+ select::picker-icon{color:var(--muted);transition:rotate .2s}
+ select:open::picker-icon{rotate:180deg}
+ select::picker(select){border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:6px;box-shadow:0 24px 50px -20px rgba(0,0,0,.45);max-height:min(60vh,460px);margin-block:6px}
+ select option{padding:9px 12px;border-radius:9px;font-size:15.5px;line-height:1.35}
+ select option:hover,select option:focus-visible{background:var(--hover)}
+ select option:checked{background:var(--accent-soft);font-weight:650}
+ select option::checkmark{color:var(--accent)}
+ select optgroup{font-weight:700;font-size:13px;color:var(--muted);padding:10px 12px 2px;text-transform:none}
+ select optgroup option{color:var(--ink);font-weight:400}
+}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.checks{display:flex;flex-wrap:wrap;gap:10px 24px}
+.checks label{display:flex;gap:9px;align-items:center;cursor:pointer;min-height:36px}
+.checks input{width:20px;height:20px;flex:none}
+input[type=range]{width:100%;height:28px}
+output{display:inline-grid;place-items:center;min-width:34px;padding:0 8px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.hint{font-size:14px;color:var(--muted);margin:8px 0 0}
+details.more{margin-top:16px;border:1px dashed var(--line);border-radius:14px;padding:12px 16px}
+details.more summary{cursor:pointer;font-weight:600}
+
+/* step 2 */
+.summary{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.summary li{padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:14px;font-weight:600}
+#prompt{min-height:220px;font:15px/1.55 ui-monospace,"Cascadia Code","DejaVu Sans Mono",monospace;background:light-dark(#fbfaf5,#111a15)}
+.ai{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:16px}
+.ai a,.ai button{position:relative;display:grid;grid-template-columns:40px 1fr;gap:0 12px;align-items:center;min-height:64px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--field);color:var(--ink);text-decoration:none;font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background-color .15s}
+.ai a:hover,.ai button:hover{border-color:var(--link);background:var(--hover)}
+.ai .mono{grid-row:span 2;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;font:700 16px var(--sans);color:#fff;background:var(--c,#555)}
+.ai strong{font-size:16px;line-height:1.25}
+.ai small{color:var(--muted);font-size:13px;line-height:1.35}
+.ai .main{background:var(--green);border-color:var(--green);color:#fff}
+.ai .main small{color:#cfe3d7}
+.ai .main:hover{background:var(--green2);border-color:var(--green2)}
+.ai .main .mono{background:var(--sun);color:#1b2a22}
+.ai .badge{position:absolute;top:-9px;right:12px;padding:2px 9px;border-radius:999px;background:var(--sun);color:#1b2a22;font-size:12px;font-weight:700}
+.ai .tag{display:inline-block;margin-left:4px;padding:0 6px;border-radius:6px;background:light-dark(#efe9da,#26332c);font-size:11.5px;font-weight:600;color:var(--muted);vertical-align:1px}
+.ai .tag[hidden]{display:none}
+.ai button .mono{background:light-dark(#e9e4d6,#26332c);color:var(--ink)}
+.ai button .mono svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.ai button .ok{display:none}
+.ai button[data-copied] .mono{background:var(--accent);color:var(--on-accent)}
+.ai button[data-copied] .ok{display:block}
+.ai button[data-copied] .cp{display:none}
+.warn{display:flex;gap:12px;align-items:flex-start;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:14px;padding:14px 16px;font-size:15px;margin-top:16px}
+.warn svg{flex:none;width:22px;height:22px;color:#c58a12;fill:none;stroke:currentColor;stroke-width:2;margin-top:1px}
+
+.ptop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin-bottom:8px}
+.ptop .lbl{margin:0}
+.copywrap{position:relative;display:inline-flex}
+.copybig{min-height:44px;padding:10px 18px;background:var(--sun);color:#1b2a22}
+.copybig .ok{display:none}
+.copybig[data-copied]{background:var(--accent);color:var(--on-accent)}
+.copybig[data-copied] .ok{display:block}.copybig[data-copied] .cp{display:none}
+.copywrap .tip{position:absolute;right:0;top:calc(100% + 6px);padding:4px 10px;border-radius:8px;background:var(--ink);color:var(--paper);font-size:13px;white-space:nowrap;opacity:0;transition:opacity .15s;pointer-events:none}
+.copywrap .tip:not(:empty){opacity:1}
+/* step 3 */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:0;background:var(--accent);color:var(--on-accent);font:650 16px var(--sans);cursor:pointer;text-decoration:none;transition:filter .15s}
+.btn:hover{filter:brightness(1.1)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.desk{margin-top:18px;padding:22px;border-radius:16px;background:light-dark(#ebe5d6,#0a100d);background-image:radial-gradient(light-dark(rgba(0,0,0,.05),rgba(255,255,255,.04)) 1px,transparent 1px);background-size:14px 14px;overflow:auto}
+#sheet{color-scheme:light;background:#fff;color:#111;border-radius:4px;padding:16mm 15mm;margin:0 auto;max-width:210mm;min-height:180px;font:17px/1.75 Literata,"Noto Serif",Georgia,serif;font-variant-numeric:lining-nums;box-shadow:0 1px 2px rgba(0,0,0,.08),0 20px 40px -24px rgba(0,0,0,.45)}
+#sheet:empty{display:grid;place-items:center;text-align:center}
+#sheet:empty::before{content:"Εδώ θα εμφανιστεί το φύλλο σας, έτοιμο για εκτύπωση.";color:#9a9488;font-family:var(--sans)}
+#sheet .school{font-family:Commissioner,system-ui,sans-serif;display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:#444;border-bottom:1.5px solid #222;padding-bottom:6px;margin-bottom:14px}
+#sheet h1{font-size:25px;text-align:center;margin:4px 0 10px}
+#sheet h2{font-size:19px;margin:16px 0 6px}
+#sheet h3{font-size:16px;margin:12px 0 4px}
+#sheet p{margin:6px 0}
+#sheet .blank{display:inline-block;min-width:6.5em;border-bottom:1.3px solid #333;height:1.1em;vertical-align:-2px}
+#sheet .fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.15;margin:0 .12em}
+#sheet .fr>span{display:block;padding:0 .2em}#sheet .fr>.fd{border-top:1.4px solid currentColor}
+#sheet .fr .blank{min-width:1.6em;height:1em}#sheet .sq{border-top:1.3px solid currentColor;padding:0 .1em}
+#sheet .vec{position:relative;display:inline-block;padding-top:.25em}#sheet .vec::before{content:"→";position:absolute;top:-.45em;left:0;right:0;text-align:center;font-size:.75em;line-height:1}
+#sheet .bx{display:inline-block;border:1.3px solid currentColor;min-width:1.4em;min-height:1.1em;padding:0 .2em;vertical-align:middle;line-height:1.1}
+#sheet .pic{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px;vertical-align:middle;max-width:100%;margin:2px .2em}
+#sheet .pic svg{width:1.7em;height:1.7em}#sheet .pic svg.note{width:3.9em;height:2.3em}#sheet .pic .gap{width:.5em}
+#sheet .kouti{display:inline-block;width:1.7em;height:1.7em;border:2px solid #333;border-radius:6px;vertical-align:middle;margin:0 .15em}
+/* the youngest (Α΄–Β΄): big letters, room to write with a thick pencil */
+#sheet.g12{font-size:22px;line-height:1.95}#sheet.g12 .shb h1,#sheet.g12 h1{font-size:29px}
+#sheet.g12 li{margin:16px 0}#sheet.g12 .blank{min-width:4.2em;height:1.3em}#sheet.g12 .pic svg{width:1.9em;height:1.9em}#sheet.g12 .pic svg.note{width:4.3em;height:2.5em}
+#sheet.g34{font-size:19px;line-height:1.85}#sheet.g34 li{margin:10px 0}
+#sheet ol,#sheet ul{margin:6px 0;padding-left:24px}
+#sheet li{margin:6px 0;break-inside:avoid}
+#sheet table{border-collapse:collapse;width:100%;margin:8px 0}
+#sheet td,#sheet th{border:1px solid #888;padding:5px 7px;text-align:left}
+#sheet .sol{break-before:page;border-top:2px dashed #aaa;margin-top:22px;padding-top:12px;font-size:14px;color:#333}
+#sheet.nosol .sol{display:none}
+
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.books div{background:var(--field);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.books h3{font-size:17px;margin-bottom:8px}
+.books a{display:inline-block;margin:0 6px 6px 0;padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:14px;font-weight:600;text-decoration:none}
+.books a:hover{background:var(--accent);color:var(--on-accent)}
+/* how + faq */
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;counter-reset:h}
+.how div{background:var(--field);border:1px solid var(--line);border-radius:16px;padding:18px}
+.how h3{font-size:18px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.how h3::before{counter-increment:h;content:counter(h);display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font:700 14px var(--sans)}
+.how p{margin:0;color:var(--muted);font-size:15.5px}
+.faq details{border-top:1px solid var(--line);padding:4px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:650;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 24px/1 var(--sans);color:var(--muted);transition:rotate .2s}
+.faq details[open] summary::after{rotate:45deg}
+.faq p{margin:0 0 12px;color:var(--muted)}
+footer{color:var(--muted);font-size:14px;padding:30px 0 50px;text-align:center}
+footer a{color:var(--muted)}
+
+/* toast (popover=manual, top layer) */
+#toast{inset:auto auto 24px 50%;translate:-50% 0;margin:0;border:0;padding:13px 22px;border-radius:999px;background:light-dark(#1b2822,#e6eee9);color:light-dark(#fff,#0d1511);max-width:min(92vw,560px);text-align:center;font:500 15.5px/1.4 var(--sans);box-shadow:0 14px 40px -12px rgba(0,0,0,.5);
+ opacity:0;transition:opacity .2s,translate .2s,display .2s,overlay .2s;transition-behavior:allow-discrete}
+#toast:popover-open{opacity:1}
+@starting-style{#toast:popover-open{opacity:0}}
+@media (prefers-reduced-motion:no-preference){#toast{translate:-50% 14px}#toast:popover-open{translate:-50% 0}@starting-style{#toast:popover-open{translate:-50% 14px}}}
+
+/* reveal on scroll (decorative, progressive enhancement) */
+@media (prefers-reduced-motion:no-preference){
+ @supports ((animation-timeline:view()) and (animation-range:entry)){
+  @keyframes rise{from{opacity:0;translate:0 26px}}
+  .card,.how div{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+ }
+}
+
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.art{display:none}.hero nav .links a:not(:first-child){display:none}}
+@media (max-width:680px){
+ header.hero{padding-bottom:80px}
+ .types{grid-template-columns:1fr 1fr}.types .t{grid-template-columns:1fr}.types .t svg{grid-row:auto;width:34px;height:34px;padding:6px}.types .t small{display:none}
+ .row{grid-template-columns:1fr}.card{padding:20px 16px}#sheet{padding:18px}.desk{padding:10px}
+ .stepper a{padding:7px 10px;font-size:14px}.stepper a span{display:none}
+ .stats{gap:18px}.stats b{font-size:24px}
+}
+
+/* ===== 2026-12 refresh: colour, depth, clear order ===== */
+:root{--c1:#0f9f7a;--c1b:#0b7a5e;--c2:#5b5bd6;--c2b:#4343b8;--c3:#ee6a3c;--c3b:#c94f24;--pink:#ff7aa8;--sky:#53b7ff}
+header.hero{background:
+  radial-gradient(520px 360px at 92% 8%,rgba(255,122,168,.30),transparent 62%),
+  radial-gradient(620px 420px at 70% 105%,rgba(83,183,255,.26),transparent 60%),
+  radial-gradient(900px 420px at 88% -8%,rgba(244,201,93,.26),transparent 60%),
+  radial-gradient(700px 500px at -10% 120%,rgba(143,211,173,.22),transparent 60%),
+  linear-gradient(160deg,#173f30 0%,#1f4d3a 45%,#16392b 100%)}
+.hero h1 em{background:linear-gradient(90deg,#f8d36a,#ffb36b 55%,#ff8fb1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.art{perspective:1100px}
+.art .sheet{box-shadow:0 2px 0 #e9e2cf,0 40px 70px -24px rgba(0,0,0,.6),0 12px 24px -12px rgba(0,0,0,.35)}
+.art .sheet:not(.back){transform:rotateY(-14deg) rotateX(6deg) rotate(3deg)}
+.art .sheet.back{background:linear-gradient(160deg,#c9c3ff,#9f9af0);opacity:.9}
+@media (prefers-reduced-motion:no-preference){
+ .art .sheet:not(.back){animation:float 6s ease-in-out 3}
+ @keyframes float{50%{transform:rotateY(-10deg) rotateX(4deg) rotate(2deg) translateY(-8px)}}
+}
+.stats li{padding:10px 16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+/* stepper with progress */
+.stepper a{transition:background-color .2s,color .2s}
+.stepper li:nth-child(1) a b{background:var(--c1)}.stepper li:nth-child(2) a b{background:var(--c2)}.stepper li:nth-child(3) a b{background:var(--c3)}
+.stepper a[aria-current]{background:light-dark(#1b2822,#e6eee9);color:light-dark(#fff,#0d1511)}
+.stepper a.done b{position:relative;color:transparent}
+.stepper a.done b::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:14px}
+/* step cards: own colour, top band, depth */
+.card.st1{--st:var(--c1);--stb:var(--c1b)}.card.st2{--st:var(--c2);--stb:var(--c2b)}.card.st3{--st:var(--c3);--stb:var(--c3b)}
+.card.st1,.card.st2,.card.st3{position:relative;overflow:clip;border-top:0;
+ background:radial-gradient(420px 220px at 100% 0%,color-mix(in oklab,var(--st) 12%,transparent),transparent 70%),var(--card);
+ box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 2px 4px rgba(20,30,25,.05),0 24px 50px -28px color-mix(in oklab,var(--st) 55%,rgba(0,0,0,.4))}
+.card.st1::before,.card.st2::before,.card.st3::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--st),color-mix(in oklab,var(--st) 55%,#f4c95d))}
+.card .step b{width:58px;height:58px;border-radius:18px;font-size:28px;color:#fff;
+ background:linear-gradient(150deg,color-mix(in oklab,var(--st,#eab93f) 70%,#fff),var(--st,#eab93f) 55%,var(--stb,#c99a38));
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -5px 0 rgba(0,0,0,.18),0 12px 22px -10px var(--st,#eab93f);text-shadow:0 1px 0 rgba(0,0,0,.2)}
+.card.done .step b{position:relative;color:transparent;text-shadow:none}.card.done .step b::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:30px}
+.step h2{font-size:clamp(24px,3.2vw,30px)}
+legend,.lbl{display:flex;align-items:center;gap:9px;font-size:15.5px;color:var(--ink)}
+.sub{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;font:700 14px var(--sans);font-style:normal;color:#fff;background:var(--st,var(--accent));box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+/* 3D key chips */
+.seg span{border-bottom-width:4px;border-bottom-color:light-dark(#d9d1bd,#26352d);transition:background-color .15s,border-color .15s,color .15s,translate .1s}
+.seg input:checked+span{background:linear-gradient(180deg,color-mix(in oklab,var(--st,var(--accent)) 82%,#fff),var(--st,var(--accent)));border-color:var(--stb,var(--accent));color:#fff;translate:0 2px;border-bottom-width:2px;margin-bottom:2px;box-shadow:0 8px 16px -10px var(--st,var(--accent))}
+@media (prefers-reduced-motion:no-preference){.seg label:hover span{translate:0 -1px}}
+/* type cards: each its own colour */
+#types label:nth-child(1){--h:#0f9f7a}#types label:nth-child(2){--h:#3a86ff}#types label:nth-child(3){--h:#8b5cf6}#types label:nth-child(4){--h:#ee6a3c}
+#types label:nth-child(5){--h:#e0a100}#types label:nth-child(6){--h:#ff5d8f}#types label:nth-child(7){--h:#14a3c7}#types label:nth-child(8){--h:#6a9a1f}
+.types .t{border-bottom-width:3px;transition:border-color .15s,background-color .15s,box-shadow .15s,translate .15s}
+.types .t svg{background:color-mix(in oklab,var(--h) 14%,transparent);color:var(--h)}
+.types input:checked+.t{border-color:var(--h);box-shadow:inset 0 0 0 1.5px var(--h),0 14px 26px -16px var(--h);background:color-mix(in oklab,var(--h) 8%,var(--field))}
+.types input:checked+.t svg{background:var(--h);color:#fff}
+@media (prefers-reduced-motion:no-preference){.types label:hover .t{translate:0 -2px}}
+/* next-step button */
+.next{display:flex;justify-content:center;margin-top:26px}
+.nextbtn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;color:#fff;font-weight:700;font-size:17px;text-decoration:none;
+ background:linear-gradient(180deg,color-mix(in oklab,var(--st) 80%,#fff),var(--st));box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 14px 26px -14px var(--st)}
+.nextbtn:hover{filter:brightness(1.07)}
+.btn#print,.copybig{box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 12px 22px -14px rgba(0,0,0,.5)}
+.st3 .btn#print{background:linear-gradient(180deg,#f58a5f,var(--c3));color:#fff;font-size:17px;padding:14px 26px}
+.ai a,.ai button{border-bottom-width:3px}
+.pastebox{display:grid;gap:6px;margin:4px 0 14px}.pastebox .hint{margin:0}
+.st3 .btn.pastebtn{justify-self:start;background:linear-gradient(180deg,#f58a5f,var(--c3));color:#fff;font-size:18px;padding:15px 28px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 12px 22px -14px rgba(0,0,0,.5)}
+.pastebtn.call{animation:callme 1.2s ease-in-out 3}
+@keyframes callme{50%{transform:scale(1.06);box-shadow:0 0 0 8px color-mix(in srgb,var(--c3) 30%,transparent)}}
+@media (prefers-reduced-motion:reduce){.pastebtn.call{animation:none;outline:3px solid var(--c3)}}
+/* printable sheet */
+#sheet{print-color-adjust:exact;-webkit-print-color-adjust:exact;--ac:var(--c2)}
+#sheet .shd{margin:0 0 6mm}
+#sheet .cb{display:inline-block;width:.95em;height:.95em;border:1.6px solid #333;border-radius:3px;vertical-align:-.12em;margin:0 .3em 0 .15em;background:#fff}
+
+
+#sheet .shd-top{display:flex;justify-content:space-between;gap:12px;font:500 12.5px Commissioner,system-ui,sans-serif;color:#555;padding-bottom:5px;border-bottom:1px solid #ddd}
+#sheet .shd-kind{display:inline-block;margin:12px 0 2px;padding:3px 12px;border-radius:999px;background:#eef0ff;color:#3d3db0;font:700 12px Commissioner,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+#sheet .shd h1{font-size:26px;text-align:left;margin:6px 0 12px;line-height:1.2}
+#sheet .shd-f{display:grid;grid-template-columns:1.6fr 1fr auto;gap:14px;align-items:end;font:600 13.5px Commissioner,sans-serif;color:#333}
+#sheet .shd-f span{display:flex;align-items:end;gap:6px}
+#sheet .shd-f i{flex:1;border-bottom:1.4px solid #333;height:1.2em}
+#sheet .score{flex-direction:column;align-items:center!important;gap:2px!important}
+#sheet .score i{flex:none;width:58px;height:58px;border:2px solid var(--ac);border-radius:50%;position:relative}
+#sheet .score i::after{content:"/ 20";position:absolute;right:-2px;bottom:-4px;font:600 10px Commissioner,sans-serif;color:#777;display:none}
+#sheet .score small{font-size:11px;color:#666}
+/* print: the variable sans breaks some glyphs (Σ) in Chrome PDFs → the sheet uses Literata only */
+#sheet .shd .shd-top,#sheet .shd .shd-f,#sheet .shd .shd-kind,#sheet .school{font-family:Literata,"Noto Serif",Georgia,serif}
+#sheet .shb h2{font-size:18px;margin:18px 0 8px;padding:5px 12px;border-left:5px solid var(--ac);background:linear-gradient(90deg,#f1f1ff,transparent);border-radius:0 8px 8px 0;break-after:avoid}
+#sheet .shb h3{break-after:avoid}
+#sheet ol>li::marker{font-weight:800;color:var(--ac)}
+#sheet ul>li::marker{color:var(--ac)}
+#sheet ul.opts{list-style:none;padding-left:30px;display:flex;flex-wrap:wrap;gap:2px 28px;margin:2px 0 10px}
+#sheet ul.opts li{margin:2px 0}
+#sheet .blank{border-bottom-style:dotted;border-bottom-width:2px;min-width:7.5em}
+#sheet table{border-radius:6px;overflow:hidden}
+#sheet th,#sheet tr:first-child td{background:#f3f3ff;font-weight:700}
+#sheet .sol h2{border-left:0;background:none;padding:0}
+@media (max-width:680px){#sheet .shd-f{grid-template-columns:1fr 1fr}#sheet .score{display:none!important}.card .step b{width:48px;height:48px;font-size:24px}}
+
+/* ===== glass + gloss (owner 9/12: «γυάλινα χρώματα, όχι ματ») ===== */
+body{background:
+  radial-gradient(40vw 34vw at 6% 28%,light-dark(rgba(15,159,122,.30),rgba(15,159,122,.22)),transparent 70%),
+  radial-gradient(38vw 32vw at 96% 46%,light-dark(rgba(91,91,214,.30),rgba(91,91,214,.26)),transparent 70%),
+  radial-gradient(42vw 34vw at 12% 78%,light-dark(rgba(238,106,60,.26),rgba(238,106,60,.18)),transparent 70%),
+  radial-gradient(36vw 30vw at 88% 92%,light-dark(rgba(255,122,168,.24),rgba(255,122,168,.16)),transparent 70%),
+  var(--paper);background-attachment:fixed}
+.card.st1,.card.st2,.card.st3,.how div,.books div,.faq{--glass:light-dark(rgba(255,255,255,.72),rgba(21,31,26,.72))}
+.card.st1,.card.st2,.card.st3{
+ background:linear-gradient(135deg,light-dark(rgba(255,255,255,.55),rgba(255,255,255,.07)) 0%,transparent 38%),
+  radial-gradient(420px 220px at 100% 0%,color-mix(in oklab,var(--st) 16%,transparent),transparent 70%),var(--glass);
+ backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);
+ border:1px solid light-dark(rgba(255,255,255,.85),rgba(255,255,255,.12));
+ box-shadow:inset 0 1.5px 0 light-dark(rgba(255,255,255,.95),rgba(255,255,255,.14)),inset 0 -1px 0 rgba(0,0,0,.04),
+  0 2px 6px rgba(20,30,25,.06),0 30px 60px -30px color-mix(in oklab,var(--st) 60%,rgba(0,0,0,.45))}
+#pos.card{background:var(--glass,var(--card));backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-color:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.12));box-shadow:inset 0 1.5px 0 light-dark(#fff,rgba(255,255,255,.12)),var(--shadow)}
+.stepper ol{background:light-dark(rgba(255,255,255,.62),rgba(21,31,26,.62));backdrop-filter:blur(18px) saturate(180%);border-color:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.14));box-shadow:inset 0 1.5px 0 light-dark(#fff,rgba(255,255,255,.15)),0 14px 30px -14px rgba(0,0,0,.35)}
+/* glossy gems, chips, buttons: a light «lens» on the top half */
+.card .step b,.sub,.seg input:checked+span,.nextbtn,.st3 .btn#print,.copybig,.cta .go,.stepper a b,.ai .mono{position:relative;overflow:hidden;isolation:isolate}
+.card .step b::before,.sub::before,.seg input:checked+span::before,.nextbtn::before,.st3 .btn#print::before,.copybig::before,.cta .go::before,.stepper a b::before,.ai .mono::before{
+ content:"";position:absolute;left:6%;right:6%;top:3%;height:48%;border-radius:999px 999px 40% 40%/100% 100% 30% 30%;
+ background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.08));pointer-events:none;z-index:1}
+.card .step b{border-radius:20px;box-shadow:inset 0 2px 1px rgba(255,255,255,.6),inset 0 -6px 10px rgba(0,0,0,.18),0 14px 26px -10px var(--st,#eab93f),0 0 0 1px rgba(255,255,255,.5)}
+.seg span{background:light-dark(linear-gradient(180deg,#fff,#f3efe4),linear-gradient(180deg,#22302a,#1a2620));box-shadow:inset 0 1.5px 0 light-dark(#fff,rgba(255,255,255,.12))}
+.seg input:checked+span{background:linear-gradient(180deg,color-mix(in oklab,var(--st,var(--accent)) 70%,#fff) 0%,var(--st,var(--accent)) 55%,var(--stb,var(--accent)) 100%);box-shadow:inset 0 -3px 6px rgba(0,0,0,.18),0 10px 20px -10px var(--st,var(--accent))}
+.seg input:checked+span>*{position:relative;z-index:2}
+.types .t{background:light-dark(rgba(255,255,255,.7),rgba(26,38,32,.7));box-shadow:inset 0 1.5px 0 light-dark(#fff,rgba(255,255,255,.1))}
+.types .t svg{background:linear-gradient(160deg,color-mix(in oklab,var(--h) 24%,light-dark(#fff,#0d1511)),color-mix(in oklab,var(--h) 10%,transparent));box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.8),rgba(255,255,255,.12))}
+.types input:checked+.t svg{background:linear-gradient(160deg,color-mix(in oklab,var(--h) 65%,#fff),var(--h) 60%,color-mix(in oklab,var(--h) 80%,#000));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),0 8px 16px -8px var(--h)}
+.ai a,.ai button{background:light-dark(rgba(255,255,255,.75),rgba(26,38,32,.75));box-shadow:inset 0 1.5px 0 light-dark(#fff,rgba(255,255,255,.1))}
+.ai .main{background:linear-gradient(180deg,#2f7a5c,#1f4d3a);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),0 14px 26px -14px #1f4d3a}
+.ai .mono{background:linear-gradient(160deg,color-mix(in oklab,var(--c,#555) 70%,#fff),var(--c,#555) 60%)}
+.nextbtn,.st3 .btn#print,.copybig,.cta .go{background-image:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.06))}
+.nextbtn{background-color:var(--st)}.st3 .btn#print{background-color:var(--c3)}
+input[type=text],select,textarea{background:light-dark(rgba(255,255,255,.85),rgba(17,26,21,.8));box-shadow:inset 0 2px 4px rgba(0,0,0,.05)}
+.desk{background-color:light-dark(rgba(235,229,214,.7),rgba(10,16,13,.7))}
+.stats li{backdrop-filter:blur(10px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.25),0 10px 24px -14px rgba(0,0,0,.5)}
+@media (prefers-contrast:more){.card.st1,.card.st2,.card.st3,#pos.card,.stepper ol{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
+ .card .step b::before,.sub::before,.seg input:checked+span::before,.nextbtn::before,.st3 .btn#print::before,.copybig::before,.cta .go::before,.stepper a b::before,.ai .mono::before{display:none}}
+@media print{
+ body{background:#fff!important}
+ body>*:not(main),main>*:not(#out),#out>*:not(.desk),.desk>*:not(#sheet){display:none!important}
+ main{margin:0}
+ #out,.desk{border:0;box-shadow:none;padding:0;margin:0;background:#fff;animation:none}
+ #out::before{display:none!important}
+ #out,.desk,#sheet{overflow:visible!important;border-radius:0!important}
+ #sheet{border:0;padding:0;margin:0;max-width:none;box-shadow:none}
+ @page{size:A4;margin:14mm 15mm 16mm;@bottom-right{content:counter(page) " / " counter(pages);font:9pt Commissioner,sans-serif;color:#888}@bottom-left{content:"Βοηθός Καθηγητή · ktsiminakis.github.io/gymnasio";font:8pt Commissioner,sans-serif;color:#aaa}}
+ #sheet{font-size:13pt}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <nav>
+   <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#f4c95d"/><path d="M18 44l6-22 8 14 8-14 6 22" fill="none" stroke="#1f4d3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Βοηθός Καθηγητή</a>
+   <div class="links"><a href="/daskales/">Δημοτικό</a><a href="/lykeio/">Λύκειο</a><a href="#vivlia">Ανά τάξη</a><a href="#pos">Πώς δουλεύει</a><a href="/">Όλες οι σελίδες</a></div>
+  </nav>
+  <div class="hero-grid">
+   <div>
+    <span class="eyebrow"><i></i>Δωρεάν · χωρίς εγγραφή · Α΄ έως Γ΄ Γυμνασίου</span>
+    <h1>Τεστ και διαγωνίσματα για το Γυμνάσιο, <em>σε ένα λεπτό</em></h1>
+    <p class="lead">Διάλεξε τάξη, μάθημα και κεφάλαιο του σχολικού βιβλίου. Ο βοηθός γράφει την εντολή, τη στέλνει στη δωρεάν τεχνητή νοημοσύνη που προτιμάς και σου δίνει καθαρό φύλλο Α4.</p>
+    <div class="cta"><a class="go" href="#s1">Ξεκίνα τώρα <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a class="sec" href="#pos">Πώς δουλεύει</a></div>
+    <ul class="stats"><li><b>40</b><span>σχολικά βιβλία</span></li><li><b>8</b><span>είδη υλικού</span></li><li><b>9</b><span>δωρεάν AI</span></li></ul>
+   </div>
+   <div class="art" aria-hidden="true">
+    <div class="sheet back"></div>
+    <div class="sheet">
+     <svg viewBox="0 0 300 260" width="100%" height="100%">
+      <text x="150" y="24" text-anchor="middle" font-family="Literata,Georgia,serif" font-size="17" font-weight="700" fill="#1f2a24">Διαγώνισμα: Φυσική Β΄</text>
+      <text x="0" y="52" font-family="Commissioner,sans-serif" font-size="11" fill="#555">Όνομα: ______________   Ημερομηνία: ________</text>
+      <g font-family="Commissioner,sans-serif" font-size="12" fill="#222">
+       <text x="0" y="86">1. Συμπλήρωσε τα κενά:</text>
+       <rect x="16" y="96" width="120" height="6" rx="3" fill="#e5e0d3"/><rect x="146" y="96" width="70" height="6" rx="3" fill="#e5e0d3"/>
+       <text x="0" y="130">2. Σωστό ή λάθος;</text>
+       <rect x="16" y="140" width="13" height="13" rx="3" fill="none" stroke="#1f4d3a" stroke-width="1.6"/><path d="M19 147l3 3 5-6" fill="none" stroke="#2f8a5f" stroke-width="2.2" stroke-linecap="round"/>
+       <rect x="36" y="144" width="150" height="6" rx="3" fill="#e5e0d3"/>
+       <rect x="16" y="162" width="13" height="13" rx="3" fill="none" stroke="#1f4d3a" stroke-width="1.6"/>
+       <rect x="36" y="166" width="120" height="6" rx="3" fill="#e5e0d3"/>
+       <text x="0" y="202">3. Αντιστοίχισε:</text>
+       <rect x="16" y="212" width="60" height="6" rx="3" fill="#e5e0d3"/><path d="M84 215l50 18" stroke="#c9a23b" stroke-width="1.6" stroke-dasharray="3 3"/><rect x="140" y="230" width="60" height="6" rx="3" fill="#e5e0d3"/>
+      </g>
+     </svg>
+    </div>
+    <svg class="stamp" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#c0392b" stroke-width="4" opacity=".85"/><circle cx="50" cy="50" r="36" fill="none" stroke="#c0392b" stroke-width="1.5" opacity=".7"/><text x="50" y="62" text-anchor="middle" font-family="Literata,Georgia,serif" font-size="34" font-weight="700" fill="#c0392b" opacity=".9">20</text></svg>
+    <svg class="pencil" viewBox="0 0 220 34"><rect x="30" y="6" width="150" height="22" rx="3" fill="#f4c95d"/><rect x="30" y="6" width="150" height="7" fill="#f8dd8f"/><rect x="180" y="6" width="22" height="22" rx="3" fill="#e9a3a3"/><rect x="172" y="6" width="10" height="22" fill="#b9b9b9"/><path d="M30 6L6 17l24 11z" fill="#f1dcb3"/><path d="M12 14.2L6 17l6 2.8z" fill="#333"/></svg>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="stepper" aria-label="Βήματα"><ol><li><a href="#s1"><b>1</b><span>Επιλογές</span></a></li><li><a href="#s2"><b>2</b><span>Τεχνητή νοημοσύνη</span></a></li><li><a href="#s3"><b>3</b><span>Εκτύπωση</span></a></li></ol></nav>
+
+<main class="wrap">
+ <section class="card st1" aria-labelledby="s1">
+  <div class="step"><b>1</b><div><h2 id="s1">Τι χρειάζεσαι;</h2><p>Τέσσερις επιλογές, με τη σειρά: α, β, γ, δ.</p></div></div>
+
+  <fieldset><legend><i class="sub">α</i>Τάξη</legend><div class="seg grade" id="grades"></div></fieldset>
+  <fieldset><legend><i class="sub">β</i>Μάθημα</legend><div class="seg" id="subjects"></div></fieldset>
+
+  <div class="row">
+   <div id="chapBox">
+    <label class="lbl" for="chapter"><i class="sub">γ</i>Κεφάλαιο του βιβλίου</label>
+    <select id="chapter" name="chapter"></select>
+   </div>
+   <div id="otherBox" hidden>
+    <label class="lbl" for="otherSubj"><i class="sub">γ</i>Μάθημα και θέμα</label>
+    <input type="text" id="otherSubj" autocomplete="off" placeholder="π.χ. Θρησκευτικά: τα Χριστούγεννα">
+   </div>
+   <div>
+    <label class="lbl" for="focus">Τι να δώσει έμφαση <span class="opt">(προαιρετικό)</span></label>
+    <input type="text" id="focus" autocomplete="off" placeholder="π.χ. εξισώσεις α΄ βαθμού, δευτερεύουσες προτάσεις">
+   </div>
+  </div>
+
+  <fieldset style="margin-top:22px"><legend><i class="sub">δ</i>Τι να φτιάξω</legend><div class="types" id="types"></div></fieldset>
+
+  <div class="row">
+   <div>
+    <label class="lbl" for="count">Πλήθος ερωτήσεων: <output id="countOut" for="count">12</output></label>
+    <input type="range" id="count" min="3" max="30" value="12">
+   </div>
+   <div>
+    <label class="lbl" for="level">Δυσκολία</label>
+    <select id="level" name="level">
+     <option value="μεικτή (εύκολες, μέτριες και λίγες δύσκολες)">Μεικτή</option>
+     <option value="εύκολη">Εύκολη</option>
+     <option value="μέτρια">Μέτρια</option>
+     <option value="απαιτητική">Απαιτητική</option>
+    </select>
+   </div>
+  </div>
+
+  <div class="checks" style="margin-top:18px">
+   <label><input type="checkbox" id="sol" checked> Λύσεις για τον καθηγητή</label>
+   <label><input type="checkbox" id="easy"> Προσαρμογή για μαθητές με μαθησιακές δυσκολίες</label>
+   <label><input type="checkbox" id="fun"> Πιο ζωντανό ύφος</label>
+  </div>
+
+  <details class="more">
+   <summary>Έχεις δικό σου κείμενο; Επικόλλησέ το εδώ <span class="opt">(προαιρετικό)</span></summary>
+   <p class="hint">Π.χ. το κείμενο του μαθήματος ή τις σημειώσεις σου. Οι ερωτήσεις θα βασιστούν σε αυτό. Μην γράφετε ονόματα μαθητών.</p>
+   <textarea id="text" autocomplete="off" placeholder="Επικόλληση κειμένου…"></textarea>
+  </details>
+  <div class="next"><a href="#s2" class="nextbtn">Έτοιμο! Πάμε στο βήμα 2 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
+ </section>
+
+ <section class="card st2" aria-labelledby="s2">
+  <div class="step"><b>2</b><div><h2 id="s2">Στείλ' το στην τεχνητή νοημοσύνη</h2><p>Η εντολή γράφτηκε μόνη της. Πάτα ένα κουμπί από κάτω.</p></div></div>
+  <ul class="summary" id="summary" aria-label="Οι επιλογές σου"></ul>
+  <div class="ptop"><label class="lbl" for="prompt">Η εντολή <span class="opt">(μπορείς να την αλλάξεις)</span></label>
+   <span class="copywrap"><button type="button" class="btn copybig" id="copyTop" aria-describedby="copyTip"><svg class="cp" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="ok" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lab">Αντιγραφή εντολής</span></button><span class="tip" id="copyTip" role="status"></span></span></div>
+  <textarea id="prompt" autocomplete="off" spellcheck="false"></textarea>
+  <p class="hint" style="margin-top:6px">Πάτα «Αντιγραφή εντολής» και μετά επικόλληση (Ctrl+V) σε ChatGPT, Gemini ή όποια τεχνητή νοημοσύνη θέλεις.</p>
+  <div class="ai" id="ai"></div>
+  <p class="hint">Στα κουμπιά με «επικόλληση», η εντολή αντιγράφεται μόνη της. Μόλις ανοίξει η σελίδα, πάτα στο κουτί και Ctrl+V (στο κινητό: παρατεταμένο πάτημα → Επικόλληση).</p>
+  <div class="warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19z" stroke-linejoin="round"/><path d="M12 10v4M12 17.5v.01" stroke-linecap="round"/></svg><div><strong>Πάντα έλεγχος:</strong> η τεχνητή νοημοσύνη κάνει λάθη. Διάβασε και διόρθωσε το υλικό πριν το δώσεις στους μαθητές.</div></div>
+  <div class="next"><a href="#s3" class="nextbtn">Πήρες απάντηση; Πάμε στο βήμα 3 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
+ </section>
+
+ <section class="card st3" id="out" aria-labelledby="s3">
+  <div class="step"><b>3</b><div><h2 id="s3">Κάν' το όμορφο φύλλο για εκτύπωση</h2><p>Αντέγραψε την απάντηση της AI, επικόλλησέ την εδώ και πάτα «Εκτύπωση ή PDF».</p></div></div>
+  <div class="pastebox"><button type="button" class="btn pastebtn" id="pasteBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/></svg>Επικόλληση απάντησης</button>
+   <p class="hint">Στο ChatGPT ή στο Gemini πάτα το κουμπί αντιγραφής <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-2px"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg> κάτω από την απάντηση, έλα πίσω εδώ και πάτα «Επικόλληση απάντησης».</p></div>
+  <label class="lbl" for="answer">ή επικόλλησέ την εδώ (Ctrl+V)</label>
+  <textarea id="answer" autocomplete="off" placeholder="Επικόλληση απάντησης…" style="min-height:140px"></textarea>
+  <div class="row" style="margin-top:14px">
+   <div><label class="lbl" for="school">Σχολείο <span class="opt">(προαιρετικό)</span></label><input type="text" id="school" autocomplete="off" placeholder="π.χ. 3ο Γυμνάσιο Λάρισας"></div>
+   <div class="checks" style="align-items:end"><label><input type="checkbox" id="showSol"> Να τυπωθούν και οι λύσεις (σε χωριστή σελίδα)</label></div>
+  </div>
+  <div class="bar"><button class="btn" id="print" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Εκτύπωση ή PDF</button></div>
+  <div class="desk"><div id="sheet" class="nosol"></div></div>
+ </section>
+
+ <section class="card" id="vivlia" aria-labelledby="s5"><h2 id="s5" style="font-size:clamp(24px,3vw,30px);margin-bottom:6px">Ανά τάξη και μάθημα</h2><p class="hint" style="margin:0 0 16px">Όλα τα σχολικά βιβλία του Γυμνάσιο με τα κεφάλαιά τους. Πάτα ένα μάθημα για να ξεκινήσεις.</p><div class="books"><div><h3>Α΄ Γυμνασίου</h3><a href="/gymnasio/?g=1&amp;s=%CE%9D%CE%B5%CE%BF%CE%B5%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CE%AE%20%CE%93%CE%BB%CF%8E%CF%83%CF%83%CE%B1#s1">Νεοελληνική Γλώσσα</a><a href="/gymnasio/?g=1&amp;s=%CE%9B%CE%BF%CE%B3%CE%BF%CF%84%CE%B5%CF%87%CE%BD%CE%AF%CE%B1#s1">Λογοτεχνία</a><a href="/gymnasio/?g=1&amp;s=%CE%91%CF%81%CF%87%CE%B1%CE%AF%CE%B1%20%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CE%AC#s1">Αρχαία Ελληνικά</a><a href="/gymnasio/?g=1&amp;s=%CE%9F%CE%B4%CF%8D%CF%83%CF%83%CE%B5%CE%B9%CE%B1#s1">Οδύσσεια</a><a href="/gymnasio/?g=1&amp;s=%CE%9C%CE%B1%CE%B8%CE%B7%CE%BC%CE%B1%CF%84%CE%B9%CE%BA%CE%AC#s1">Μαθηματικά</a><a href="/gymnasio/?g=1&amp;s=%CE%A6%CF%85%CF%83%CE%B9%CE%BA%CE%AE#s1">Φυσική</a><a href="/gymnasio/?g=1&amp;s=%CE%92%CE%B9%CE%BF%CE%BB%CE%BF%CE%B3%CE%AF%CE%B1#s1">Βιολογία</a><a href="/gymnasio/?g=1&amp;s=%CE%93%CE%B5%CF%89%CE%B3%CF%81%CE%B1%CF%86%CE%AF%CE%B1#s1">Γεωγραφία</a><a href="/gymnasio/?g=1&amp;s=%CE%99%CF%83%CF%84%CE%BF%CF%81%CE%AF%CE%B1#s1">Ιστορία</a><a href="/gymnasio/?g=1&amp;s=%CE%A4%CE%B5%CF%87%CE%BD%CE%BF%CE%BB%CE%BF%CE%B3%CE%AF%CE%B1#s1">Τεχνολογία</a><a href="/gymnasio/?g=1&amp;s=%CE%91%CE%B3%CE%B3%CE%BB%CE%B9%CE%BA%CE%AC%20%28%CE%B1%CF%81%CF%87%CE%AC%CF%81%CE%B9%CE%BF%CE%B9%29#s1">Αγγλικά (αρχάριοι)</a><a href="/gymnasio/?g=1&amp;s=%CE%91%CE%B3%CE%B3%CE%BB%CE%B9%CE%BA%CE%AC%20%28%CF%80%CF%81%CE%BF%CF%87%CF%89%CF%81%CE%B7%CE%BC%CE%AD%CE%BD%CE%BF%CE%B9%29#s1">Αγγλικά (προχωρημένοι)</a><a href="/gymnasio/?g=1&amp;s=%CE%93%CE%B1%CE%BB%CE%BB%CE%B9%CE%BA%CE%AC#s1">Γαλλικά</a><a href="/gymnasio/?g=1&amp;s=%CE%93%CE%B5%CF%81%CE%BC%CE%B1%CE%BD%CE%B9%CE%BA%CE%AC#s1">Γερμανικά</a></div><div><h3>Β΄ Γυμνασίου</h3><a href="/gymnasio/?g=2&amp;s=%CE%9D%CE%B5%CE%BF%CE%B5%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CE%AE%20%CE%93%CE%BB%CF%8E%CF%83%CF%83%CE%B1#s1">Νεοελληνική Γλώσσα</a><a href="/gymnasio/?g=2&amp;s=%CE%9B%CE%BF%CE%B3%CE%BF%CF%84%CE%B5%CF%87%CE%BD%CE%AF%CE%B1#s1">Λογοτεχνία</a><a href="/gymnasio/?g=2&amp;s=%CE%91%CF%81%CF%87%CE%B1%CE%AF%CE%B1%20%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CE%AC#s1">Αρχαία Ελληνικά</a><a href="/gymnasio/?g=2&amp;s=%CE%99%CE%BB%CE%B9%CE%AC%CE%B4%CE%B1#s1">Ιλιάδα</a><a href="/gymnasio/?g=2&amp;s=%CE%9C%CE%B1%CE%B8%CE%B7%CE%BC%CE%B1%CF%84%CE%B9%CE%BA%CE%AC#s1">Μαθηματικά</a><a href="/gymnasio/?g=2&amp;s=%CE%A6%CF%85%CF%83%CE%B9%CE%BA%CE%AE#s1">Φυσική</a><a href="/gymnasio/?g=2&amp;s=%CE%A7%CE%B7%CE%BC%CE%B5%CE%AF%CE%B1#s1">Χημεία</a><a href="/gymnasio/?g=2&amp;s=%CE%92%CE%B9%CE%BF%CE%BB%CE%BF%CE%B3%CE%AF%CE%B1#s1">Βιολογία</a><a href="/gymnasio/?g=2&amp;s=%CE%93%CE%B5%CF%89%CE%B3%CF%81%CE%B1%CF%86%CE%AF%CE%B1#s1">Γεωγραφία</a><a href="/gymnasio/?g=2&amp;s=%CE%99%CF%83%CF%84%CE%BF%CF%81%CE%AF%CE%B1#s1">Ιστορία</a><a href="/gymnasio/?g=2&amp;s=%CE%A4%CE%B5%CF%87%CE%BD%CE%BF%CE%BB%CE%BF%CE%B3%CE%AF%CE%B1#s1">Τεχνολογία</a><a href="/gymnasio/?g=2&amp;s=%CE%91%CE%B3%CE%B3%CE%BB%CE%B9%CE%BA%CE%AC%20%28%CE%B1%CF%81%CF%87%CE%AC%CF%81%CE%B9%CE%BF%CE%B9%29#s1">Αγγλικά (αρχάριοι)</a><a href="/gymnasio/?g=2&amp;s=%CE%91%CE%B3%CE%B3%CE%BB%CE%B9%CE%BA%CE%AC%20%28%CF%80%CF%81%CE%BF%CF%87%CF%89%CF%81%CE%B7%CE%BC%CE%AD%CE%BD%CE%BF%CE%B9%29#s1">Αγγλικά (προχωρημένοι)</a><a href="/gymnasio/?g=2&amp;s=%CE%93%CE%B1%CE%BB%CE%BB%CE%B9%CE%BA%CE%AC#s1">Γαλλικά</a><a href="/gymnasio/?g=2&amp;s=%CE%93%CE%B5%CF%81%CE%BC%CE%B1%CE%BD%CE%B9%CE%BA%CE%AC#s1">Γερμανικά</a></div><div><h3>Γ΄ Γυμνασίου</h3><a href="/gymnasio/?g=3&amp;s=%CE%9D%CE%B5%CE%BF%CE%B5%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CE%AE%20%CE%93%CE%BB%CF%8E%CF%83%CF%83%CE%B1#s1">Νεοελληνική Γλώσσα</a><a href="/gymnasio/?g=3&amp;s=%CE%9B%CE%BF%CE%B3%CE%BF%CF%84%CE%B5%CF%87%CE%BD%CE%AF%CE%B1#s1">Λογοτεχνία</a><a href="/gymnasio/?g=3&amp;s=%CE%91%CF%81%CF%87%CE%B1%CE%AF%CE%B1%20%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CE%AC#s1">Αρχαία Ελληνικά</a><a href="/gymnasio/?g=3&amp;s=%CE%95%CE%BB%CE%AD%CE%BD%CE%B7%20%28%CE%95%CF%85%CF%81%CE%B9%CF%80%CE%AF%CE%B4%CE%B7%29#s1">Ελένη (Ευριπίδη)</a><a href="/gymnasio/?g=3&amp;s=%CE%9C%CE%B1%CE%B8%CE%B7%CE%BC%CE%B1%CF%84%CE%B9%CE%BA%CE%AC#s1">Μαθηματικά</a><a href="/gymnasio/?g=3&amp;s=%CE%A6%CF%85%CF%83%CE%B9%CE%BA%CE%AE#s1">Φυσική</a><a href="/gymnasio/?g=3&amp;s=%CE%A7%CE%B7%CE%BC%CE%B5%CE%AF%CE%B1#s1">Χημεία</a><a href="/gymnasio/?g=3&amp;s=%CE%92%CE%B9%CE%BF%CE%BB%CE%BF%CE%B3%CE%AF%CE%B1#s1">Βιολογία</a><a href="/gymnasio/?g=3&amp;s=%CE%99%CF%83%CF%84%CE%BF%CF%81%CE%AF%CE%B1#s1">Ιστορία</a><a href="/gymnasio/?g=3&amp;s=%CE%91%CE%B3%CE%B3%CE%BB%CE%B9%CE%BA%CE%AC#s1">Αγγλικά</a><a href="/gymnasio/?g=3&amp;s=%CE%93%CE%B5%CF%81%CE%BC%CE%B1%CE%BD%CE%B9%CE%BA%CE%AC#s1">Γερμανικά</a></div></div></section>
+ <section class="card" id="pos" aria-labelledby="s4">
+  <h2 id="s4" style="font-size:clamp(24px,3vw,30px);margin-bottom:16px">Πώς δουλεύει</h2>
+  <div class="how">
+   <div><h3>Η ύλη του βιβλίου</h3><p>Οι λίστες έχουν τους τίτλους των κεφαλαίων από τα σχολικά βιβλία του Γυμνασίου, όπως είναι στο <a href="https://ebooks.edu.gr/" rel="noopener">ebooks.edu.gr</a> (σχολικό έτος 2026-27).</p></div>
+   <div><h3>Η εντολή</h3><p>Ο βοηθός γράφει μια καθαρή, λεπτομερή εντολή: τάξη, ηλικία, είδος ασκήσεων, δυσκολία, μορφή και λύσεις.</p></div>
+   <div><h3>Η τεχνητή νοημοσύνη</h3><p>Διαλέγεις όποια θέλεις. Το ChatGPT και το Duck.ai απαντούν χωρίς λογαριασμό. Εμείς δεν βλέπουμε και δεν κρατάμε τίποτα.</p></div>
+   <div><h3>Το φύλλο</h3><p>Επικολλάς την απάντηση και παίρνεις καθαρό φύλλο Α4 με όνομα και ημερομηνία, έτοιμο για εκτύπωση ή PDF.</p></div>
+  </div>
+  <h2 style="font-size:22px;margin:30px 0 8px">Συχνές ερωτήσεις</h2>
+  <div class="faq">
+   <details><summary>Κοστίζει κάτι;</summary><p>Όχι. Το εργαλείο είναι δωρεάν. Η απάντηση βγαίνει από τη δωρεάν έκδοση της τεχνητής νοημοσύνης που διαλέγετε.</p></details>
+   <details><summary>Χρειάζομαι λογαριασμό;</summary><p>Όχι εδώ. Το ChatGPT και το Duck.ai απαντούν και χωρίς λογαριασμό. Άλλες υπηρεσίες ζητούν δωρεάν σύνδεση.</p></details>
+   <details><summary>Είναι σωστό ό,τι γράφει η τεχνητή νοημοσύνη;</summary><p>Όχι πάντα. Η τεχνητή νοημοσύνη δεν έχει μπροστά της το βιβλίο σας και μπορεί να κάνει λάθη. Γι' αυτό η εντολή της ζητά να μην επινοεί σελίδες ή κείμενα. Διαβάστε και διορθώστε πριν μοιράσετε.</p></details>
+   <details><summary>Το μάθημά μου δεν είναι στη λίστα.</summary><p>Μαθήματα που δεν είναι στη λίστα (π.χ. Θρησκευτικά, Κοινωνική και Πολιτική Αγωγή, Πληροφορική): πατήστε «Άλλο» και γράψτε μάθημα και θέμα. Πατήστε «Άλλο» και γράψτε το μάθημα και το θέμα. Αν έχετε το κείμενο του μαθήματος, επικολλήστε το στο βήμα 1 για καλύτερο αποτέλεσμα.</p></details>
+   <details><summary>Αποθηκεύετε κάτι από όσα γράφω;</summary><p>Όχι. Όλα γίνονται στον browser σας. Μην γράφετε ονόματα ή στοιχεία μαθητών στις εντολές. Δείτε το <a href="/aporrito/">απόρρητο</a>.</p></details>
+  </div>
+ </section>
+</main>
+<footer><div style="margin:22px auto 6px;text-align:center"><a href="https://paypal.me/KTsiminakis" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;background:linear-gradient(135deg,#f6c453,#e8913a);color:#2b1a05;font:600 16px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(232,145,58,.35)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg>Κέρασέ με έναν καφέ</a><p style="margin:8px 0 0;font-size:13px;opacity:.75">Όλα μας τα εργαλεία είναι δωρεάν. Αν σε βοήθησαν, κέρασέ μας έναν καφέ μέσω PayPal.</p></div><nav aria-label="Τα κανάλια μας" style="text-align:center;margin:14px auto 10px"><p style="margin:0 0 12px"><a href="https://www.instagram.com/reel/DgvdprFMCDf/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(128,128,128,.45);color:inherit;font:600 15px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;border-color:currentColor"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5 15.5 12 10 15.5z" fill="currentColor" stroke="none"/></svg>Δες σε 30″ πώς φτιάχνεται ένα τεστ</a></p><p style="margin:0 0 10px;font-size:14px;opacity:.85">Ακολούθησέ μας για σύντομα βίντεο</p><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px"><a href="https://www.instagram.com/tsiminakislabs/" target="_blank" rel="me noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(128,128,128,.45);color:inherit;font:600 15px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram</a><a href="https://www.tiktok.com/@kt2026_mnb" target="_blank" rel="me noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(128,128,128,.45);color:inherit;font:600 15px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.8 2.4 4.5 5 4.6"/></svg>TikTok</a><a href="https://www.youtube.com/@KT2026-MNB" target="_blank" rel="me noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(128,128,128,.45);color:inherit;font:600 15px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2 15 12l-5 2.8z" fill="currentColor" stroke="none"/></svg>YouTube</a></div></nav>Βοηθός Καθηγητή · δωρεάν εργαλείο · <a href="/aporrito/">Απόρρητο</a> · <a href="/">Όλες οι σελίδες</a><br>Οι τίτλοι των κεφαλαίων προέρχονται από τα δημόσια ψηφιακά σχολικά βιβλία (ebooks.edu.gr). Τα κείμενα των βιβλίων δεν αναπαράγονται εδώ.</footer>
+<div role="region" aria-label="Ειδοποιήσεις"><div id="toast" popover="manual"></div></div>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<script>
+const DATA=[{"g":1,"s":"Νεοελληνική Γλώσσα","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2256/Neoelliniki-Glossa_A-Gymnasiou_html-empl/","gr":[{"h":"","c":["Ενότητα 1","1. ΟΙ ΠΡΩΤΕΣ ΜΕΡΕΣ Σ' ΕΝΑ ΝΕΟ ΣΧΟΛΕΙΟ","Α. Εισαγωγικά κείμενα","Β. Επικοινωνία","Γ. Είδη Προτάσεων","Δ. Λεξιλόγιο","Ε. Δραστηριότητες παραγωγής λόγου","Ενότητα 2","2. ΕΠΙΚΟΙΝΩΝΙΑ ΣΤΟ ΣΧΟΛΕΙΟ","Β. Είδη προφορικού και γραπτού λόγου","Γ. Η Παράγραφος","Ενότητα 3","3. ΤΑΞΙΔΙ ΣΤΟΝ ΚΟΣΜΟ ΤΗΣ ΦΥΣΗΣ","Β. Περιγραφή","Γ. Αφήγηση","Δ. Επιχειρηματολογία","Ε. Πολυτροπικότητα","Ενότητα 4","4. ΦΡΟΝΤΙΖΩ ΓΙΑ ΤΗ ΔΙΑΤΡΟΦΗ ΚΑΙ ΤΗΝ ΥΓΕΙΑ ΜΟΥ","Β.Ονοματική φράση - Επιθετικός προσδιορισμός","Γ.Κλίση ουσιαστικών και επιθέτων","Δ. Παραγωγή και σύνθεση","Ε. Στοιχεία που συνοδεύουν τον προφορικό λόγο","ΣΤ. Λεξιλόγιο","Ζ. Δραστηριότητες παραγωγής λόγου","Ενότητα 5","5. ΓΝΩΡΙΖΩ ΤΟ ΜΑΓΙΚΟ ΚΟΣΜΟ ΤΟΥ ΘΕΑΤΡΟΥ ΚΑΙ ΤΟΥ ΚΙΝΗΜΑΤΟΓΡΑΦΟΥ","Β. Το Ρήμα","Γ. Παράγωγα Ρήματα","Ε. Το Ρήμα στην Αφήγηση","ΣΤ. Δραστηριότητες παραγωγής λόγου","Ενότητα 6","6. ΟΙ ΔΗΜΙΟΥΡΓΙΚΕΣ ΔΡΑΣΤΗΡΙΟΤΗΤΕΣ ΣΤΗ ΖΩΗ ΜΟΥ","Β. Λειτουργίες - χρήσεις των πτώσεων του ουσιαστικού","Γ. Παράγωγα Ουσιαστικά","Δ. Παράγραφος - Πλαγιότιτλοι","Ε. Λεξιλόγιο","Ενότητα 7","7. Ο ΚΟΣΜΟΣ ΜΕΣΑ ΑΠΟ ΤΗΝ ΟΘΟΝΗ - ΕΙΚΟΝΑ","Β. Οριστικό και Αόριστο Άρθρο","Γ. Παράγωγα Επίθετα","Δ. Περιγραφή","Ενότητα 8","8. ΑΘΛΗΤΙΣΜΟΣ ΚΑΙ ΟΛΥΜΠΙΑΚΟΙ ΑΓΩΝΕΣ: Παρακολουθώ και συμμετέχω","Β. Παρατακτική σύνδεση - Ασύνδετο σχήμα","Δ. Δραστηριότητες παραγωγής λόγου","Ενότητα 9","9. ΑΝΑΚΑΛΥΠΤΩ ΤΗ ΜΑΓΕΙΑ ΤΗΣ ΓΝΩΣΗΣ","Β. Συνταγματικός άξονας","Γ. Παραδειγματικός άξονας","Ενότητα 10","10. ΓΝΩΡΙΖΩ ΤΟΝ ΤΟΠΟ ΜΟΥ ΚΑΙ ΤΟΝ ΠΟΛΙΤΙΣΜΟ ΜΟΥ","Β. Υποτακτική σύνδεση των προτάσεων","Γ. Σημεία Στίξης","Δ. Χρήση Λεξικών"]}]},{"g":1,"s":"Λογοτεχνία","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2228/Keimena-Neoellinikis-Logotechnias_A-Gymnasiou_html-empl/","gr":[{"h":"","c":["Κείμενα Νεοελληνικής Λογοτεχνίας (Α' Γυμνασίου)","ΕΝΟΤΗΤΑ 1: O ANΘPΩΠOΣ KAI H ΦYΣH • ΠOΛΗ-YΠΑΙΘΡOΣ","Γεώργιος Δροσίνης, «Θαλασσινά τραγούδια»","Γιάννης Ρίτσος και Οδυσσέας Ελύτης», «Τζιτζίκια στήσαν το χορό», «Κάτω στης μαργαρίτας το αλωνάκι","Ίταλο Καλβίνο, «Μανιτάρια στην πόλη»","ΕΝΟΤΗΤΑ 2: ΛΑOΓΡΑΦΙΚΑ","Λαϊκό παραμύθι, «Το πιο γλυκό ψωμί»","Αντώνης Μόλλας, «Η πείνα του Καραγκιόζη»","Δημοτικό τραγούδι, «Ύπνε μου και έπάρε μου το»","Μαρία Ιορδανίδου, «Τα φαντάσματα»","Κοσμάς Πολίτης, «Τα τσερκένια»","ΕΝΟΤΗΤΑ 3: ΟΙΚΟΓΕΝΕΙΑΚΕΣ ΣΧΕΣΕΙΣ","Άγγελος Σικελιανός, «Της μάνας μου»","Εμμανουήλ Ροΐδης, «Η εορτή του πατρός μου»","Λάμπρος Πορφύρας, «Το στερνό παραμύθι»","Λέων Τολστόι, «Ο παππούς και το εγγονάκι»","Ζωρζ Σαρή, «Νινέτ»","Τούλα Τίγκα, «Τα πράγματα στρώνουν περισσότερο»","ΕΝΟΤΗΤΑ 4: ΘΡΗΣΚΕΥΤΙΚΗ ΖΩΗ","Αλέξανδρος Παπαδιαμάντης, «Στην Παναγία τη Σαλονικιά»","Κ.Π. Καβάφης, «Δέησις»","Στράτης Μυριβήλης, «Η λιτανεία»","Κάρολος Ντίκενς, «Παραμονή Χριστουγέννων»","Παντελής Καλιότσος, «Πασχαλινή ιστορία»","ΕΝΟΤΗΤΑ 5: EΘNIKH ZΩH","Κλέφτικο τραγούδι, «Ένας αϊτός περήφανος»","Γιάννης Βλαχογιάννης, «Η έξοδο»","Παντελής Πρεβελάκης, «Ο Κρητικός – Η Πολιτεία»","Γιώργος Θεοτοκάς, «Ανήμερα της 28ης Οκτωβρίου 1940»","Δημήτρης Ψαθάς, «Ο πιτσιρίκοι»","Κύπρος Χρυσάνθης, «17 του Νοέμβρη 1973 (Χαράματα)»","ΕΝΟΤΗΤΑ 6: ΠΑΛΑΙOTEΡΕΣ ΜOΡΦΕΣ ΖΩΗΣ","Κώστας Κρυστάλλης, «Ηλιοβασίλεμα»","Νίκος Καζαντζάκης, «Η Νέα Παιδαγωγική»","Νίκος Θέμελης, «Η αφήγηση του αρχιμάστορα»","Ευγενία Φακίνου, «Η ζωή στη Σύμη»","Ντίνος Δημόπουλος, «Ο Σαρλό και το αθάνατο νερό»","ΕΝΟΤΗΤΑ 7: ΤΑΞΙΔΙΩΤΙΚΑ ΚΕΙΜΕΝΑ","Νάνος Βαλαωρίτης, «Με πλοίο»","Κώστας Ουράνης, «Το θέλγητρο της Ανδαλουσίας»","Τατιάνα Γκρίτση-Μιλλιέξ, «Oδοιπορικό στην Ινδία»","Τζων Φώουλς, «Κοιτώντας την Αθήνα»","Μιχάλης Γκανάς, «Γυάλινα Γιάννινα»","ΕΝΟΤΗΤΑ 8: Η ΑΠOΔΗΜΙΑ • O ΚΑΗΜOΣ ΤΗΣ ΞΕΝΙΤΙΑΣ • O ΕΛΛΗΝΙΣΜOΣ ΕΞΩ ΑΠO ΤΑ ΣYΝOΡΑ • ΤΑ ΜΙΚΡΑΣΙΑΤΙΚΑ • OΙ ΠΡOΣΦYΓΕ","Ιωάννης Βηλαράς, «Πουλάκι»","Γιώργος Θεοτοκάς, «Ο Δημοτικός Κήπος του Ταξιμιού»","Διδώ Σωτηρίου, «Ταξίδι χωρίς επιστροφή»","Θανάσης Βαλτινός, «Η καλή μέρα απ' το πρωί φαίνεται»","Μαρούλα Κλιάφα, «Ο δρόμος για τον Παράδεισο είναι μακρύς»","ΕΝΟΤΗΤΑ 9: ΑΘΛΗΤΙΣΜOΣ","Κωστής Παλαμάς, «O Oλυμπιακός ύμνος»","Πέτρος Χάρης, «Δρόμος 100 μέτρων»","Αγγελική Βαρελλά, «Η νίκη του Σπύρου Λούη»","ΕΝΟΤΗΤΑ 10: Η ΑΓΑΠΗ ΓΙΑ ΤΟΥΣ ΣΥΝΑΝΘΡΩΠΟΥΣ ΜΑΣ • ΟΙ ΦΙΛΙΚΟΙ ΔΕΣΜΟΙ • Η ΑΓΑΠΗ","Ειρήνη Μάρρα, «Τα κόκκινα λουστρίνια»","Δημοτικό τραγούδι, «Κόρη που λάμπει»","Λίτσα Ψαραύτη, «Ο Κωνσταντής»","Γιάννης Ρίτσος, «Πρωινό άστρο»","Αργύρης Εφταλιώτης, «Αγάπης λόγια»","Οδυσσέας Ελύτης, «Όλα τα πήρε το καλοκαίρι»","Όσκαρ Ουάιλντ, «Ο πιστός φίλος»","Μιμίκα Κρανάκη, «Ένα τόπι χρωματιστό»","ΕΝΟΤΗΤΑ 11: Η ΒΙOΠΑΛΗ • ΤO ΑΓΩΝΙΣΤΙΚO ΠΝΕYΜΑ ΤOY ΑΝΘΡΩΠOY","Λαϊκό παραμύθι, «O φτωχός και τα γρόσια»","Τέλλος Άγρας & Νικηφόρος Βρετάκος, «Το ξανθό παιδί», «Το παιδί με τα σπίρτα»","Άντον Τσέχωφ, «O Βάνκας»","Μαρία Πυλιώτου, «Λεώνη»","ΕΝΟΤΗΤΑ 12: ΠΡOΒΛΗΜΑΤΑ ΤΗΣ ΣYΓΧΡOΝΗΣ ΖΩΗΣ","Αντώνης Σαμαράκης, «Γραφείον ιδεών»","Λουίς Σεπούλβεδα, «Το μαύρο κύμα»","Κρίτων Αθανασούλης, «Παράπονο σκύλου»","Ελένη Σαραντίτη, «Όπως τα βλέπει κανείς…»","ΕΝΟΤΗΤΑ 13: OΙ ΦΙΛOΙ ΜΑΣ ΤΑ ΖΩΑ","Ανδρέας Καρκαβίτσας, «Το μνήμα της μάνας»","Γρηγόριος Ξενόπουλος, «Η γάτα του παπά»","Ηλίας Βενέζης, «Η Δάφνη»","Λιλή Ζωγράφου, «Στρίγκλα και καλλονή»","Γιώργος Σκαμπαρδώνης, «Η Βαγγελιώ-δεν-είσαι-εντάξει»","Τζακ Λόντον, «O αδάμαστος»"]}]},{"g":1,"s":"Αρχαία Ελληνικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2244/Archaia-Elliniki-Glossa_A-Gymnasiou_html-empl/","gr":[{"h":"","c":["Ενότητα 1. Το ταξίδι των λέξεων στον χρόνο...","Ενότητα 2. Η εκπαίδευση των παιδιών στην αρχαία Αθήνα","Ενότητα 3. Επαγγέλματα των αρχαίων Αθηναίων","Ενότητα 4. Ένα ταξίδι επιστημονικής φαντασίας","Ενότητα 5. Ο πλούτος της αττικής γης","Ενότητα 6. Η ομορφιά δεν είναι το παν","Ενότητα 7. Η λύση του γόρδιου δεσμού","Ενότητα 8. Ένα μοιραίο λάθος","Ενότητα 9. Ανυπέρβλητα πρότυπα","Ενότητα 10. Ο Σωκράτης για τη φιλία","Ενότητα 11. Η αγάπη του Αλεξάνδρου για τον Βουκεφάλα","Ενότητα 12. Αθήνα και Ατλαντίδα","Ενότητα 13. Δάμων και Φιντίας","Ενότητα 14. Ένα άδικο παράπονο","Ενότητα 15. Η μεταμόρφωση του Λευκίππου","Ενότητα 16. Το θλιβερό τέλος ενός τυράννου","Ενότητα 17. Ένα διδακτικό παράδειγμα από τη φύση","Ενότητα 18. Η ειλικρίνεια ανταμείβεται","Παράλληλα κείμενα","Λεξιλόγιο","Αρχικοί χρόνοι ρημάτων","Συγκεντρωτικοί πίνακες φαινομένων"]}]},{"g":1,"s":"Οδύσσεια","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2232/Omirika-Epi-Odysseia_A-Gymnasiou_html-empl/","gr":[{"h":"","c":["Εισαγωγή","Ενότητα 1","α: περίληψη - α 1-25: ανάλυση","Ενότητα 2","α 26-108","Ενότητα 3","α 109-173","Ενότητα 4","α 174-360","Ενότητα 5","α 361-497 - Ανακεφαλαίωση της α ραψωδίας","Ενότητα 6","β, γ, δ: περίληψη - ανάλυση αποσπασμάτων","Ενότητα 7","ε: περίληψη - ε 1-165: ανάλυση","Ενότητα 8","ε 165-310","Ενότητα 9","ε 311-420","Ενότητα 10","ε 421-552","Ενότητα 11","ζ: περίληψη - ζ 139-259: ανάλυση","Ενότητα 12","η, θ, ι 1-41: περίληψη - θ 102-302, 434-461: ανάλυση","Ενότητα 13","θ 550-688, ι 1-41","Ενότητα 14","ι 42 κ.έ.: περίληψη - ι 240-512: ανάλυση","Ενότητα 15","ι 513-630","Ενότητα 16","κ, λ.: περίληψη - λ 99-249: ανάλυση","Ενότητα 17","λ 376-433, 522-604","Ενότητα 18","μ. ν 1-209: περίληψη - ανάλυση αποσπασμάτων","Ενότητα 19","ν 210-494 περίληψη - ν 610-464: ανάλυση","Ενότητα 20","ξ, ο, π: περίληψη","Ενότητα 21","π 1-172","Ενότητα 22","π 185-336","Ενότητα 23","ρ, σ: περίληψη - ρ 331-376: ανάλυση","Ενότητα 24","τ, υ: περίληψη - ανάλυση αποσπασμάτων","Ενότητα 25","φ: περίληψη - φ 303-473: ανάλυση","Ενότητα 26","χ: περίληψη - ανάλυση αποσπασμάτων","Ενότητα 27","ψ: περίληψη - ανάλυση αποσπασμάτων","Ενότητα 28","ω: περίληψη - ανάλυση αποσπασμάτων","Ανακεφαλαίωση","Ευρετήρια","Εικονογραφικό υλικό"]}]},{"g":1,"s":"Μαθηματικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2748/Mathimatika_A-Gymnasiou_html-empl/","gr":[{"h":"","c":["ΜΕΡΟΣ Α' : Αριθμητική - Άλγεβρα","Α1. Φυσικοί Αριθμοί","Α1.1. Φυσικοί αριθμοί - Διάταξη Φυσικών - Στρογγυλοποίηση","Α1.2. Πρόσθεση, αφαίρεση και πολλαπλασιασμός φυσικών αριθμών","Α1.3. Δυνάμεις φυσικών αριθμών","Α1.4. Ευκλείδεια διαίρεση - Διαιρετότητα","Α1.5. Χαρακτήρες διαιρετότητας - ΜΚΔ - ΕΚΠ - Ανάλυση αριθμού σε γινόμενο πρώτων παραγόντων","Α.1 Ανακεφαλαίωση","Α.1 Επαναληπτικές Ερωτήσεις Αυτοαξιολόγησης","Α2. Κλάσματα","Α2.1. Η έννοια του κλάσματος","Α2.2. Ισοδύναμα κλάσματα","Α2.3. Σύγκριση κλασμάτων","Α2.4. Πρόσθεση και Αφαίρεση κλασμάτων","Α2.5. Πολλαπλασιασμός κλασμάτων","Α2.6. Διαίρεση κλασμάτων","Α.2 Ανακεφαλαίωση","Α3. Δεκαδικοί αριθμοί","Α3.1. Δεκαδικά κλάσματα - Δεκαδικοί αριθμοί - Διάταξη δεκαδικών αριθμών - Στρογγυλοποίηση","Α3.2. Πράξεις με δεκαδικούς αριθμούς - Δυνάμεις με βάση δεκαδικό αριθμό","Α3.3. Υπολογισμοί με τη βοήθεια υπολογιστή τσέπης","Α3.4. Τυποποιημένη μορφή μεγάλων αριθμών","Α3.5. Μονάδες μέτρησης","Α3. Ανακεφαλαίωση","Α3. Επαναληπτικές Ερωτήσεις Αυτοαξιολόγησης","Α4. Εξισώσεις και προβλήματα","Α4.1. Η έννοια της εξίσωσης - Οι εξισώσεις: α + x = β, ...","Α4.2. Επίλυση προβλημάτων","Α4.3. Παραδείγματα επίλυσης προβλημάτων","Α4. Ανακεφαλαίωση","Α5. Ποσοστά","Α5.1. Ποσοστά","Α5.2. Προβλήματα με ποσοστά","Α5. Επαναληπτικές Ερωτήσεις Αυτοαξιολόγησης","Α6. Ανάλογα ποσά & αντιστρόφως ανάλογα ποσά","Α6.1. Παράσταση σημείων στο επίπεδο","Α6.2. Λόγος δύο αριθμών – Αναλογία","Α6.3. Ανάλογα ποσά - Ιδιότητες ανάλογων ποσών","Α6.4. Γραφική παράσταση σχέσης αναλογίας","Α6.5. Προβλήματα αναλογιών","Α6.6. Αντιστρόφως ανάλογα ποσά","Α6. Ανακεφαλαίωση","Α6. Επαναληπτικές Ερωτήσεις Αυτοαξιολόγησης","Α7. Θετικοί και Αρνητικοί Αριθμοί","Α7.1. Θετικοί και Αρνητικοί Αριθμοί (Ρητοί αριθμοί) - H ευθεία των ρητών - Τετμημένη σημείου","Α7.2. Απόλυτη τιμή ρητού - Αντίθετοι ρητοί - Σύγκριση ρητών","Α7.3. Πρόσθεση ρητών αριθμών","Α7.4. Αφαίρεση ρητών αριθμών","Α7.5 Πολλαπλασιασμός ρητών αριθμών","Α7.6. Διαίρεση ρητών αριθμών","Α7.7. Δεκαδική μορφή ρητών αριθμών","Α7.8. Δυνάμεις ρητών αριθμών με εκθέτη φυσικό","Α7.9. Δυνάμεις ρητών αριθμών με εκθέτη ακέραιο","Α7.10. Τυποποιημένη μορφή μεγάλων και μικρών αριθμών","Α7. Ανακεφαλαίωση","Α7. Επαναληπτικές Ερωτήσεις Αυτοαξιολόγησης","ΜΕΡΟΣ B' : Γεωμετρία","Β1. Βασικές γεωμετρικές έννοιες","Β1.1. Σημείο – Ευθύγραμμο τμήμα – Ευθεία – Ημιευθεία –Επίπεδο – Ημιεπίπεδο","Β1.2. Γωνία – Γραμμή – Επίπεδα σχήματα – Ευθύγραμμα σχήματα –Ίσα σχήματα","Β1.3. Μέτρηση, σύγκριση και ισότητα ευθυγράμμων τμημάτων –Απόσταση σημείων – Μέσο ευθύγραμμου τμήματος","Β1.4. Πρόσθεση και αφαίρεση ευθυγράμμων τμημάτων","Β1.5. Μέτρηση, σύγκριση και ισότητα γωνιών – Διχοτόμος γωνίας","Β1.6. Είδη γωνιών – Κάθετες ευθείες","Β1.7. Εφεξής και διαδοχικές γωνίες – Άθροισμα γωνιών","Β1.8. Παραπληρωματικές και Συμπληρωματικές γωνίες – Κατά κορυφήν γωνίες","Β1.9. Θέσεις ευθειών στο επίπεδο","Β1.10. Απόσταση σημείου από ευθεία - Απόσταση παραλλήλων","Β1.11. Κύκλος και στοιχεία του κύκλου","Β1.12. Επίκεντρη γωνία – Σχέση επίκεντρης γωνίας και τουαντίστοιχου τόξου – Μέτρηση τόξου","Β1.13. Θέσεις ευθείας και κύκλου","Β1. Ανακεφαλαίωση","Β1. Επαναληπτικές Ερωτήσεις Αυτοαξιολόγησης","Β2. Συμμετρία","Β2.1. Συμμετρία ως προς άξονα","Β2.2. Άξονας συμμετρίας","Β2.3. Μεσοκάθετος ευθυγράμμου τμήματος","Β2.4. Συμμετρία ως προς σημείο","Β2.5. Κέντρο συμμετρίας","Β2.6. Παράλληλες ευθείες που τέμνονται από μια άλλη ευθεία","Β3. Τρίγωνα - Παραλληλόγραμμα - Τραπέζια","Β3.1. Στοιχεία τριγώνου - Είδη τριγώνων","Β3.2. Άθροισμα γωνιών τριγώνου - Ιδιότητες ισοσκελούς τριγώνου","Β3.3. Παραλληλόγραμμο - Ορθογώνιο - Ρόμβος - Τετράγωνο - Τραπέζιο - Ισοσκελές τραπέζιο","Β3.4. Ιδιότητες Παραλληλογράμμου - Ορθογωνίου - Ρόμβου - Τετραγώνου - Τραπεζίου - Ισοσκελούς τραπεζίου","Β3. Επαναληπτικές Ερωτήσεις Αυτοαξιολόγησης"]}]},{"g":1,"s":"Φυσική","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2314/Fysiki_A-Gymnasiou_html-empl/","gr":[{"h":"","c":["Εισαγωγή","1. Μετρήσεις Μήκους – Η Μέση Τιμή","2. Μετρήσεις Χρόνου – Η Ακρίβεια","3. Μετρήσεις Μάζας – Τα Διαγράμματα","4. Μετρήσεις Θερμοκρασίας – Η Βαθμονόμηση","5. Από τη Θερμότητα στη Θερμοκρασία – Η Θερμική Ισορροπία","6. Οι Αλλαγές Κατάστασης του Νερού – Ο \"Κύκλος\" του Νερού","7. Η Διαστολή και Συστολή του Νερού – Μια φυσική «Ανωμαλία»","8. Το Φως Θερμαίνει – \"Ψυχρά\" και \"Θερμά\" Χρώματα","9. Το Φαινόμενο του Θερμοκηπίου υπερ-Θερμαίνει","10. Το Ηλεκτρικό βραχυ-Κύκλωμα – Κίνδυνοι και \"Ασφάλεια\"","11. Από τον Ηλεκτρισμό στο Μαγνητισμό – Ένας Ηλεκτρικός (ιδιο-)Κινητήρας","12. Από το Μαγνητισμό στον Ηλεκτρισμό – Μια Ηλεκτρική (ιδιο-)Γεννήτρια"]}]},{"g":1,"s":"Βιολογία","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2250/Biologia_A-Gymnasiou_html-empl/","gr":[{"h":"","c":["1. Η οργάνωση της ζωής","1.1 Τα χαρακτηριστικά των οργανισμών","1.2 Κύτταρο: η μονάδα της ζωής","1.3 Η οργάνωση των πολυκύτταρων οργανισμών","1.4 Αλληλεπιδράσεις και προσαρμογές","2. Πρόσληψη ουσιών και πέψη","2.1 Η παραγωγή θρεπτικών ουσιών στα φυτά – Η φωτοσύνθεση","2.2 Η πρόσληψη ουσιών και η πέψη στους μονοκύτταρους οργανισμούς","2.3 Η πρόσληψη ουσιών και η πέψη στους ζωικούς οργανισμούς","2.4 Η πρόσληψη ουσιών και η πέψη στον άνθρωπο","3. Μεταφορά και αποβολή ουσιών","3.1 Η μεταφορά και η αποβολή ουσιών στους μονοκύτταρους οργανισμούς","3.2 Η μεταφορά και η αποβολή ουσιών στα φυτά","3.3 Η μεταφορά και η αποβολή ουσιών στους ζωικούς οργανισμούς","3.4 Η μεταφορά και η αποβολή ουσιών στον άνθρωπο","4. Αναπνοή","4.1 Η αναπνοή στους μονοκύτταρους οργανισμούς","4.2 Η αναπνοή στα φυτά","4.3 Η αναπνοή στους ζωικούς οργανισμούς","4.4.Η αναπνοή στον άνθρωπο","5. Στήριξη και κίνηση","5.1 Η στήριξη και η κίνηση στους μονοκύτταρους οργανισμούς","5.2 Η στήριξη στα φυτά","5.3 Η στήριξη και η κίνηση στους ζωικούς οργανισμούς","5.4 Το μυοσκελετικό σύστημα του ανθρώπου","6. Αναπαραγωγή","6.1 Η αναπαραγωγή στους μονοκύτταρους οργανισμούς","6.2 Η αναπαραγωγή στα φυτά","6.3 Η αναπαραγωγή στους ζωικούς οργανισμούς","6.4 Η αναπαραγωγή στoν άνθρωπο","7. Ερεθιστικότητα","7.1 Η ερεθιστικότητα στους μονοκύτταρους οργανισμούς","7.2 Η ερεθιστικότητα στα φυτά","7.3 Η ερεθιστικότητα στους ζωικούς οργανισμούς","7.4 Το νευρικό σύστημα του ανθρώπου"]}]},{"g":1,"s":"Γεωγραφία","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2286/Geografia_A-Gymnasiou_html-empl/","gr":[{"h":"","c":["ΓΕΩΛΟΓΙΑ – ΓΕΩΓΡΑΦΙΑ Α΄ ΓYΜΝΑΣΙOY","ENOTHTA Α’ ΧΑΡΤΕΣ","Α1 Χάρτες","Α1.1 Γεωγραφικές συντεταγμένες","Α1.2 Παιχνίδια με τις γεωγραφικές συντεταγμένες","A1.3 H χρήση των χαρτών στην καθημερινή ζωή","A1.4 Ποιον χάρτη να διαλέξω;","A1.5 «Aνακρίνοντας» τους χάρτες","ENOTHTA Β’ ΦYΣΙΚΟ ΠΕΡΙΒΑΛΛΟΝ","B1 H Γη, ένας υπέροχος πλανήτης","B1.1 O πλανήτης Γη","Β1.2 Xωρίζοντας το φυσικό περιβάλλον σε ενότητες","B2 Ατμόσφαιρα","Β2.1 H σύνθεση της ατμόσφαιρας, η θερμοκρασία, οι άνεμοι","Β2.2 Οι βροχές, το κλίμα","B3 Υδρόσφαιρα","B3.1 Tο νερό στη φύση","Β3.2 Ωκεανοί και θάλασσες","Β3.3 Άνθρωποι και θάλασσα – Τα νησιωτικά κράτη","Β3.4 Tα ποτάμια του κόσμου","Β3.5 Tα ποτάμια της Ασίας","Β3.6 Tα ποτάμια της Αμερικής","Β3.7 Tα ποτάμια της Αφρικής","B4 Λιθόσφαιρα","B4.1 Μιλώντας για την ηλικία της Γης","B4.2 Το εσωτερικό της Γης","B4.3 Δυνάμεις που διαμορφώνουν την επιφάνεια της Γης: Ενδογενείς και εξωγενείς","B4.4 Μορφές του αναγλύφου της Γης","B5 Βιόσφαιρα","B5.1 Η γεωγραφική κατανομή των οργανισμών","ENOTHTA Γ’ ΑΝΘΡΩΠΟΓΕΝΕΣ ΠΕΡΙΒΑΛΛΟΝ","Γ1 Ανθρωπογενές περιβάλλον","Γ1.1 Ο πληθυσμός της Γης","Γ1.2 Η κατανομή των ανθρώπων στη Γη","Γ1.3 Παιχνίδια με τις ηλικιακές πυραμίδες...","Γ1.4 Οι μεγάλες πόλεις του πλανήτη","Γ1.5 Πού είναι κτισμένες οι μεγάλες πόλεις του πλανήτη;","Γ1.6 Τόσο διαφορετικοί και τόσο ίδιοι...","Γ2 Φυσικοί και ανθρώπινοι πόροι","Γ2.1 Φυσικοί πόροι","Γ2.2 Ανθρώπινοι πόροι","Γ2.3 Προβλήματα που ζητούν απαντήσεις...","ENOTHTA Δ’ ΗΠΕΙΡΟΙ... «ΣΤΙΓΜΙΟΤYΠΑ»","Δ1. ΑΦΡΙΚΗ: Φυσικό περιβάλλον...","Δ2. ΑΣΙΑ: Φυσικό περιβάλλον...","Δ3. ΒΟΡΕΙΑ & ΚΕΝΤΡΙΚΗ ΑΜΕΡΙΚΗ: Φυσικό περιβάλλον...","Δ4. ΝΟΤΙΑ ΑΜΕΡΙΚΗ: Φυσικό περιβάλλον...","Δ5. ΩΚΕΑΝΙΑ: Φυσικό περιβάλλον...","Δ6. ΑΝΤΑΡΚΤΙΚΗ","Δ7. ΕΥΡΩΠΗ","Πηγές","Ευχαριστούμε..."]}]},{"g":1,"s":"Ιστορία","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2290/Istoria_A-Gymnasiou_html-empl/","gr":[{"h":"","c":["Α. Η ΕΠΟΧΗ ΤΟΥ ΛΙΘΟΥ"]},{"h":"Α. Η ΕΠΟΧΗ ΤΟY ΛIΘΟY","c":["Α.1. Η ΠΑΛΑIΟΛIΘIΚΗ ΚΑI Η ΜΕΣΟΛIΘIΚΗ ΕΠΟΧΗ","Α.2. Η ΝΕΟΛIΘIΚΗ ΕΠΟΧΗ"]},{"h":"Β. Η ΕΠΟΧΗ ΤΟY ΧΑΛΚΟY (3000-1100 π.Χ.)","c":["B.1. ΟI ΛΑΟI ΚΑI ΟI ΠΟΛIΤIΣΜΟI ΤΗΣ ΕΓΓYΣ ΑΝΑΤΟΛΗΣ","B.2. Ο ΚYΚΛΑΔIΚΟΣ ΠΟΛIΤIΣΜΟΣ","B.3. Ο ΜIΝΩIΚΟΣ ΠΟΛIΤIΣΜΟΣ","B.4. Η ΘΡΗΣΚΕIΑ ΚΑI Η ΤΕΧΝΗ ΤΩΝ ΜIΝΩIΤΩΝ","B.5. Ο ΜYΚΗΝΑΪΚΟΣ ΚΟΣΜΟΣ","B.6. ΜYΚΗΝΑΪΚΗ ΘΡΗΣΚΕIΑ ΚΑI ΤΕΧΝΗ"]},{"h":"","c":["Γ. Ο ΕΛΛΗΝΙΚΟΣ ΚΟΣΜΟΣ ΑΠΟ ΤΟ 1100 ΕΩΣ ΤΟ 800 π.Χ."]},{"h":"Γ. Ο ΕΛΛΗΝΙΚΟΣ ΚΟΣΜΟΣ ΑΠΟ ΤΟ 1100 ΕΩΣ ΤΟ 800π.Χ.","c":["Γ.1. ΟI ΜΕΤΑΒΑΤIΚΟI ΧΡΟΝΟI","Γ.2. Η ΠΟΛΙΤΙΣΜΙΚΗ ΑΝΑΓΕΝΝΗΣΗ"]},{"h":"Δ. ΑΡΧΑΪΚΗ ΕΠΟΧΗ (800-479 π.Χ.)","c":["Δ.1. ΑΠΟIΚIΑΚΗ ΕΞΑΠΛΩΣΗ","Δ.2. Η ΠΟΛΗ-ΚΡΑΤΟΣ ΚΑI Η ΕΞΕΛIΞΗ ΤΟYΠΟΛIΤΕYΜΑΤΟΣ","Δ.3. Η ΣΠΑΡΤΗ","Δ.4. ΑΘΗΝΑ: ΑΠΟ ΤΗ ΒΑΣIΛΕIΑ ΣΤΗΝ ΑΡIΣΤΟΚΡΑΤIΑ","Δ.5. ΑΘΗΝΑ: ΠΟΡΕIΑ ΠΡΟΣ ΤΗ ΔΗΜΟΚΡΑΤIΑ","Δ.6. ΟI ΠΑΝΕΛΛΗΝIΟI ΔΕΣΜΟI","Δ.7. ΠΕΡΣΕΣ ΚΑI ΕΛΛΗΝΕΣ: ΔYΟ ΚΟΣΜΟIΣYΓΚΡΟYΟΝΤΑI","Δ.8. Η ΟΡIΣΤIΚΗ ΑΠΟΜΑΚΡYΝΣΗ ΤΗΣ ΠΕΡΣIΚΗΣ ΕΠIΘΕΣΗΣ","Δ.9. ΤΑ ΓΡΑΜΜΑΤΑ","Δ.10. Η ΤΕΧΝΗ"]},{"h":"Ε. Η ΗΓΕΜΟΝΙΑ ΤΗΣ ΑΘΗΝΑΣ (479-431 π.Χ.)","c":["Ε.1. Η ΣYΜΜΑΧIΑ ΤΗΣ ΔΗΛΟY - Η ΣYΜΜΑΧIΑ ΟΡΓΑΝΟΤΗΣ ΑΘΗΝΑΪΚΗΣ ΗΓΕΜΟΝIΑΣ","Ε.2. ΤΟ ΔΗΜΟΚΡΑΤIΚΟ ΠΟΛIΤΕYΜΑ ΣΤΑΘΕΡΟΠΟIΕIΤΑI- Ο ΠΕΡIΚΛΗΣ ΚΑI ΤΟ ΔΗΜΟΚΡΑΤIΚΟ ΠΟΛIΤΕYΜΑ","Ε.3. Η ΛΕIΤΟYΡΓIΑ ΤΟY ΠΟΛIΤΕYΜΑΤΟΣ. ΟIΛΕIΤΟYΡΓIΕΣ","Ε.4. Η ΣYΓΚΡΟΤΗΣΗ ΤΗΣ ΑΘΗΝΑΪΚΗΣ ΚΟIΝΩΝIΑΣ - ΗΚΑΘΗΜΕΡIΝΗ ΖΩΗ","Ε.5. Η ΔIΑΔIΚΑΣIΑ ΤΗΣ ΜΟΡΦΩΣΗΣ - Ο ΑΘΗΝΑIΟΣΚΑI Η ΕΡΓΑΣIΑ - Η ΑΘΗΝΑ ΓIΟΡΤΑΖΕI","ΣΤ. ΗΓΕΜΟΝΙΚΟΙ ΑΝΤΑΓΩΝΙΣΜΟΙ ΚΑΙ ΚΑΜΨΗ ΤΩΝΕΛΛΗΝΙΚΩΝ ΠΟΛΕΩΝ (431-362 π.Χ.)","ΣΤ.1. ΤΑ ΑIΤIΑ ΚΑI ΟI ΑΦΟΡΜΕΣ ΤΟYΠΕΛΟΠΟΝΝΗΣIΑΚΟY ΠΟΛΕΜΟY - Ο ΑΡΧIΔΑΜΕIΟΣ ΠΟΛΕΜΟΣ (431-421 π.Χ.)","ΣΤ.2. Η ΕΚΣΤΡΑΤΕIΑ ΣΤΗ ΣIΚΕΛIΑ (415-413 π.Χ.)- Ο ΔΕΚΕΛΕIΚΟΣ ΠΟΛΕΜΟΣ (413-404 π.Χ.)","ΣΤ.3. Η ΗΓΕΜΟΝIΑ ΤΗΣ ΣΠΑΡΤΗΣ: ΜIΑ ΚYΡIΑΡΧIΑΣΕ ΑΜΦIΣΒΗΤΗΣΗ","ΣΤ.4. Η ΚYΡIΑΡΧIΑ ΤΗΣ ΘΗΒΑΣ ΣΤΗΝ ΕΛΛΑΔΑ"]},{"h":"Ζ. Η ΑΝΑΠΤYΞΗ ΤΗΣ ΜΑΚΕΔΟΝΙΑΣ","c":["Ζ.1. ΤΟ ΚΡΑΤΟΣ ΤΗΣ ΜΑΚΕΔΟΝIΑΣ","Ζ.2. ΤΟ ΚΡΑΤΟΣ ΤΗΣ ΜΑΚΕΔΟΝIΑΣ ΕΠΕΚΤΕIΝΕΤΑI","Ζ.3. ΑΛΕΞΑΝΔΡΟΣ. Η ΚΑΤΑΚΤΗΣΗ ΤΗΣ ΑΝΑΤΟΛΗΣ","Ζ.4. ΤΟ ΕΡΓΟ ΤΟY ΑΛΕΞΑΝΔΡΟY","Ζ.5. ΟI ΤYΧΕΣ ΤΗΣ ΚYΠΡΟY"]},{"h":"","c":["Η. ΟΙ ΤΕΧΝΕΣ ΚΑΙ ΤΑ ΓΡΑΜΜΑΤΑ ΤΗΝ ΚΛΑΣΙΚΗ ΕΠΟΧΗ"]},{"h":"Η. 1. ΤΑ ΓΡΑΜΜΑΤΑ","c":["Η.2. ΟI ΤΕΧΝΕΣ","Η.3. Η ΑΡΧIΤΕΚΤΟΝIΚΗ ΤΩΝ ΚΛΑΣIΚΩΝ ΧΡΟΝΩΝ","Η.4. Η ΓΛYΠΤIΚΗ ΚΑI Η ΖΩΓΡΑΦIΚΗ ΤΩΝ ΚΛΑΣIΚΩΝ ΧΡΟΝΩΝ"]},{"h":"Θ. ΕΛΛΗΝΙΣΤΙΚΟΙ ΚΑΙ ΡΩΜΑΪΚΟΙ ΧΡΟΝΟΙ","c":["Θ.1. ΤΑ ΕΛΛΗΝIΣΤIΚΑ ΒΑΣIΛΕIΑ","Θ.2. Η ΚΑΤΑΣΤΑΣΗ ΣΤΟΝ ΕΛΛΑΔIΚΟ ΧΩΡΟ","Θ.3. ΤΟ ΡΩΜΑΪΚΟ ΚΡΑΤΟΣ ΑΠΟΚΤΑ ΜΕΓΑΛΗ ΔYΝΑΜΗ","Θ.4. Η YΠΟΤΑΓΗ ΤΟY ΕΛΛΗΝIΚΟY ΚΟΣΜΟY","Θ.5. ΤΑ ΓΡΑΜΜΑΤΑ ΚΑI ΟI ΤΕΧΝΕΣ ΤΩΝ ΕΛΛΗΝIΣΤIΚΩΝ ΧΡΟΝΩΝ","Θ.6. ΕΛΛΗΝΟΡΩΜΑΪΚΟΣ ΠΟΛΙΤΙΣΜΟΣ"]},{"h":"Ι. ΑΠΟ ΤΗ ΡΩΜΗ ΣΤΟ ΒYΖΑΝΤΙΟ","c":["Ι.1. Η ΡΩΜΑΪΚΗ ΕIΡΗΝΗ","Ι.2. Ο ΧΡIΣΤΟΣ ΚΑI Η ΔIΔΑΣΚΑΛIΑ ΤΟY. Η ΠΡΩΤΗ ΕΚΚΛΗΣIΑ","Ι.3. Η ΔIΑΔΟΣΗ ΤΟY ΧΡIΣΤIΑΝIΣΜΟY","Ι.4. 3ος ΑIΩΝΑΣ Μ.Χ - Η ΡΩΜΑΪΚΗ ΑYΤΟΚΡΑΤΟΡIΑ ΣΕ ΚΡIΣΗ.","Ι.5. ΚΩΝΣΤΑΝΤIΝΟΣ: Η ΜΕΓΑΛΗ ΣΤΡΟΦΗ","ΠΗΓΕΣ ΕΙΚΟΝΩΝ","ΑΠΑΝΤΗΣΕΙΣ ΣΤΙΣ ΑΣΚΗΣΕΙΣ ΑΥΤΟΑΞΙΟΛΟΓΗΣΗΣ"]}]},{"g":1,"s":"Τεχνολογία","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2248/Technologia_A-Gymnasiou_html-empl/","gr":[{"h":"","c":["Κεφάλαιο 1: Τεχνολογία-Επιστήμη","Κεφάλαιο 2: Η μέθοδος της ατομικής επιστήμης","Κεφάλαιο 3: Μελέτη τεχνολογικών ενοτήτων","Κεφάλαιο 4: Κατασκευή ατομικού έργου","Κεφάλαιο 5: Συγγραφή γραπτής εργασίας","Κεφάλαιο 6: Οργάνωση σεμιναρίων"]}]},{"g":1,"s":"Αγγλικά (αρχάριοι)","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2292/Agglika_A-Gymnasiou-Archarion_html-empl/","gr":[{"h":"","c":["Think TEEN!","Unit 1: Welcome","1.1 Welcome","Unit 2 - All about us","2.1 Hello there!","2.2 A collection of thimbles!","2.3 Feel at home!","Unit 3 - Day in day out!","3.1 My day!","3.2 Greetings from Australia!","3.3 This is my job!","Unit 4 - Ecofriendly","4.1 Let's go to the zoo!","4.2 In the wild!","4.3 Let's go green!","Unit 5 - Teens in Action!","5.1 It’s on the notice board!","5.2 A weekend away!","5.3 In my free time I learn English!","Unit 6 - Bits and pieces!","6.1 FOOD stuff!","6.2 Teen Voice!","6.3 The four corners of the Earth!","Unit 7 - In our mind’s eye!","7.1 Let’s communic8!","7.2 Houston, we’re back!","7.3 TEEN best-sellers!","Unit 8 - Tomorrow and... beyond!","8.1 Travel Plans!","8.2 Good for you!","8.3 In the year 2525!","Unit 9 - It’s a masterpiece!","9.1 It’s a masterpiece! (Review)","Apendices"]}]},{"g":1,"s":"Αγγλικά (προχωρημένοι)","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2322/Agglika_A-Gymnasiou-Prochorimenon_html-empl/","gr":[{"h":"","c":["Unit 1. Welcome","Lesson 1, Welcome","Unit 2. Junior High School Life!","Lesson 1, Junior High School Life! Fancy school?","Lesson 2, Join our club!","Lesson 3, TEEN best-sellers!","Unit 3. TEEN Matters!","Lesson 1, TEEN Matters! Food for thought!","Lesson 2, Your problem sorted!","Lesson 3, We're on a shopping spree!","Unit 4. Looking back on the past!","Lesson 1, On a mystery tour! Looking back on the past!","Lesson 2, Tell me a story!","Lesson 3, We survived the tsunami!","Unit 5. Times change!","Lesson 1, Times change! Fancy ancient history?","Lesson 2, A nation in brief!!","Lesson 3, From generation to generation!","Unit 6. Teens in action","Lesson 1, Teens in action. Let's go green","Lesson 2, Many hands make light work!","Lesson 3, Learn by doing!","Unit 7. Tomorrow and.. beyond!","Lesson 1, Tomorrow and beyond! Travel plans!","Lesson 2, Good intentions!","Lesson 3, In the year 2525!","Unit 8. In the papers!","Lesson 1, In the papers! \"And the winner is ...!\"","Lesson 2, Crack the code!","Lesson 3, School reporting!","Unit 9. Review","Review, Happy summer holidays!","Appendices","Apendices"]}]},{"g":1,"s":"Γαλλικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2312/Gallika_A-Gymnasiou_html-empl/","gr":[{"h":"","c":["Unité 0","Unité 1","Unité 2","Unité 3"]}]},{"g":1,"s":"Γερμανικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2254/Germanika_A-Gymnasiou_html-empl/","gr":[{"h":"","c":["Einstieg -εισαγωγή","1. Erste Bekanntschaft","2. Die Familie","3. Hobbys","4. Spielend lernen","5. Schule und Alltag in Deutschland","Kursbuch"]}]},{"g":2,"s":"Νεοελληνική Γλώσσα","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2298/Neoelliniki-Glossa_B-Gymnasiou_html-empl/","gr":[{"h":"","c":["Ενότητα 1","1. ΑΠΟ ΤΟΝ ΤΟΠΟ ΜΟΥ Σ' ΟΛΗ ΤΗΝ ΕΛΛΑΔΑ Ταξίδια, περιηγήσεις, γνωριμία με ανθρώπους, έθιμα-πολιτισμό","Α. Εισαγωγικά κείμενα","Β. Το Υποκείμενο","Γ. Παραγωγή με αχώριστα μόρια","Δ. Τρόποι ανάπτυξης παραγράφου","Ε. Λεξιλόγιο","ΣΤ. Δραστηριότητες παραγωγής λόγου","Ενότητα 2","2. ΖΟΥΜΕ ΜΕ ΤΗΝ ΟΙΚΟΓΕΝΕΙΑ","Β. Εγκλίσεις - Χρόνοι","Γ. Τα είδη των συνθέτων","Δ. Περίληψη κειμένου – Πλαγιότιτλοι","Ενότητα 3","3. ΦΙΛΟΙ ΓΙΑ ΠΑΝΤΑ","Β. Ενεργητική και Παθητική Φωνή - Συζυγίες","Γ. Το α΄ συνθετικό","Δ. Λεξιλόγιο","Ε. Δραστηριότητες παραγωγής λόγου","Ενότητα 4","4. ΤΟ ΣΧΟΛΕΙΟ ΣΤΟ ΧΡΟΝΟ","Β. Διαθέσεις του Ρήματος, Μεταβατικά και Αμετάβατα Ρήματα – Αντικείμενο","Γ. Συνοχή ευρύτερου κειμένου","Ενότητα 5","5. ΣΥΖΗΤΩΝΤΑΣ ΓΙΑ ΤΗΝ ΕΡΓΑΣΙΑ ΚΑΙ ΤΟ ΕΠΑΓΓΕΛΜΑ","Β. Οι βαθμοί των επιθέτων - Η σύγκριση","Γ. Το β΄ συνθετικό","Δ. Οργάνωση και συνοχή της περιγραφής και της αφήγησης","Ενότητα 6","6. ΠΑΡΑΚΟΛΟΥΘΩ, ΕΝΗΜΕΡΩΝΟΜΑΙ ΚΑΙ ΨΥΧΑΓΩΓΟΥΜΑΙ ΑΠΟ ΔΙΑΦΟΡΕΣ ΠΗΓΕΣ (ΜΜΕ, ΔΙΑΔΙΚΤΥΟ ΚΤΛ.)","Β. Οι αντωνυμίες","Γ. Ετυμολογικές οικογένειες λέξεων","Ενότητα 7","7. ΒΙΩΝΟΝΤΑΣ ΠΡΟΒΛΗΜΑΤΑ ΤΗΣ ΚΑΘΗΜΕΡΙΝΗΣ ΖΩΗΣ","Β. Τα είδη των επιρρηματικών προσδιορισμών","Γ. Παράγωγα Επιρρήματα","Δ. Οι συνδετικές λέξεις και φράσεις","Ενότητα 8","8. ΣΥΖΗΤΩΝΤΑΣ ΓΙΑ ΣΥΓΧΡΟΝΑ ΚΟΙΝΩΝΙΚΑ ΘΕΜΑΤΑ","Β. Οι Μετοχές","Γ. Παρασύνθετα και Πολυλεκτικά Σύνθετα","Δ. Αξιολόγηση και Διατύπωση Επιχειρημάτων","Ενότητα 9","9. ΤΑΞΙΔΙ ΣΤΟ ΜΑΓΙΚΟ ΚΟΣΜΟ ΤΟΥ ΔΙΑΣΤΗΜΑΤΟΣ","Β. Ορισμός","Γ. Η Επιχειρηματολογία στα άλλα μαθήματα","Δ. Χρήση λεξικών","Γλωσσάρι"]}]},{"g":2,"s":"Λογοτεχνία","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2246/Keimena-Neoellinikis-Logotechnias_B-Gymnasiou_html-empl/","gr":[{"h":"","c":["Ενότητα 1","Ο ΑΝΘΡΩΠΟΣ ΚΑΙ Η ΦΥΣΗ • ΠΟΛΗ – ΥΠΑΙΘΡΟΣ: Εισαγωγή","Οδυσσέας Ελύτης, \"Πίνοντας ήλιο κορινθιακό\"","Γιώργος Σαραντάρης, \"Ξυπνάμε και η θάλασσα ξυπνά μαζί μας\"","Νίκος-Αλέξης Ασλάνογλου, \"Αθήνα\"","Αμαλία Τσακνιά, \"Η πόλη\"","Κοσμάς I. Χαρπαντίδης, \"Χαλασμένες γειτονιές\"","Ινδιάνος Σιάτλ, \"Ένα παλιό μήνυμα για το σύγχρονο κόσμο\"","Ενότητα 2","ΛΑΟΓΡΑΦΙΚΑ: Εισαγωγή","Μιλτιάδης Μαλακάσης, \"O Τάκη-Πλούμας\"","Διαμαντής Αξιώτης, \"Η Άννα του Κλήδονα\"","Γιώργος Ιωάννου, \"Να 'σαι καλά, δάσκαλε!\"","Νίκος Εγγονόπουλος, \"O Καραγκιόζης. Ένα ελληνικό θέατρο σκιών\"","Ενότητα 3","ΟΙΚΟΓΕΝΕΙΑΚΕΣ ΣΧΕΣΕΙΣ: Εισαγωγή","Περλ Μπακ, \"Η μάνα\"","Άννα Φρανκ, \"Από το ημερολόγιο της Άννας Φρανκ\"","Μαργαρίτα Λυμπεράκη, \"Οι Κυριακές στη θάλασσα\"","Ναζίμ Χικμέτ, \"Νανούρισμα στο γιο μου\"","Ενότητα 4","ΘΡΗΣΚΕΥΤΙΚΗ ΖΩΗ: Εισαγωγή","Κ.Π. Καβάφης, \"Στην εκκλησία\"","Γιάννης Ρίτσος, \"Τ' άσπρο ξωκλήσι\"","Γρηγόριος Ξενόπουλος, \"Κάποια Χριστούγεννα\"","Γκότχολτ Έφραϊμ Λέσινγκ , \"Η ιστορία του δαχτυλιδιού\"","Ενότητα 5","ΕΘΝΙΚΗ ΖΩΗ: Εισαγωγή","Ακριτικό, \"O Διγενής\"","Κλέφτικο, \"Του Βασίλη\"","Ανδρέας Κάλβος, \"Εις Σάμον\"","Διονύσιος Σολωμός, \"Η καταστροφή των Ψαρών\"","Γιάννης Ρίτσος, \"Ερημωμένα χωριά\"","Μέλπω Αξιώτη, \"Από δόξα και θάνατο\"","Γιώργος Χειμωνάς, \"Έξι χιλιάδες νέοι\"","Χριστόφορος Μηλιώνης, \"«Το συρματόπλεγμα του αίσχους»\"","Ενότητα 6","ΠΑΛΑΙΟΤΕΡΕΣ ΜΟΡΦΕΣ ΖΩΗΣ: Εισαγωγή","Διδώ Σωτηρίου, \"Όταν πρωτοκατέβηκα στη Σμύρνη\"","Σωτήρης Δημητρίου, \"Πάσχα τ' Απρίλη\"","Λευτέρης Ξανθόπουλος, \"Χρονικό\"","Άντον Τσέχωφ, \"Ένας αριθμός\"","Ενότητα 7","ΤΑΞΙΔΙΩΤΙΚΑ ΚΕΙΜΕΝΑ: Εισαγωγή","Ζακ Πρεβέρ, \"Βγαίνοντας από το σχολειό\"","Νίκος Καζαντζάκης, \"Μια Κυριακή στην Κνωσό\"","Νίκος-Αλέξης Ασλάνογλου, \"Η εξοχική Λευκάδα\"","Νίκος Κάσδαγλης, \"Τόκιο\"","Ενότητα 8","Η ΑΠΟΔΗΜΙΑ • Ο ΚΑΗΜΟΣ ΤΗΣ ΞΕΝΙΤΙΑΣ • Ο ΕΛΛΗΝΙΣΜΟΣ ΕΞΩ ΑΠΟ ΤΑ ΣΥΝΟΡΑ • ΤΑ ΜΙΚΡΑΣΙΑΤΙΚΑ • ΟΙ ΠΡΟΣΦΥΓΕΣ: Εισαγωγή","Δημοτικά τραγούδια της ξενιτιάς, \"Θέλω να πα στην ξενιτιά\", \"Ξενιτεμένο μου πουλί\"","Δημήτρης Χατζής, \"Ο Κάσπαρ Χάουζερ στην έρημη χώρα\"","Ηλίας Βενέζης, \"H επιστροφή του Αντρέα\"","Μπ. Μπρεχτ, \"Για τον όρο «μετανάστες»\"","Κυριάκος Χαραλαμπίδης, \"Γλυκό του κουταλιού\"","Θανάσης Βαλτινός, \"Δύο γράμματα της Χαράς\"","Άλκη Ζέη, \"Αναμνήσεις της Κωνσταντίνας από τη Γερμανία\"","Ενότητα 9","ΑΘΛΗΤΙΣΜΟΣ: Εισαγωγή","Λορέντζος Μαβίλης, \"Καλλιπάτειρα\"","Δημήτρης Μίγγας, \"Η τρίπλα των ονείρων\"","Ουμπέρτο. Σάμπα, \"Τοπική ομάδα\"","Νίκος Χουλιαράς, \"Η εσχάτη των ποινών\"","Ενότητα 10","Η ΑΓΑΠΗ ΓΙΑ ΤΟΥΣ ΣΥΝΑΝΘΡΩΠΟΥ! ΜΑΣ • ΟΙ ΦΙΛΙΚΟΙ ΔΕΣΜΟΙ • Η ΑΓΑΠΗ: Εισαγωγή","Νίκος. Καρούζος, \"Τα πουλιά δέλεαρ του Θεού\"","Γιάννης Μαγκλής, \"Γιατί;\"","Μ. Καραγάτσης, \"Η κυρία Νίτσα\"","Ζωρζ Σαρή, \"Και πάλι στο σχολείο...\"","Αντουαν ντε Σαιντ-Εξυπερύ, \"Ο μικρός πρίγκιπας και η αλεπού\"","Ιβαν Γκολ, \"Μαλαισιακά τραγούδια\"","Ενότητα 11","Η ΒΙΟΠΑΛΗ • ΤΟ ΑΓΩΝΙΣΤΙΚΟ ΠΝΕΥΜΑ ΤΟΥ ΑΝΘΡΩΠΟΥ: Εισαγωγή","Κ.Π. Καβάφης, \"Θερμοπύλες\"","Έλλη Αλεξίου, \"Όμως ο μπαμπάς δεν ερχόταν\"","Δήμητρα Χ. Χριστοδούλου, \"Για ένα παιδί που κοιμάται\"","Ανώνυμος, \"Το τραγούδι του Γιανγκ\"","Ενότητα 12","ΠΡΟΒΛΗΜΑΤΑ ΤΗΣ ΣΥΓΧΡΟΝΗΣ ΖΩΗΣ: Εισαγωγή","Διονύσης Σαββόπουλος, \"Τι έπαιξα στο Λαύριο\"","Μαρία Ιορδανίδου, \"Στην εποχή του τσιμέντου και της πολυκατοικίας\"","Μένης Κουμανταρέας, \"Γραφείον ευρέσεως εργασίας\"","Τάσος Καλούτσας, \"Με το λεωφορείο\"","Τίτος Πατρίκιος, \"Ιστορία του λαβύρινθου\"","Εντίτα Μόρρις, \"Τα λουλούδια της Χιροσίμα\"","Τόλης Νικηφόρου, \"Όταν πεθαίνει ένα παιδί\"","Μιχάλης Γκανάς, \"Στα καμένα\"","Ενότητα 13","ΟΙ ΦΙΛΟΙ ΜΑΣ ΤΑ ΖΩΑ: Εισαγωγή","Νίκος Καββαδίας, \"Οι γάτες των φορτηγών\"","Έρμαν 'Εσε , \"Ο λύκος\"","Αντώνης Σουρούνης, \"Άνθρωποι και δελφίνια\"","Μίλος Ματσόουρεκ, \"O μεταξοσκώληκας\"","Ε.Χ. Γονατάς, \"O σκαντζόχερος\""]}]},{"g":2,"s":"Αρχαία Ελληνικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2234/Archaia-Elliniki-Glossa_B-Gymnasiou_html-empl/","gr":[{"h":"","c":["Ενότητα 1. Πατρική Δικαιοσύνη","Ενότητα 2. Το τέχνασμα του Θεμιστοκλή","Ενότητα 3. Το χρέος του ιστορικού","Ενότητα 4. Οι Σεληνίτες","Ενότητα 5. Η ελεημοσύνη βασίλισσα των αρετών","Ενότητα 6. Η ευθύνη για την παιδεία των νέων","Ενότητα 7. Ένας στοργικός ηγέτης","Ενότητα 8. Η γένεση της θρησκείας και της δικαιοσύνης","Ενότητα 9. Η Καλλιπάτειρα","Ενότητα 10. Ένας δύσκολος αντίπαλος","Ενότητα 11. Ο σεβασμός προς τους γονείς μέλημα του νόμου","Ενότητα 12. Τα φαινόμενα απατούν","Ενότητα 13. Η σωστή στάση στο θέμα της τροφής","Ενότητα 14. Απρόσκλητοι βοηθοί","Ενότητα 15. Η Αθήνα προπύργιο της Ευρώπης","Ενότητα 16. Μεγαλόψυχη στάση","Ενότητα 17. Το πάθημα των ερωδιών","Ενότητα 18. Τα μειονεκτήματα του γραπτού λόγου σε σχέση με τον προφορικό","Παράλληλα κείμενα"]}]},{"g":2,"s":"Ιλιάδα","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2296/Omirika-Epi-Iliada_B-Gymnasiou_html-empl/","gr":[{"h":"","c":["Εισαγωγή - Γεγονότα - Ημερολόγιο Ιλιάδας","Ραψωδία Α: Α (περίληψη) - Α (1-53)","Α (περίληψη) - Α (1-53)","Ραψωδία Α: Α (54-306)","Α (54-306)","Ραψωδία Α: Α (307-431α)","Α (307-431α)","Ραψωδία Α, Β: Α (431β-612) – Β (περίληψη)","Α (431β-612) – Β (περίληψη)","Ραψωδία Γ: Γ (περίληψη) – Γ (121-244)","Γ (περίληψη) – Γ (121-244)","Ραψωδία Δ: Δ (περίληψη & ανάγνωση 422-544)","Δ (περίληψη & ανάγνωση 422-544)","Ραψωδία Ε: Ε (περίληψη) – Ε (274-430)","Ε (περίληψη) – Ε 274-430","Ραψωδία Ζ: Ζ (περίληψη) – Ζ (119-236)","Ζ (περίληψη) – Ζ (119-236)","Ραψωδία Ζ: Ζ (369-529)","Ζ (369-529)","Ραψωδία Η-Θ: Η (περίληψη) – Η (206-312) – Θ (περίληψη)","Η (περίληψη) – Η (206-312) – Θ (περίληψη)","Ραψωδία Ι: Ι (περίληψη) – Ι (225-431)","Ι (περίληψη) – Ι (225-431)","Ραψωδία Κ, Λ, Μ, Ν, Ξ (περίληψη)","Κ, Λ, Μ, Ν, Ξ (περίληψη)","Ραψωδία Ο: Ο (περίληψη) – Ο (1-79)","Ο (περίληψη) – Ο (1-79)","Ραψωδία Π: Π (περίληψη) - Π (1-100)","Π (περίληψη) - Π (1-100)","Ραψωδία Π: Π (684-867)","Π (684-867)","Ραψωδία Ρ: Ρ (περίληψη) - Ρ (424-458)","Ρ (περίληψη) - Ρ (424-458)","Ραψωδία Σ: Σ (περίληψη) - Σ (478-616)","Σ (περίληψη) - Σ (478-616)","Ραψωδία Τ, Υ, Φ: Τ (περίληψη) - Τ (1-152) - Υ,Φ (περίληψη)","Τ (περίληψη) - Τ (1-152) - Υ,Φ (περίληψη)","Ραψωδία Χ, Ψ: Χ (περίληψη) - Χ (247-394) - Ψ (περίληψη)","Χ (περίληψη) - Χ (247-394) - Ψ (περίληψη)","Ραψωδία Ω: Ω (περίληψη) - Ω (468-677)","Ω (περίληψη) - Ω (468-677)","Ραψωδία Ω: Ω (678-805)","Ω (678-805)","Ανακεφαλαίωση","Ανακεφαλαίωση - Συνθετικές Εργασίες"]}]},{"g":2,"s":"Μαθηματικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2196/Mathimatika_B-Gymnasiou_html-empl/","gr":[{"h":"","c":["ΜΕΡΟΣ A - ΚΕΦΑΛΑΙΟ 1ο - Εξισώσεις, Ανισώσεις","Α1.1: Η έννοια της μεταβλητής - Aλγεβρικές παραστάσεις","Α1.2: Εξισώσεις α΄ βαθμού","Α1.3: Επίλυση Τύπων","Α1.4: Επίλυση προβλημάτων με τη χρήση εξισώσεων","Α1.5: Ανισώσεις α΄ βαθμού","A1: Επανάληψη","ΜΕΡΟΣ A - ΚΕΦΑΛΑΙΟ 2ο - Πραγματικοί αριθμοί","Α2.1: Τετραγωνική ρίζα θετικού αριθμού","Α2.2: Άρρητοι αριθμοί-Πραγματικοί αριθμοί","Α2.3: Προβλήματα","A2: Επανάληψη","ΜΕΡΟΣ A - ΚΕΦΑΛΑΙΟ 3ο - Συναρτήσεις","A3.1: H έννοια της συνάρτησης","A3.2: Καρτεσιανές συντεταγμένες - Γραφική παράσταση συνάρτησης","A3.3: Η συνάρτηση y = αx","A3.4: H συνάρτηση y = αx + β","A3.5: Η συνάρτηση y=α/x - Η υπερβολή","A3: Επανάληψη","ΜΕΡΟΣ A - ΚΕΦΑΛΑΙΟ 4ο - Περιγραφική Στατιστική","A4.1: Βασικές έννοιες της Στατιστικής: Πληθυσμός – Δείγμα","A4.2: Γραφικές παραστάσεις","A4.3: Κατανομή συχνοτήτων και σχετικών συχνοτήτων","A4.4: Ομαδοποίηση παρατηρήσεων","A4.5: Μέση τιμή - Διάμεσος","A4: Επανάληψη","ΜΕΡΟΣ Β - ΚΕΦΑΛΑΙΟ 1ο - Εμβαδά Επίπεδων Σχημάτων","B1.1: Εμβαδόν επίπεδης επιφάνειας","B1.2: Μονάδες μέτρησης επιφανειών","B1.3: Εμβαδά επίπεδων σχημάτων","B1.4: Πυθαγόρειο θεώρημα","B1: Επανάληψη","ΜΕΡΟΣ Β - ΚΕΦΑΛΑΙΟ 2ο - Τριγωνομετρία, Διανύσματα","B2.1: Εφαπτομένη οξείας γωνίας","B2.2: Ημίτονο και συνημίτονο οξείας γωνίας","B2.3: Μεταβολές ημιτόνου, συνημιτόνου και εφαπτομένης","B2.4: Οι τριγωνομετρικοί αριθμοί των γωνιών 30°, 45° και 60°","B2.5: Η έννοια του διανύσματος","B2.6: Άθροισμα και διαφορά διανυσμάτων","B2.7: Ανάλυση διανύσματος σε δύο κάθετες συνιστώσες","B2: Επανάληψη","ΜΕΡΟΣ Β - ΚΕΦΑΛΑΙΟ 3ο - Μέτρηση Κύκλου","B3.1: Εγγεγραμμένες γωνίες","B3.2: Κανονικά πολύγωνα","B3.3: Μήκος κύκλου","B3.4: Μήκος τόξου","B3.5: Εμβαδόν κυκλικού δίσκου","B3.6: Εμβαδόν κυκλικού τομέα","B3: Επανάληψη","ΜΕΡΟΣ Β - ΚΕΦΑΛΑΙΟ 4ο - Γεωμετρικά Στερεά, Μέτρηση Στερεών","B4.1: Ευθείες και επίπεδα στο χώρο","B4.2: Στοιχεία και εμβαδόν πρίσματος και κυλίνδρου","B4.3: Όγκος πρίσματος και κυλίνδρου","B4.4: Η πυραμίδα και τα στοιχεία της","B4.5: Ο κώνος και τα στοιχεία του","B4.6: H σφαίρα και τα στοιχεία της","B4.7: Γεωγραφικές συντεταγμένες","B4: Επανάληψη","Απαντήσεις","Πίνακας Τριγωνομετρικών αριθμών"]}]},{"g":2,"s":"Φυσική","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2204/Fysiki_B-Gymnasiou_html-empl/","gr":[{"h":"","c":["Κεφάλαιο 1 - Εισαγωγή","1.1 Οι φυσικές επιστήμες και η μεθοδολογία τους","1.2 Η επιστημονική μέθοδος","1.3 Τα φυσικά μεγέθη και οι μονάδες τους","Κεφάλαιο 2 - Κινήσεις","2.1 Περιγραφή της κίνησης","2.2 Η έννοια της ταχύτητας","2.3 Κίνηση με σταθερή ταχύτητα","2.4 Κίνηση με μεταβαλλόμενη ταχύτητα","Κεφάλαιο 3 - Δυνάμεις","3.1 Η έννοια της δύναμης","3.2 Δύο σημαντικές δυνάμεις στον κόσμο","3.3 Σύνθεση και ανάλυση δυνάμεων","3.4 Δύναμη και ισορροπία","3.5 Ισορροπία υλικού σημείου","3.6 Δύναμη και μεταβολή της ταχύτητας","3.7 Δύναμη και αλληλεπίδραση","Κεφάλαιο 4 - Πίεση","4.1 Πίεση","4.2 Υδροστατική πίεση","4.3 Ατμοσφαιρική πίεση","4.4 Μετάδοση των πιέσεων στα ρευστά - Αρχή του Πασκάλ","4.5 Άνωση - Αρχή του Αρχιμήδη","4.6 Πλεύση","Κεφάλαιο 5 - Ενέργεια","5.1 Έργο και Ενέργεια","5.2 Δυναμική-κινητική ενέργεια, Δύο βασικές μορφές ενέργειας","5.3 Η μηχανική ενέργεια και η διατήρηση της","5.4 Μορφές και μετατροπές ενέργειας","5.5 Διατήρηση της ενέργειας","5.6 Πηγές ενέργειας","5.7 Απόδοση μιας μηχανής","5.8 Ισχύς","Κεφάλαιο 6 - Θερμότητα","6.1 Θερμόμετρα και μέτρηση θερμοκρασίας","6.2 Θερμότητα: Μια μορφή ενέργειας","6.3 Πως μετράμε τη θερμοκρασία","6.4 Θερμοκρασία, θερμότητα και μικρόκοσμος","6.5 Θερμική διαστολή και συστολή","Κεφάλαιο 7 - Αλλαγές Κατάστασης","7.1 Αλλαγές κατάστασης και θερμότητα","7.2 Μικροσκοπική μελέτη των αλλαγών κατάστασης","7.3 Εξάτμιση και συμπύκνωση","Κεφάλαιο 8 - Διάδοση Θερμότητας","8.1 Διάδοση θερμότητας με αγωγή","8.2 Διάδοση θερμότητας με ρεύματα","8.3 Διάδοση θερμότητας με ακτινοβολία"]}]},{"g":2,"s":"Χημεία","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2206/Chimeia_B-Gymnasiou_html-empl/","gr":[{"h":"","c":["Ενότητα 1: Εισαγωγή Στη Χημεία","1.1 Τι Είναι Η Χημεία και Γιατί Τη Μελετάμε","1.2 Καταστάσεις Των Υλικών","1.3 Φυσικές Ιδιότητες Των Υλικών","Ενότητα 2: Από Το Νερό Στο Άτομο","2.1 Το νερό Στη Ζωή Μας","2.2 Το νερό Ως Διαλύτης – Μείγματα","2.2-2 Διαλύματα","2.3 Περιεκτικότητα Διαλύματος – Εκφράσεις Περιεκτικότητας","2.3-2 Περιεκτικότητα Διαλύματος Στα Εκατό Βάρος Προς Όγκο (% w/v)","2.3-3 Περιεκτικότητα Διαλύματος Στα Εκατό Όγκο Προς Όγκο (% v/v)","2.4 Ρύπανση Του Νερού","2.5 Διαχωρισμός Μειγμάτων","2.6 Διάσπαση Του Νερού – Χημικές Ενώσεις Και Χημικά Στοιχεία","2.6-2 Φυσικές Σταθερές Των Χημικών Ουσιών","2.7 Χημική Αντίδραση","2.8 Άτομα Και Μόρια","2.9 Υποατομικά Σωματίδια – Ιόντα","2.10 Σύμβολα Χημικών Στοιχείων Και Χημικών Ενώσεων","2.11 Χημική Εξίσωση","Ενότητα 3: Ατμοσφαιρικός Αέρας","3.1 Σύσταση Του Ατμοσφαιρικού Αέρα","3.2 Οξυγόνο","3.3 Διοξείδιο Του Άνθρακα","3.4 Η ρύπανση του αέρα","Ενότητα 4:Το Έδαφος","4.1 Το έδαφος και το υπέδαφος","4.2 Ρύπανση του εδάφους"]}]},{"g":2,"s":"Βιολογία","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2210/Biologia_B-G-Gymnasiou_html-empl/","gr":[{"h":"","c":["Κεφάλαιο 1: Οργάνωση της ζωής - Βιολογικά συστήματα","1.1 Τα μόρια της ζωής","1.2 Κύτταρο: η μονάδα της ζωής","1.3 Τα επίπεδα οργάνωσης της ζωής","Κεφάλαιο 2: Οι οργανισμοί στο περιβάλλον τους","2.1 Ισορροπία στα βιολογικά συστήματα","2.2 Οργάνωση και λειτουργίες του οικοσυστήματος – Ο ρόλος της ενέργειας","2.3 Η ανακύκλωση της ύλης σε ένα οικοσύστημα","2.4 Παρεμβάσεις του ανθρώπου στο περιβάλλον","Κεφάλαιο 3: Μεταβολισμός","3.1 Άνθρωπος και ενέργεια","3.2 Ένζυμα και μεταβολισμός","Κεφάλαιο 4: Οι ασθένειες και οι παράγοντες που σχετίζονται με την εμφάνιση τους","4.1 Ομοιόσταση","4.2 Ασθένειες","4.3 Αμυντικοί μηχανισμοί του ανθρώπινου οργανισμού","4.4 Τρόπος ζωής και ασθένειες","Κεφάλαιο 5: Διατήρηση και συνέχεια της ζωής","5.1 Το γενετικό υλικό οργανώνεται σε χρωμοσώματα","5.2 Η ροή της γενετικής πληροφορίας","5.3 Αλληλόμορφα","5.4 Κυτταρική διαίρεση","5.5 Κληρονομικότητα","5.6 Μεταλλάξεις","Κεφάλαιο 6: Γενετική μηχανική και βιοτεχνολογία","6.1 Εφαρμογές της βιοτεχνολογίας","6.2 Γενετική μηχανική και βιοτεχνολογία","6.3 Προβληματισμοί από την αξιοποίηση των επιτευγμάτων της γενετικής–Βιοηθική","Κεφάλαιο 7: Εξέλιξη","7.1 H εξέλιξη και οι «μαρτυρίες» της","7.2 H εξέλιξη του ανθρώπου"]}]},{"g":2,"s":"Γεωγραφία","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2294/Geografia_B-Gymnasiou_html-empl/","gr":[{"h":"","c":["Ενότητα 1 - Χάρτες","Μάθημα 1 - Οι έννοιες «γεωγραφική» και «σχετική» θέση","Μάθημα 2 - H σημασία της σχετικής θέσης για τους ανθρώπους","Μάθημα 3 - Μελετώντας με χάρτες τη θέση της Ευρώπης στον κόσμο","Μάθημα 4 - Μελετώντας με χάρτες το φυσικό περιβάλλον της Ευρώπης","Μάθημα 5 - Μελετώντας με χάρτες τους κατοίκους της Ευρώπης","Ενότητα 2 - Το φυσικό περιβάλλον της Ευρώπης","Μάθημα 6 - H γεωλογική ιστορία της Ευρώπης και η ορογένεση","Μάθημα 7 - H διαμόρφωση του αναγλύφου στην Ευρώπη","Μάθημα 8 - H γεωλογική ιστορία της Ελλάδας","Μάθημα 9 - Σεισμική και ηφαιστειακή δράση στην Ευρώπη και στην Ελλάδα","Μάθημα 10 - H επίδραση των σεισμών και των ηφαιστείων στη ζωή μας","Μάθημα 11 - Οι φυσιογραφικές περιοχές της Ευρώπης","Μάθημα 12 - Οι θάλασσες της Ευρώπης","Μάθημα 13 - Βαλτική και Βόρεια θάλασσα: δύο θάλασσες του ευρωπαϊκού βορρά","Μάθημα 14 - H Μεσόγειος θάλασσα","Μάθημα 15 - Οι άνθρωποι στη Μεσόγειο","Μάθημα 16 - Τα βουνά και οι πεδιάδες της Ευρώπης","Μάθημα 17 - Τα βουνά και οι πεδιάδες στη ζωή των Ευρωπαίων","Μάθημα 18 - Τα βουνά και οι πεδιάδες της Ελλάδας","Μάθημα 19 - Το κλίμα της Ευρώπης","Μάθημα 20 - Το κλίμα της Ελλάδας","Μάθημα 21 - Τα ποτάμια και οι λίμνες της Ευρώπης","Μάθημα 22 - Τα ποτάμια και οι λίμνες στη ζωή των Ευρωπαίων","Μάθημα 23 - Τα ποτάμια και οι λίμνες της Ελλάδας","Μάθημα 24 - H βλάστηση της Ευρώπης","Ενότητα 3 - Οι κάτοικοι της Ευρώπης","Μάθημα 25 - H πολιτική διαίρεση της Ευρώπης","Μάθημα 26 - H Ευρωπαϊκή Ένωση","Μάθημα 27 - H σημασία της Ευρωπαϊκής Ένωσης","Μάθημα 28 - Η Διοικητική διαίρεση της Ελλάδας","Μάθημα 29 - O πληθυσμός της Ευρώπης","Μάθημα 30 - Τα χαρακτηριστικά του πληθυσμού της Ευρώπης","Μάθημα 31 - Ο πληθυσμός της Ελλάδας","Μάθημα 32 - Τα πολιτισμικά χαρακτηριστικά των Ευρωπαίων","Μάθημα 33 - Οι μεγάλες πόλεις της Ευρώπης","Μάθημα 34 - Οι μεγάλες πόλεις της Ελλάδας","Μάθημα 35 - Οι Βαλκανικές χώρες","Μάθημα 36 - Οι γείτονές μας στα Βαλκάνια","Ενότητα 4 - Οικονομικές δραστηριότητες των Ευρωπαίων","Μάθημα 37 - Οι τομείς παραγωγής της ευρωπαϊκής οικονομίας","Μάθημα 38 - H γεωργία και η δασοκομία στην Ευρώπη","Μάθημα 39 - Η κτηνοτροφία, η αλιεία και οι υδοατοκαλλιέργιες στη Ευρώπη","Μάθημα 40 - Ο πρωτογενής τομέας στην Ελλάδα","Μάθημα 41 - H βιομηχανία και η βιοτεχνία στην Ευρώπη","Μάθημα 42 - H παραγωγή και η κατανάλωση ενέργειας στην Ευρωπη","Μάθημα 43 - H εξόρυξη και οι κατασκευές στην Ευρώπη","Μάθημα 44 - O δευτερογενής τομέας στην Ελλάδα","Μάθημα 45 - Το εμπόριο στην Ευρώπη","Μάθημα 46 - Ο τουρισμός στην Ευρώπη","Μάθημα 47 - Οι μεταφορές, οι επικοινωνίες και οι άλλες υπηρεσίες στην Ευρώπη","Μάθημα 48 - Ο τριτογενής τομέας στην Ελλάδα"]}]},{"g":2,"s":"Ιστορία","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2198/Istoria_B-Gymnasiou_html-empl/","gr":[{"h":"","c":["Μεσαιωνική και Νεότερη Ιστορία","1.1 Η ΜΕΤΕΞΕΛΙΞΗ ΤΟΥ ΡΩΜΑΪΚΟΥ ΚΡΑΤΟΥΣ","1 Οι πρώτοι αιώνες του Βυζαντίου","1.1.1 Από τη Ρώμη στη Νέα Ρώμη","1.1.2 Εξελίξεις ως τις αρχές του 6ου αι.","1.1.3 Η πάλη της Ορθοδοξίας με τις αιρέσεις και την αρχαία θρησκεία.","1.2 ΕΞΩΤΕΡΙΚΑ ΠΡΟΒΛΗΜΑΤΑ ΚΑΙ ΑΝΑΔΙΟΡΓΑΝΩΣΗ ΤΟΥ ΚΡΑΤΟΥΣ","1.2.1 Ο Ιουστινιανός και το έργο του","1.2.2 Ο Ηράκλειος και η δυναστεία του (610-717): Εσωτερική μεταρρύθμιση και αγώνας επιβίωσης","2.1 Ο ΒΑΛΚΑΝΙΚΟΣ ΚΟΣΜΟΣ ΚΑΤΑ ΤΟΝ ΜΕΣΑΙΩΝΑ","2 Λαοί στον περίγυρο του βυζαντινού κράτους","2.1.1 Οι Σλάβοι και οι σχέσεις τους με το Βυζάντιο","2.1.2 Οι Βούλγαροι και οι σχέσεις τους με το Βυζάντιο.","2.2 Ο ΚΟΣΜΟΣ ΤΟΥ ΙΣΛΑΜ ΚΑΤΑ ΤΗΝ ΠΕΡΙΟΔΟ ΤΟΥ ΜΕΣΑΙΩΝΑ","2.2.1 Η εξάπλωση των Αράβων","2.2.2 Το εμπόριο και ο πολιτισμός του Ισλάμ","3.1 ΠΑΓΙΩΣΗ ΤΗΣ ΒΥΖΑΝΤΙΝΗΣ ΚΥΡΙΑΡΧΙΑΣ ΣΤΑ ΒΑΛΚΑΝΙΑ ΚΑΙ ΤΗ Μ. ΑΣΙΑ","3 Περίοδος της μεγάλης ακμής του Βυζαντίου","3.1.1 Η διαμόρφωση της μεσαιωνικής ελληνικής βυζαντινής αυτοκρατορίας","3.1.2 Η μεταβατική εποχή: Οι έριδες για το ζήτημα των εικόνων","3.1.3 Η βασιλεία του Μιχαήλ Γ' και η αυγή της Νέας Εποχής","3.1.4 Η διάδοση του Χριστιανισμού στους Μοραβούς και τους Βουλγάρους","3.1.5 Η Βυζαντινή Εποποιία. Επικοί αγώνες και επέκταση της Αυτοκρατορίας","3.1.6 Η ίδρυση, η εξέλιξη και ο εκχριστιανισμός του Ρωσικού Κράτους","3.1.7 Σχέσεις Βυζαντίου-Δυσης. Αγώνες για τη διατήρηση των ιταλικών κτήσεων","3.2 ΚΟΙΝΩΝΙΑ ΚΑΙ ΟΙΚΟΝΟΜΙΑ","3.2.1 Οι εξελίξεις στην οικονομία και την κοινωνία","3.2.2 Η νομοθεσία της Μακεδόνικης Δυναστείας και η σύγκρουση της με τους «δυνατούς»","4.1 Η ΕΞΑΣΘΕΝΗΣΗ ΤΟΥ ΒΥΖΑΝΤΙΟΥ ΚΑΙ ΤΟ ΣΧΙΣΜΑ ΜΕ ΤΗ ΔΥΣΗ","4 Περίοδος της κρίσης του Βυζαντίου (1025-1453)","4.1.1. Η κρίση και οι απώλειες της αυτοκρατορίας κατά τον 11ο αιώνα (1025-1081)","4.1.2 Οι Κομνηνοί και η μερική αναδιοργάνωση της αυτοκρατορίας","4.1.3 Η ενετική οικονομική διείσδυση και το σχίσμα των Εκκλησιών","4.2 01 ΣΤΑΥΡΟΦΟΡΙΕΣ ΚΑΙ 01 ΣΥΝΕΠΕΙΕΣ ΤΟΥΣ ΓΙΑ ΤΟ ΒΥΖΑΝΤΙΟ","4.2.1 Οι σταυροφορίες και η πρώτη άλωση της Πόλης","4.2.2 Η περίοδος της Λατινοκρατίας και τα ελληνικά κράτη","4.3 ΑΝΑΣΥΣΤΑΣΗ ΤΟΥ ΒΥΖΑΝΤΙΟΥ ΚΑΙ ΥΠΟΤΑΓΗ ΣΤΟΥΣ ΟΘΩΜΑΝΟΥΣ","4.3.1 Η διαμόρφωση της μεσαιωνικής ελληνικής βυζαντινής αυτοκρατορίας","4.3.2 Η Άλωση της Πόλης","5 Ο ΠΟΛΙΤΙΣΜΟΣ ΤΟΥ ΒΥΖΑΝΤΙΟΥ","5 Ο πολιτισμός του Βυζαντίου","5.1 Η καθημερινή ζωή στο Βυζάντιο","5.2 Βυζαντινή Γραμματεία","5.3 Επιστήμη και Τεχνολογία","5.4 Εικαστικές Τέχνες και Μουσική","6.1 Η ΕΞΕΛΙΞΗ ΤΗΣ ΜΕΣΑΙΩΝΙΚΗΣ ΕΥΡΩΠΗΣ ΜΕΤΑ ΤΗ ΜΕΤΑΝΑΣΤΕΥΣΗ ΤΩΝ ΛΑΩΝ ( 5ος -10ος αι.)","6 Η Μεσαιωνική Ευρώπη (Β Γυμνασίου)","6.1.1 Οι συνέπειες της μετανάστευσης των γερμανικών φυλών για την Ευρώπη","6.1.2 Ο Καρλομάγνος και η εποχή του","6.1.3 Η φεουδαρχία στη Δυτική Ευρώπη","6.2 Η ΔΙΑΜΟΡΦΩΣΗ ΤΗΣ ΔΥΤΙΚΗΣ ΕΥΡΩΠΗΣ ΚΑΤΑ ΤΑ ΤΕΛΗ ΤΟΥ ΜΕΣΑΙΩΝΑ","6.2.1 Πολιτικές, οικονομικές και κοινωνικές μεταβολές (11ος -15ος αιώνας)","6.2.2 Ο ρόλος της Ρωμαιοκαθολικής Εκκλησίας και των μοναστηριών στην οργάνωση της ζωής κατά το Μεσαίωνα","6.2.3 Η καθημερινή ζωή στη μεσαιωνική Ευρώπη","6.2.4 Λογοτεχνία, Επιστήμη και Τέχνη της Μεσαιωνικής Ευρώπης","7.1 0I ΑΝΑΚΑΤΑΤΑΞΕΙΣ ΣΤΗ ΜΕΤΑΜΕΣΑΙΩΝΙΚΗ ΕΥΡΩΠΑΪΚΗ ΚΟΙΝΩΝΙΑ","7 Η Ευρώπη στους Νεότερους Χρόνους (15ος - 18ος αι.)","7.1.1 Οι ανακαλύψεις","7.1.2 Αναγέννηση και Ανθρωπισμός","7.1.3 Η θρησκευτική Μεταρρύθμιση","7.1.4 Πολιτικές, οικονομικές και κοινωνικές εξελίξεις από το 15ο ως το 18ο αι.","7.1.5 Εξελίξεις στα Γράμματα, τις Επιστήμες και τις Τέχνες κατά το 17ο και 18ο αιώνα","7.2 Ο ΕΛΛΗΝΙΣΜΟΣ ΥΠΟ ΒΕΝΕΤΙΚΗ ΚΑΙ ΟΘΩΜΑΝΙΚΗ ΚΥΡΙΑΡΧΙΑ","7.2 Ο Ελληνισμός υπό Βενετική και Οθωμανική Κυριαρχία","8 Παράρτημα"]}]},{"g":2,"s":"Τεχνολογία","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2194/Technologia_B-Gymnasiou_html-empl/","gr":[{"h":"","c":["Κεφάλαιο 1. Εισαγωγικές Πληροφορίες","Κεφάλαιο 2. Συνοπτική περιγραφή της μεθόδου «Ομαδικής Εργασίας»","Κεφάλαιο 3. Οργάνωση των σύγχρονων παραγωγικών μονάδων","Κεφάλαιο 4. Μέθοδος της «Ομαδικής Εργασίας» βήμα προς βήμα","4.1 Εκλογή Παραγωγικής Μονάδας","4.2.1 Επιλογή Ρόλου","4.2.2 Επιλογή Ρόλου - Εκτέλεση του Ρόλου","4.3 Εκτέλεση του Ρόλου - Κατασκευή του ομοιώματος","4.4 Κατασκευή του ομοιώματος - Γραπτή εργασία - Παρουσίαση Γραπτής Εργασίας και ομοιώματος-Διοργάνωση έκθεσης"]}]},{"g":2,"s":"Αγγλικά (αρχάριοι)","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2302/Agglika_B-Gymnasiou-Archarion_html-empl/","gr":[{"h":"","c":["Think TEEN!","Unit 1. I'm only human","1.1 Tribes of the forest.","1.2 Way of Life","1.3 Save the tribes","Unit 2. Making a difference","2.1 Making a difference.","2.2 Same or Different.","2.3 A Show","Unit 3. Technology in our lives","3.1 Technology in our lives.","3.2 Gadgets.","3.3 Making an advertisement","Unit 4. Communication","4.1 Communication.","4.2 Expressing Attitude.","4.3 Clothes and Communication","Unit 5. Change and Experience","5.1 Everyday experiences.","5.2 A Change.","5.3 Famous people","Unit 6. What a waste!","6.1 Rubbish and pollution.","6.2 Eco-art.","6.3 Recycling as art","Unit 7. Magnetism and the world we live","7.1 Magnetism and nature.","7.2 Magnetic fields.","7.3 Save the turtle","Unit 8. Getting around","8.1 Getting around.","8.2 Signs and travel.","8.3 Bikes for the world","Unit 9. ‘Keeping up appearances'","9.1 “I wish I were…”.","9.2 History of fashion.","9.3 Byzantine and the Present","Unit 10. A Material World","10.1 A Plastic World.","10.2 Silk.","10.3 Ancient constructions","Appendices","Appendix Ι","Appendix ΙΙ","Appendix ΙΙΙ","Appendix ΙV","Appendix V","Appendix VI"]}]},{"g":2,"s":"Αγγλικά (προχωρημένοι)","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2320/Agglika_B-Gymnasiou-Prochorimenon_html-empl/","gr":[{"h":"","c":["TΗΙΝΚ TEEN!","UNIT 1: UNITY IN DIVERSITY","LESSON 1 • JOINED IN OUR DIFFERENCES","LESSON 2 • JOINED IN OUR DIFFERENCES","LESSON 3 • DIFFERENT PLACES - DIFFERENT BUILDINGS","UNIT 2: ECHOES OF THE PAST","LESSON 4 • MYSTERIES OF OUR WORLD","LESSON 5 • ACROSS THE AGES","LESSON 6 • LIFE ON THE WATER","UNIT 3: TIME OUT","LESSON 7 • GET ON BOARD!","LESSON 8 • WHAT AN EXPERIENCE!","LESSON 9 • ... LET THE GAMES BEGIN!","UNIT 4: LET 'S CHANGE OUR SCHOOLS","LESSON 10 • LOOKING AT OTHER SCHOOLS","LESSON 11 • CHANGE THROUGH TIME","LESSON 12 • CHANGE: AN ONGOING PROCESS","UNIT 5: THE ARTS!","LESSON 13 • QUITE AN ART!","LESSON 14 • IT’S MUSIC TO MY EARS","LESSON 15 • ACTING UP!…","UNIT 6: HEALTHY LIVING","LESSON 16 • YOU ARE WHAT YOU EAT","LESSON 17 • THE ‘GREENEST’ WAY TO SCHOOL","LESSON 18 • GOING ‘GREEN’","UNIT 7: EMBRACING OUR WORLD","LESSON 19 • AGAINST THE ODDS","LESSON 20 • SEEING THROUGH A FRIEND’S EYES","LESSON 21 • FRIENDS WITHOUT FRONTIERS","UNIT 8: WELCOME TO THE WORLD","LESSON 22 • BREAKING THE BOUNDARIES","LESSON 23 • IT’S A SMALL WORLD AFTER ALL","LESSON 24 • A WORLD WITHOUT END","APPENDICES"]}]},{"g":2,"s":"Γαλλικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2316/Gallika_B-Gymnasiou_html-empl/","gr":[{"h":"","c":["Unité 4","Unité 5","Unité 6","Unité 7"]}]},{"g":2,"s":"Γερμανικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2202/Germanika_B-Gymnasiou_html-empl/","gr":[{"h":"","c":["6. Schuleund Alltag","7. Guten Appetit!","8. Tschüss Carmen!","9. Endlich Ferien!","10. Kursbuch"]}]},{"g":3,"s":"Νεοελληνική Γλώσσα","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2216/Neoelliniki-Glossa_G-Gymnasiou_html-empl/","gr":[{"h":"","c":["Ενότητα 1","1. Η ΕΛΛΑΔΑ ΣΤΟΝ ΚΟΣΜΟ","Α. Εισαγωγικά κείμενα","Β. Παρατακτική και υποτακτική σύνδεση των προτάσεων","Γ. Σύνθεση ερευνητικών εργασιών","Δ. Λεξιλόγιο","Ε. Δραστηριότητες παραγωγής λόγου","Ενότητα 2","2. ΓΛΩΣΣΑ - ΓΛΩΣΣΕΣ ΚΑΙ ΠΟΛΙΤΙΣΜΟΙ ΤΟΥ ΚΟΣΜΟΥ","Β. Είδη δευτερευουσών προτάσεων","Γ. Λεξιλόγιο","Δ. Διατύπωση αιτιολογημένων κρίσεων","Ενότητα 3","3. ΕΙΜΑΣΤΕ ΟΛΟΙ ΙΔΙΟΙ. ΕΙΜΑΣΤΕ ΟΛΟΙ ΔΙΑΦΟΡΕΤΙΚΟΙ","Β. Ερωτηματικές προτάσεις - Ευθύς και πλάγιος λόγος","Δ. Σχήματα λόγου. Κυριολεξία και μεταφορά","Ενότητα 4","4. ΕΝΩΜΕΝΗ ΕΥΡΩΠΗ ΚΑΙ ΕΥΡΩΠΑΙΟΙ ΠΟΛΙΤΕΣ","Β. Αναφορικές προτάσεις","Γ. Ελληνικά σε ξένες γλώσσες","Δ. Συνώνυμα - αντίθετα","Ενότητα 5","5. ΕΙΡΗΝΗ - ΠΟΛΕΜΟΣ","Β. Τελικές και αιτιολογικές προτάσεις","Γ. Αναλύοντας το κείμενο στα συστατικά του","Ενότητα 6","6. ΕΝΕΡΓΟΙ ΠΟΛΙΤΕΣ ΓΙΑ ΤΗΝ ΥΠΕΡΑΣΠΙΣΗ ΟΙΚΟΥΜΕΝΙΚΩΝ ΑΞΙΩΝ","Β. Χρονικές και υποθετικές προτάσεις","Γ. Υπώνυμα - Ορισμός","Δ. Δραστηριότητες παραγωγής λόγου","Ενότητα 7","7. ΤΕΧΝΗ: ΜΙΑ ΓΛΩΣΣΑ ΓΙΑ ΟΛΟΥΣ, ΣΕ ΟΛΕΣ ΤΙΣ ΕΠΟΧΕΣ","Β. Αποτελεσματικές και εναντιωματικές προτάσεις","Γ. Μετωνυμία","Ενότητα 8","8. ΜΠΡΟΣΤΑ ΣΤΟ ΜΕΛΛΟΝ","Β. Μόρια","Γ. Στίξη","Δ. Σχήματα λόγου","Ε. Περίληψη","Στ. Δραστηριότητες παραγωγής λόγου","Γλωσσάρι"]}]},{"g":3,"s":"Λογοτεχνία","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2218/Keimena-Neoellinikis-Logotechnias_G-Gymnasiou_html-empl/","gr":[{"h":"","c":["Ενότητα 1","ΔΗΜΟΤΙΚΑ ΤΡΑΓΟΥΔΙΑ","Δημοτικά Νανουρίσματα, «Να μου το πάρεις ύπνε μου»,«Κοιμήσου αστρί»","«Της Πάργας»","«Tου γιοφυριού της Άρτας»","Ενότητα 2","ΚΡΗΤΙΚΗ ΛΟΓΟΤΕΧΝΙΑ","Γεώργιος Χορτάτσης, «Ερωφίλη»","Βιτσέντσος Κορνάρος, «Ερωτόκριτος»","Μαρίνος Τζάνε Μπουνιαλής, «Κρητικός Πόλεμος»","Ενότητα 3","ΝΕΟΕΛΛΗΝΙΚΟΣ ΔΙΑΦΩΤΙΣΜΟΣ","Ρήγας Βελεστινλής,«Θούριος»","Αθανάσιος Χριστόπουλος, «Τώρα»","Ανώνυμος, «O Ρωσσαγγλογάλλος»","Αδαμάντιος Κοραής, «O Παπατρέχας»","Λόρδος Μπάυρον, «Το προσκύνημα του Τσάιλντ Χάρολντ»","Ενότητα 4","ΑΠOΜΝΗΜOΝΕΥΜΑΤΑ","Γιάννης Μακρυγιάννης, «Απομνημονεύματα»","Ελισάβετ Μουτζάν-Μαρτινέγκου, «Αυτοβιογραφία»","Παναγής Σκουζές, «O βίος μου»","Ενότητα 5","Η ΛOΓOΤΕΧΝΙΑ ΣΤΑ ΕΠΤΑΝΗΣΑ","Ανδρέας Κάλβος, «Εις Πάργαν»","Διονύσιος Σολωμός, «Ελεύθεροι Πολιορκημένοι»","Αριστοτέλης Βαλαωρίτης, «O Δήμος και το καριοφίλι του»","Ανδρέας Λασκαράτος, «O κακός μαθητής»","Λορέντζος Μαβίλης, «Λήθη»","Ενότητα 6","OΙ ΦΑΝΑΡΙΩΤΕΣ ΚΑΙ OΙ ΡOΜΑΝΤΙΚOΙ ΤΩΝ ΑΘΗΝΩΝ","Αλέξανδρος Σούτσος, «O επιστάτης των εθνικών οικοδομών επί I. Καποδίστρια»","Σπυρίδων Βασιλειάδης, «Η χαρά»","Σάμιουελ Τ. Κόλεριτζ, «Δουλειά χωρίς ελπίδα»","Γρηγόριος Παλαιολόγος, «O ζωγράφος»","Εμμανουήλ Ροΐδης, «Τα υαλοπωλεία»","Ενότητα 7","Η ΝΕΑ ΑΘΗΝΑΪΚΗ ΣΧΟΛΗ (1880-1922)","Γεώργιος Βιζυηνός, «Στο χαρέμι»","Αλέξανδρος Παπαδιαμάντης, «Τ' αγνάντεμα»","Άντον Τσέχωφ, «O Παχύς και ο Αδύνατος»","Ανδρέας Καρκαβίτσας, «O Ζητιάνος»","Κωστής Παλαμάς, «Ίαμβοι και ανάπαιστοι»","Κωστής Παλαμάς, «Ύμνος στον Παρθενώνα»","Κ.Π. Καβάφης, «Φωνές»","Κ.Π. Καβάφης, «Όσο μπορείς»","Κ.Π. Καβάφης, «Στα 200 π.Χ.»","Γρηγόριος Ξενόπουλος, «O τύπος και η ουσία»","Κωνσταντίνος Θεοτόκης, «Η τέχνη του αγιογράφου»","Πηνελόπη Δέλτα, «Πρώτες ενθυμήσεις»","Άγγελος Σικελιανός, «Γιατί βαθιά μου δόξασα»","Κώστας Βάρναλης, «Oρέστης»","Ναπολέων Λαπαθιώτης, «Νυχτερινό»","Ενότητα 8","Η ΝΕΟΤΕΡΗ ΛΟΓΟΤΕΧΝΙΑ - Η λογοτεχνία από το 1922 ως το 1945","Κ.Γ. Καρυωτάκης, «Σαν δέσμη από τριαντάφυλλα, Βράδυ»","Μαρία Πολυδούρη, «Γιατί μ' αγάπησες»","Γιάννης Σκαρίμπας, «Oυλαλούμ»","Ζυλ Λαφόργκ, «Μοιρολόι φεγγαριού στην επαρχία»","Άγγελος Τερζάκης, «O ματωμένος λυρισμός»","Στράτης Μυριβήλης, «Τα ζα»","Νίκος Καζαντζάκης, «Βίος και Πολιτεία του Αλέξη Ζορμπά»","Γιώργος Σεφέρης, «Με τον τρόπο του Γ.Σ.»","Γιώργος Σεφέρης, «Τρία χαϊκού»","Γιώργος Σεφέρης, «Oμιλία στη Στοκχόλμη»","Ανδρέας Εμπειρίκος, «Τριαντάφυλλα στο παράθυρο»","Νίκος Εγγονόπουλος, «Μπολιβάρ»","Oδυσσέας Ελύτης, «Το Άξιον Εστί. Η Γένεσις. Τα Πάθη, Ε΄»","Oδυσσέας Ελύτης, «Δώρο ασημένιο ποίημα»","Γιάννης Ρίτσος, «Αρχαίο θέατρο»","Γιάννης Ρίτσος, «Ρωμιοσύνη»","Νίκος Καββαδίας, «Kuro Siwo»","Φραντς Κάφκα, «Ποσειδώνας»","Γιώργος Θεοτοκάς, «Η διαδήλωση»","Μ. Καραγάτσης, «Ένας Pώσος συνταγματάρχης στη Λάρισα»","Κοσμάς Πολίτης, «Η γνωριμία με τη Μόνικα»","Μέλπω Αξιώτη, «Η ψυχή του νησιού»","Ενότητα 9","H NEOTEPH ΛOΓOTEXNIA, Mεταπολεμική και σύγχρονη λογοτεχνία","Μίλτος Σαχτούρης, «Τα δώρα»","Μανόλης Αναγνωστάκης, «Στο παιδί μου»","Κική Δημουλά, «Τα πάθη της βροχής»","Τζένη Μαστοράκη, «Oι μεγάλοι»","Δημήτρης Χατζής, «Η τελευταία αρκούδα του Πίνδου»","Αντώνης Σαμαράκης, «Ζητείται ελπίς»","Κώστας Ταχτσής, «Κι έχουμε πόλεμο!»","Ρέα Γαλανάκη, «H μεταμφίεση»"]}]},{"g":3,"s":"Αρχαία Ελληνικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2238/Archaia-Elliniki-Glossa_G-Gymnasiou_html-empl/","gr":[{"h":"","c":["Ενότητα 1. Η Ελένη και η καταστροφή της Τροίας","Ενότητα 2. Θυσία για την πατρίδα","Ενότητα 3. Η κατοχή της εξουσίας δεν εγγυάται την ευτυχία","Ενότητα 4. Τα πλεονεκτήματα της ειρήνης","Ενότητα 5. Η ισονομία των πολιτών εγγύηση της δημοκρατίας","Ενότητα 6. Η μουσική εξημερώνει","Ενότητα 7. Η επιστήμη στην υπηρεσία της άμυνας του κράτους","Ενότητα 8. Ένα παράδειγμα σεβασμού προς τους γονείς","Ενότητα 9. Οι νόμοι επισκέπτονται τον Σωκράτη στη φυλακή","Ενότητα 10. Μια τιμητική εξορία","Ενότητα 11. Επικίνδυνες συμμαχίες","Ενότητα 12. Θεϊκές αδυναμίες","Επίμετρο - Ενότητα 1","Επίμετρο - Ενότητα 2","Επίμετρο - Ενότητα 3","Επίμετρο - Ενότητα 4","Επίμετρο - Ενότητα 5","Επίμετρο - Ενότητα 6","Επίμετρο - Ενότητα 7","Επίμετρο - Ενότητα 8","Επίμετρο - Ενότητα 9","Επίμετρο - Ενότητα 10","Επίμετρο - Ενότητα 11","Επίμετρο - Ενότητα 12","Επίμετρο - Το λεξιλόγιο των κειμένων","Επίμετρο - Τα ανώμαλα ρήματα των κειμένων","Επίμετρο - Γραμματική - Συντακτικό - Πίνακες"]}]},{"g":3,"s":"Ελένη (Ευριπίδη)","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2342/Dramatiki-Poiisi-Evripidi-Eleni_G-Gymnasiou_html-empl/","gr":[{"h":"","c":["ΕΙΣΑΓΩΓΗ","Εισαγωγή","ΠΑΡΟΔΟΣ στ. 192-436","Πάροδος","Πάροδος: Πρόωδος-Κομμός στ. 192-288","Πάροδος: Διαλογική σκηνή στ. 289-371","Πάροδος: Αμοιβαίον στ. 372-436","Πάροδος: Ερωτήσεις - Εργασίες","Α' ΕΠΕΙΣΟΔΙΟ στ. 437-575","Α' Επεισόδιο (σύνοψη)","Α' Επεισόδιο: 1η σκηνή","Α' Επεισόδιο: 2η σκηνή","Α' Επεισόδιο: 3η σκηνή","Α' Επεισόδιο: Ερωτήσεις - Εργασίες","ΕΠΙΠΑΡΟΔΟΣ - Β' ΕΠΕΙΣΟΔΙΟ στ. 576-1219","Επιπάροδος-Β' Επεισόδιο (σύνοψη)","Επιπάροδος & Β' Επεισόδιο: 1 σκηνή","Β' Επεισόδιο: 2η σκηνή","Β' Επεισόδιο: 3η σκηνή","Β' Επεισόδιο: 4η σκηνή","Β' Επεισόδιο: 5η σκηνή","Β' Επεισόδιο: Ερωτήσεις-Εργασίες","Α' ΣΤΑΣΙΜΟ στ. 1220-1285","Α' Στάσιμο (σύνοψη)","Α' Στάσιμο στ.1220-1285","Α' Στάσιμο: Ερωτήσεις- Εργασίες","Γ' ΕΠΕΙΣΟΔΙΟ στ. 1286-1424","Γ΄ Επεισόδιο (σύνοψη)","Γ΄ Επεισόδιο: στ. 1286-1424","Γ΄ Επεισόδιο: Ερωτήσεις-Εργασίες","Β' ΣΤΑΣΙΜΟ στ. 1425-1499","Β΄ Στάσιμο (σύνοψη)","Β΄ Στάσιμο στ. 1425-1499","Β΄ Στάσιμο: Ερωτήσεις-Εργασίες","Δ' ΕΠΕΙΣΟΔΙΟ στ. 1500-1592","Δ' Επεισόδιο (σύνοψη)","Δ' Επεισόδιο στ. 1500-1592","Δ' Επεισόδιο: Ερωτήσεις-Εργασίες","Γ' ΣΤΑΣΙΜΟ στ. 1593-1652","Γ' Στάσιμο (σύνοψη)","Γ' Στάσιμο στ. 1593-1652","Γ' Στάσιμο: Ερωτήσεις-Εργασίες","ΈΞΟΔΟΣ στ. 1653-1870","Έξοδος (σύνοψη)","Έξοδος: 1η σκηνή","Έξοδος: 2η σκηνή","Έξοδος: 3η σκηνή - Εξόδιον άσμα","Έξοδος: Ερωτήσεις-Εργασίες","ΑΝΑΚΕΦΑΛΑΙΩΣΗ","Ανακεφαλαιωτικές Ερωτήσεις","ΛΕΞΙΚΟ ΠΡΟΣΩΠΩΝ","Λεξικό προσώπων της Μυθολογίας","ΛΕΞΙΚΟ ΟΡΩΝ","Λεξικό όρων της αρχαίας ελληνικής τραγωδίας","Πίνακας Προέλευσης των Εικόνων"]}]},{"g":3,"s":"Μαθηματικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2212/Mathimatika_G-Gymnasiou_html-empl/","gr":[{"h":"","c":["Α1. Αλγεβρικές παραστάσεις","1.1 Πράξεις με πραγματικούς αριθμούς","1.2 Μονώνυμα - Πράξεις με μονώνυμα","1.3 Πολυώνυμα - Πρόσθεση και Αφαίρεση πολυωνύμων","1.4 Πολλαπλασιασμός πολυωνύμων","1.5 Αξιοσημείωτες ταυτότητες","1.6 Παραγοντοποίηση αλγεβρικών παραστάσεων","1.7 Διαίρεση πολυωνύμων","1.8 Ε.Κ.Π και Μ.Κ.Δ ακεραίων αλγεβρικών παραστάσεων","1.9 Ρητές αλγεβρικές παραστάσεις","1.10 Πράξεις ρητών παραστάσεων","Α2. Εξισώσεις - Ανισώσεις","2.1 Η εξίσωση αx + β = 0","2.2 Εξισώσεις δευτέρου βαθμού","2.3 Προβλήματα εξισώσεων δευτέρου βαθμού","2.4 Κλασματικές εξισώσεις","2.5 Ανισότητες - Ανισώσεις με έναν άγνωστο","Α3. Συστήματα γραμμικών εξισώσεων","3.1 Η έννοια της γραμμικής εξίσωσης","3.2 Η έννοια του γραμμικού συστήματος και η γραφική επίλυσή του","3.3 Αλγεβρική επίλυση γραμμικού συστήματος","Α4. Συναρτήσεις","4.1 Η συνάρτηση y = αx2 με α ≠ 0","4.2 H συνάρτηση y = αx 2 + βx + γ με α ≠ 0","Α5. Πιθανότητες","5.1 Σύνολα","5.2 Δειγματικός χώρος - Ενδεχόμενα","5.3 Έννοια της πιθανότητας","Β1. Γεωμετρία","1.1 Ισότητα τριγώνων","1.2 Λόγος ευθυγράμμων τμημάτων","1.3 Θεώρημα του Θαλή","1.4 Ομοιοθεσία","1.5 Ομοιότητα","1.6 Λόγος εμβαδών ομοίων σχημάτων","Β2. Τριγωνομετρία","2.1 Τριγωνομετρικοί αριθμοί γωνίας με 0º ≤ω ≤ 180º","2.2 Τριγωνομετρικοί αριθμοί παραπληρωματικών γωνιών","2.3 Σχέσεις μεταξύ τριγωνομετρικών αριθμών μιας γωνίας","2.4 Νόμος των ημιτόνων - Νόμος των συνημιτόνων"]}]},{"g":3,"s":"Φυσική","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2226/Fysiki_G-Gymnasiou_html-empl/","gr":[{"h":"","c":["Ενότητα 1: Ηλεκτρισμός","Ενότητα 2: Ηλεκτρικό ρεύμα","Ενότητα 3: Ηλεκτρική Ενέργεια","Ενότητα 4: Ταλαντώσεις","Ενότητα 5: Μηχανικά κύματα","Ενότητα 6: Φύση και διάδοση του φωτός","Ενότητα 7: Ανάκλαση του φωτός","Ενότητα 8: Διάθλαση του φωτός","Ενότητα 9: Φακοί και οπτικά όργανα","Ενότητα 10: Ο ατομικός πυρήνας","Ενότητα 11: Πυρηνικές αντιδράσεις"]}]},{"g":3,"s":"Χημεία","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2208/Chimeia_G-Gymnasiou_html-empl/","gr":[{"h":"","c":["1. Oξέα – Bάσεις – Άλατα","1. Tα οξέα","2. Oι βάσεις","3. Eξουδετέρωση","4. Tα άλατα","5. Εφαρμογές","2. Tαξινόμηση των στοιχείων – Στοιχεία με ιδιαίτερο ενδιαφέρον","1. O περιοδικός πίνακας","2. Tα αλκάλια","3. Mερικές ιδιότητες και χρήσεις των μετάλλων","4. O άνθρακας","5. To πυρίτιο","6. Tα αλογόνα","3. H Xημεία του άνθρακα","1. Oι υδρογονάνθρακες","2. Πετρέλαιο-Φυσικό αέριο-Πετροχημικά","3. H αιθανόλη","4. Yδατάνθρακες-Πρωτεΐνες-Λίπη","Λεξιλόγιο"]}]},{"g":3,"s":"Βιολογία","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2210/Biologia_B-G-Gymnasiou_html-empl/","gr":[{"h":"","c":["Κεφάλαιο 1: Οργάνωση της ζωής - Βιολογικά συστήματα","1.1 Τα μόρια της ζωής","1.2 Κύτταρο: η μονάδα της ζωής","1.3 Τα επίπεδα οργάνωσης της ζωής","Κεφάλαιο 2: Οι οργανισμοί στο περιβάλλον τους","2.1 Ισορροπία στα βιολογικά συστήματα","2.2 Οργάνωση και λειτουργίες του οικοσυστήματος – Ο ρόλος της ενέργειας","2.3 Η ανακύκλωση της ύλης σε ένα οικοσύστημα","2.4 Παρεμβάσεις του ανθρώπου στο περιβάλλον","Κεφάλαιο 3: Μεταβολισμός","3.1 Άνθρωπος και ενέργεια","3.2 Ένζυμα και μεταβολισμός","Κεφάλαιο 4: Οι ασθένειες και οι παράγοντες που σχετίζονται με την εμφάνιση τους","4.1 Ομοιόσταση","4.2 Ασθένειες","4.3 Αμυντικοί μηχανισμοί του ανθρώπινου οργανισμού","4.4 Τρόπος ζωής και ασθένειες","Κεφάλαιο 5: Διατήρηση και συνέχεια της ζωής","5.1 Το γενετικό υλικό οργανώνεται σε χρωμοσώματα","5.2 Η ροή της γενετικής πληροφορίας","5.3 Αλληλόμορφα","5.4 Κυτταρική διαίρεση","5.5 Κληρονομικότητα","5.6 Μεταλλάξεις","Κεφάλαιο 6: Γενετική μηχανική και βιοτεχνολογία","6.1 Εφαρμογές της βιοτεχνολογίας","6.2 Γενετική μηχανική και βιοτεχνολογία","6.3 Προβληματισμοί από την αξιοποίηση των επιτευγμάτων της γενετικής–Βιοηθική","Κεφάλαιο 7: Εξέλιξη","7.1 H εξέλιξη και οι «μαρτυρίες» της","7.2 H εξέλιξη του ανθρώπου"]}]},{"g":3,"s":"Ιστορία","src":"https://ebooks.edu.gr/ebooks/v/html/8547/5204/Istoria_G-Gymnasiou_html-empl/","gr":[{"h":"","c":["Α΄. ΟΙ ΑΠΑΡΧΕΣ ΔΙΑΜΟΡΦΩΣΗΣ ΤΟΥ ΝΕΟΤΕΡΟΥ ΚΟΣΜΟΥ","1. Η εποχή του Διαφωτισμού","2. H αμερικανική επανάσταση","3. Η έκρηξη και η εξέλιξη της γαλλικής επανάστασης (1789-1794)","4. H τελευταία φάση της γαλλικής επανάστασης (1794-1799) και η εποχή του Ναπολέοντα (1799-1815)","Β΄. Η ΕΛΛΗΝΙΚΗ ΕΠΑΝΑΣΤΑΣΗ ΤΟΥ 1821 ΣΤΟ ΠΛΑΙΣΙΟ ΤΗΣ ΑΝΑΔΥΣΗΣ ΤΩΝ ΕΘΝΙΚΩΝ ΙΔΕΩΝ ΚΑΙ ΤΟΥ ΦΙΛΕΛΕΥΘΕΡΙΣΜΟΥ ΣΤΗΝ ΕΥΡ","5. Ο ελληνισμός από τα μέσα του 18ου αι. έως τις αρχές του 19ου αι.","6. Τα επαναστατικά κινήματα των ετών 1820-1821 στην Ευρώπη","7. Η Φιλική Εταιρεία και η κήρυξη της ελληνικής επανάστασης στις παραδουνάβιες ηγεμονίες","8. Η εξέλιξη της ελληνικής επανάστασης (1821-1827)","9. Πρώτες προσπάθειες των επαναστατημένων Ελλήνων","10. Ελληνική επανάσταση και Ευρώπη","11. Τα επαναστατικά κύματα του 1830 και του 1848 στην Ευρώπη","Γ΄. ΟΙΚΟΝΟΜΙΚΕΣ, ΚΟΙΝΩΝΙΚΕΣ ΚΑΙ ΠΟΛΙΤΙΚΕΣ ΕΞΕΛΙΞΕΙΣ ΣΤΗΝ ΕYΡΩΠΗ ΚΑΙ ΣΤΟΝ ΚΟΣΜΟ ΤΟΝ 19ο ΑΙΩΝΑ","12. Η ωρίμανση της βιομηχανικής επανάστασης","13. Κοινωνικές και πολιτικές διαστάσεις της βιομηχανικής επανάστασης","14. Οι ενοποιήσεις της Ιταλίας και της Γερμανίας. Νέα εθνικά κράτη στα Βαλκάνια","15. Αποικιοκρατία και αποικιακοί ανταγωνισμοί","16. Εξελίξεις στην αμερικανική ήπειρο, στην Κίνα και στην Ιαπωνία","Δ΄. ΤΟ ΕΛΛΗΝΙΚΟ ΚΡΑΤΟΣ ΑΠΟ ΤΗΝ ΙΔΡYΣΗ ΤΟY ΕΩΣ ΤΙΣ ΑΡΧΕΣ ΤΟY 20ού ΑΙΩΝΑ","17. Ο Ι. Καποδίστριας ως κυβερνήτης της Ελλάδας (1828-1831).Η ολοκλήρωση της ελληνικής επανάστασης (1829)","18. Από την άφιξη του Όθωνα (1833) έως την 3η Σεπτεμβρίου 1843","19. Από την 3η Σεπτεμβρίου 1843 έως την έξωση του Όθωνα (1862)","20. Από την έξωση του Όθωνα (1862) έως το κίνημα στο Γουδί (1909)","21. Το κρητικό ζήτημα (1821-1905)","22. Τα Βαλκάνια των αλληλοσυγκρουόμενων εθνικών επιδιώξεων","23. Η ελληνική οικονομία και κοινωνία κατά τον 19ο αιώνα","Ε΄. ΕΠΙΣΤΗΜΕΣ, ΠΝΕYΜΑΤΙΚΗ ΚΑΙ ΚΑΛΛΙΤΕΧΝΙΚΗ ΔΗΜΙΟYΡΓΙΑ ΚΑΤΑ ΤΟΝ 19ο ΑΙΩΝΑ","24. Επιστήμες και στοχασμός στον κόσμο τον 19ο αιώνα","25. Τέχνες και Γράμματα στον κόσμο τον 19ο αιώνα","26. Πνευματική ζωή, Γράμματα και Τέχνες στην Ελλάδα τον 19ο αιώνα","ΣΤ΄. Η ΕΛΛΑΔΑ ΑΠΟ ΤΟ ΚΙΝΗΜΑ ΣΤΟ ΓΟYΔΙ (1909) ΕΩΣ ΤΟ ΤΕΛΟΣ ΤΩΝ ΒΑΛΚΑΝΙΚΩΝ ΠΟΛΕΜΩΝ (1913)","27. Το κίνημα στο Γουδί (1909)","28. Ο Ελευθέριος Βενιζέλος πρωθυπουργός: η βενιζελική πολιτική της περιόδου 1910-1912","29. Οι βαλκανικοί πόλεμοι (1912-1913)","30. Η Ελλάδα και τα Βαλκάνια αμέσως μετά τους βαλκανικούς πολέμους","Ζ΄. Ο Α΄ ΠΑΓΚΟΣΜΙΟΣ ΠΟΛΕΜΟΣ ΚΑΙ Η ΡΩΣΙΚΗ ΕΠΑΝΑΣΤΑΣΗ (1914-1918)","31. Τα αίτια, η έκρηξη και τα μέτωπα του Α΄ Παγκόσμιου πολέμου","32. Η Ελλάδα στον Α΄ Παγκόσμιο πόλεμο – Ο Εθνικός Διχασμός","33. Η ρωσική επανάσταση","34. Η λήξη του Α΄ Παγκόσμιου πολέμου και οι μεταπολεμικές ρυθμίσεις","Η΄. Ο ΜΙΚΡΑΣΙΑΤΙΚΟΣ ΠΟΛΕΜΟΣ (1919-1922)","35. Οι διεκδικήσεις της Αντάντ και της Ελλάδαςστην Οθωμανική αυτοκρατορία","36. Ο ελληνισμός της δυτικής Μικράς Ασίας και του Πόντου","37. Το τουρκικό εθνικό κίνημα","38. Ο μικρασιατικός πόλεμος (1919-1922)","39. Εξελίξεις σε Ελλάδα και Τουρκία μετά τον μικρασιατικό πόλεμο","Θ΄. Η ΕΠΟΧΗ ΤΟY ΜΕΣΟΠΟΛΕΜΟY (1919-1939)","40. Τα πρώτα μεταπολεμικά χρόνια, η παγκόσμια οικονομική κρίση του 1929 και η Μεγάλη Ύφεση","41. Κοινωνικές διαστάσεις της κρίσης του 1929","42. Πολιτικές διαστάσεις της κρίσης του 1929","43. Η Ελλάδα του Μεσοπολέμου. Η δικτατορία της 4ης Αυγούστου 1936","44. Το προσφυγικό ζήτημα στην Ελλάδα κατά τον Μεσοπόλεμο","Ι΄. Ο Β΄ ΠΑΓΚΟΣΜΙΟΣ ΠΟΛΕΜΟΣ ΚΑΙ Η ΕΛΛΑΔΑ","45. Τα προμηνύματα και τα αίτια του Β΄ Παγκόσμιου πολέμου","46. Ο Β΄ Παγκόσμιος πόλεμος","47. Η συμμετοχή της Ελλάδας στον Β΄ Παγκόσμιο πόλεμο","48. Κατοχή, Αντίσταση και Απελευθέρωση","49. Τα αποτελέσματα του Β΄ Παγκόσμιου πολέμου και η ίδρυση του Οργανισμού Ηνωμένων Εθνών","ΙΑ΄. ΔΙΕΘΝΕΙΣ ΕΞΕΛΙΞΕΙΣ ΑΠΟ ΤΟ ΤΕΛΟΣ ΤΟY Β΄ ΠΑΓΚΟΣΜΙΟY ΠΟΛΕΜΟY ΕΩΣ ΤΑ ΤΕΛΗ ΤΟY 20ού ΑΙΩΝΑ","50. Η πολιτική διαίρεση της μεταπολεμικής Ευρώπης","51. Διπολισμός και ψυχρός Πόλεμος","52. Το τέλος της αποικιοκρατίας και η ανάδυση του Τρίτου Κόσμου","53. Η κατάρρευση των λαϊκών δημοκρατιών και η μεταψυχροπολεμική Ευρώπη","ΙΒ΄. Η ΕΛΛΑΔΑ ΑΠΟ ΤΟ ΤΕΛΟΣ ΤΟY Β΄ ΠΑΓΚΟΣΜΙΟY ΠΟΛΕΜΟY ΕΩΣ ΤΑ ΤΕΛΗ ΤΟY 20ού ΑΙΩΝΑ","54. Ο εμφύλιος πόλεμος και τα κύρια προβλήματα της μετεμφυλιακής Ελλάδας (1944-1963) Ο κυπριακός αγώνας (1955-","55. Όξυνση της πολιτικής κρίσης και η δικτατορία της 21ης Απριλίου 1967 (1963-1974)","56. Η Ελλάδα από τη Μεταπολίτευση έως τις αρχές της δεκαετίας του ’80 (1974-1981)","57. Η Ελλάδα κατά τη δεκαετία του ’80 (1981-1989)","58. Η Ελλάδα στη μεταψυχροπολεμική εποχή (1989-2001)","ΙΓ΄. ΟΙ ΠΡΟΣΠΑΘΕΙΕΣ ΕΝΟΠΟΙΗΣΗΣ ΤΗΣ ΕYΡΩΠΗΣ ΚΑΙ Η ΕΛΛΑΔΑ","59. Οι κυριότεροι σταθμοί στις προσπάθειες ενοποίησης της Ευρώπης (1951-2001)","60. H Ελλάδα και οι διαδικασίες ενοποίησης της Ευρώπης. Η Ελλάδα κράτος-μέλος της Ευρωπαϊκής Ένωσης","ΙΔ΄. ΕΠΙΣΤΗΜΕΣ, ΠΝΕYΜΑΤΙΚΗ ΚΑΙ ΚΑΛΛΙΤΕΧΝΙΚΗ ΔΗΜΙΟYΡΓΙΑ ΚΑΤΑ ΤΟΝ 20ό ΑΙΩΝΑ","61. Επιστημονικές και τεχνολογικές εξελίξεις στον κόσμο τον 20ό αιώνα","62. Τέχνες στον κόσμο τον 20ό αιώνα","63. Η ποίηση και η πεζογραφία στον κόσμο τον 20ό αιώνα","64. Τα Γράμματα στην Ελλάδα τον 20ό αιώνα","65. Οι Τέχνες στην Ελλάδα τον 20ό αιώνα"]}]},{"g":3,"s":"Αγγλικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2324/Agglika_G-Gymnasiou_html-empl/","gr":[{"h":"","c":["Think Teen!","Unit 1. What a wonderful world!","1.1 Τhe Right Holiday!","1.2 Τhe Seven Wonders!","1.3 A Postcard Home!","Unit 2. Teen idols!","2.1 Teen Idols","2.2 So, you want to be famous?","2.3 Produce your show","Unit 3. Thrills and Spills!","3.1 Newton's Laws!","3.2 The bravest student!","3.3 Amusement Park","Unit 4. Click on-line!","4.1 Gadgets!","4.2 Speak your mind","4.3 Media habits","Unit 5. The myths we live by","5.1 An ancient fortune teller!","5.2 If I were...","5.3 An attractive tourist destination","Unit 6. Keeping traditions and customs alive!","6.1 Halloween and St. Valentine's Day!","6.2 The 5th of November!","6.3 World celebrations","Unit 7. Shades of Meaning!","7.1 Colours in our lives!","7.2 Colour's my world!","7.3 Visualising colour","Unit 8. Food for thought!","8.1 Food, places, cultures!","8.2 One man's meat..","8.3 Food Pyramid","Unit 9. What’s the weather like?","9.1 Energy around us!","9.2 Alternative sources of energy!","9.3 Electricity bills","Unit 10. Food for thought!","10.1 Such things happen all the time!","10.2 Tragedies!","10.3 Catastrophes","Apendices","Appendix 1","Appendix 2"]}]},{"g":3,"s":"Γερμανικά","src":"https://ebooks.edu.gr/ebooks/v/html/8547/2220/Germanika_G-Gymnasiou_html-empl/","gr":[{"h":"","c":["Deutch - ein Hit!2","1. Wie waren die Ferien?","2. Ein Wochenende in München","3. Fit und gesund","4. Die Party"]}]}];
+const LV={"k": "gymnasio", "n": "Γυμνασίου", "age": 11, "role": "καθηγητής γυμνασίου", "who": "μαθητές", "def": 1};
+const G=["Α΄","Β΄","Γ΄"];
+function lvRules(){let r="\n- Οι μαθητές είναι έφηβοι 12-15 ετών: γλώσσα σαφής και ώριμη, όχι παιδική. Χωρίς εικονίδια και ζωγραφιές για μικρά παιδιά.\n- Ισορροπία ερωτήσεων: περίπου 40% γνώση και κατανόηση, 40% εφαρμογή, 20% κρίση (εξήγησε, σύγκρινε, αιτιολόγησε).\n- Στις ερωτήσεις ανάπτυξης όρισε έκταση (π.χ. 3-5 γραμμές).\n- Βαθμολογία: δίπλα σε κάθε ερώτηση οι μονάδες, με σύνολο 20.";
+
+ const S=subj, MATH=/Μαθηματ|Άλγεβρα|Γεωμετρ/.test(S), SCI=/Φυσική|Χημεία|Βιολογ|Τεχνολογ|Πληροφορ|Γεωγραφ/.test(S);
+ const ANC=/Αρχαία/.test(S), EPOS=/Οδύσσεια|Ιλιάδα|Ελένη/.test(S), LIT=/Λογοτεχν/.test(S), HIST=/Ιστορία/.test(S), LAT=/Λατινικά/.test(S);
+ const FL=/Αγγλικά|Γαλλικά|Γερμανικά/.test(S);
+ const PASTED=!!$("#text").value.trim();
+ if(type!=="sxedio")r+="\n- Πολλαπλή επιλογή: 4 επιλογές, μία μόνο σωστή, χωρίς «όλα τα παραπάνω». Έλεγξε ότι οι μονάδες αθροίζουν ακριβώς στο σύνολο.";
+ if(type==="sxedio")return r;
+ if(MATH||SCI)r+="\n- Τύποι και σύμβολα: γράψε τους μέσα σε $...$ (π.χ. $x^2$, $\\frac{3}{4}$, $\\sqrt{2}$, $\\vec{F}$) ή με απλά σύμβολα (x², √, ≤, π). Τριγωνομετρικοί αριθμοί όπως στα ελληνικά βιβλία: ημ, συν, εφ. Μονάδες μέτρησης του Διεθνούς Συστήματος (SI) σε κάθε αριθμητικό αποτέλεσμα.";
+ if(MATH)r+="\n- Στις λύσεις: πλήρης λύση βήμα βήμα με αιτιολόγηση, όχι μόνο το τελικό αποτέλεσμα. Έλεγξε δύο φορές κάθε πράξη.";
+ if(SCI)r+="\n- Βάλε και ερωτήσεις «εξήγησε γιατί» και ερμηνεία διαγράμματος ή πίνακα (περιέγραψε τον πίνακα με λόγια ή δώσ' τον ως πίνακα).";
+ if(ANC)r+="\n- Αρχαία: ερωτήσεις κατανόησης, λεξιλογίου/ετυμολογίας (με νεοελληνικά παράγωγα), γραμματικής και σύνταξης. Το αρχαίο κείμενο μένει στο πολυτονικό, όπως στο βιβλίο."+(PASTED?" Βασίσου ΜΟΝΟ στο κείμενο που δίνω.":" ΜΗΝ γράψεις αρχαίο κείμενο από μνήμης: γράψε στην αρχή «[Επικολλήστε εδώ το κείμενο της ενότητας]» και φτιάξε τις ερωτήσεις έτσι ώστε να ταιριάζουν σε αυτό (π.χ. «να μεταφράσετε τις υπογραμμισμένες περιόδους»).");
+ if(LAT)r+="\n- Λατινικά: ερωτήσεις μετάφρασης, γραμματικής (κλίσεις, χρόνοι), σύνταξης και λεξιλογίου. "+(PASTED?" Βασίσου ΜΟΝΟ στο κείμενο που δίνω.":" ΜΗΝ γράψεις λατινικό κείμενο από μνήμης: γράψε «[Επικολλήστε εδώ το κείμενο της ενότητας]».");
+ if(EPOS)r+="\n- Το έργο διδάσκεται από μετάφραση: ερωτήσεις για πλοκή, χαρακτήρες, αξίες, αφηγηματικές τεχνικές και σύνδεση με το σήμερα. Μην παραθέτεις στίχους κατά λέξη από μνήμης.";
+ if(LIT)r+="\n- Λογοτεχνία: μην παραθέτεις αποσπάσματα από μνήμης. "+(PASTED?"Βασίσου στο κείμενο που δίνω και φτιάξε":"Γράψε «[Επικολλήστε εδώ το κείμενο]» και φτιάξε")+" ερωτήσεις για θέμα, ήρωες, τεχνικές γραφής, γλώσσα και προσωπική ανταπόκριση.";
+ if(HIST)r+="\n- Ιστορία: μόνο χρονολογίες, πρόσωπα και γεγονότα που βεβαιώνεις. Βάλε ερωτήσεις αιτίων και αποτελεσμάτων. Αν χρειάζεται ιστορική πηγή, γράψε «[Επικολλήστε εδώ την πηγή του βιβλίου]» αντί να την επινοήσεις.";
+ if(FL)r+="\n- Ξένη γλώσσα: ασκήσεις και οδηγίες στη γλώσσα του μαθήματος, με σύντομη μετάφραση της οδηγίας στα ελληνικά σε παρένθεση. Επίπεδο "+(/αρχάριοι/.test(S)?"A1-A2":/προχωρημένοι/.test(S)?"B1-B2":"A2-B1")+".";
+ return r}
+const I={
+ test:'<path d="M9 4h6v3H9z"/><path d="M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2"/><path d="M8.5 12l2 2 4-4M8.5 17.5h7"/>',
+ fyllo:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+ epipeda:'<path d="M4 20h4v-6H4zM10 20h4V9h-4zM16 20h4V4h-4z"/>',
+ quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6M12 17v.01"/>',
+ sxedio:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h3M7.5 17.5h6"/>',
+ katanoisi:'<path d="M2 6.5C4 5 7 5 12 7c5-2 8-2 10-.5V19c-2-1.5-5-1.5-10 .5-5-2-8-2-10-.5z"/><path d="M12 7v12.5"/>',
+ paixnidi:'<rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4M15.5 11.5v.01M17.5 13.5v.01"/>',
+ epanalipsi:'<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5M9 12.5l2 2 4-4"/>'
+};
+const TYPES=[
+ ["test","Τεστ αξιολόγησης","Ποικιλία ερωτήσεων με βαθμολογία"],
+ ["fyllo","Φύλλο εργασίας","Ασκήσεις για την τάξη ή το σπίτι"],
+ ["epipeda","Ασκήσεις σε 3 επίπεδα","Διαφοροποιημένη διδασκαλία"],
+ ["quiz","Κουίζ πολλαπλής επιλογής","Γρήγορος έλεγχος, και για Kahoot"],
+ ["sxedio","Σχέδιο μαθήματος","Μια διδακτική ώρα, βήμα βήμα"],
+ ["katanoisi","Ερωτήσεις κατανόησης","Για κείμενο που επικολλάς"],
+ ["paixnidi","Παιχνίδι για την τάξη","Δραστηριότητα 10-15 λεπτών"],
+ ["epanalipsi","Επανάληψη κεφαλαίου","Σύνοψη και ασκήσεις"]
+];
+const $=s=>document.querySelector(s);
+function wipe(){["#otherSubj","#focus","#text","#prompt","#answer","#school"].forEach(i=>{const e=document.querySelector(i);if(e)e.value=""});const sh=document.querySelector("#sheet");if(sh)sh.innerHTML=""}
+addEventListener("pageshow",e=>{if(e.persisted){location.reload();return}setTimeout(()=>{/* easier round trip: one-click paste, and a nudge when the teacher comes back from the AI tab */
+let waitingAI=false;
+function afterPaste(){render();if($("#answer").value.trim()){$("#sheet").scrollIntoView({behavior:"smooth",block:"start"});toast("Έτοιμο! Έλεγξε το φύλλο και πάτα «Εκτύπωση ή PDF».")}}
+$("#pasteBtn").addEventListener("click",async()=>{
+ toast("Αν ο browser ρωτήσει για το πρόχειρο, πάτα «Να επιτρέπεται».");
+ let t="";try{t=await Promise.race([navigator.clipboard.readText(),new Promise((_,no)=>setTimeout(()=>no("slow"),8000))])}catch(e){}
+ if(t&&t.trim()){$("#answer").value=t;waitingAI=false;afterPaste()}
+ else{$("#answer").focus();toast("Πάτα τώρα Ctrl+V (στο κινητό: παρατεταμένο πάτημα → Επικόλληση).")}
+});
+$("#answer").addEventListener("paste",e=>{waitingAI=false;
+ /* a whole new answer replaces the old one instead of landing in the middle of it */
+ const t=e.clipboardData&&e.clipboardData.getData("text/plain");const a=$("#answer");
+ if(t&&t.length>150&&a.value.trim()&&a.selectionStart===a.selectionEnd){e.preventDefault();a.value=t}
+ setTimeout(afterPaste,50)});
+document.addEventListener("click",e=>{if(e.target.closest("#ai a,#ai button,#copyTop"))waitingAI=true});
+document.addEventListener("visibilitychange",()=>{
+ if(document.visibilityState!=="visible"||!waitingAI||$("#answer").value.trim())return;
+ $("#out").scrollIntoView({behavior:"smooth",block:"start"});
+ const b=$("#pasteBtn");b.classList.remove("call");void b.offsetWidth;b.classList.add("call");b.focus({preventScroll:true});
+ toast("Καλώς ήρθες πίσω! Αντέγραψες την απάντηση; Πάτα «Επικόλληση απάντησης».");
+});
+wipe();drawGrades();drawSubjects();drawTypes();build()},0)});
+try{localStorage.removeItem("dask")}catch(e){}
+const st={}; /* privacy: nothing from the previous visitor is kept (shared school computers) */
+let grade=st.grade||LV.def, subj=st.subj||"Νεοελληνική Γλώσσα", type=st.type||"test";
+{const q=new URLSearchParams(location.search);
+ if(q.get("g")&&q.get("s")){const g=+q.get("g");if(g>=1&&g<=G.length){st.grade=st.g=g;st.subj=st.s=q.get("s");st.ch=q.get("ch")||"";grade=g;subj=q.get("s")}}
+ if(q.get("t")&&["test","fyllo","epipeda","quiz","sxedio","katanoisi","paixnidi","epanalipsi"].includes(q.get("t")))type=q.get("t");}
+
+function radio(name,val,text,checked){return `<label><input type="radio" name="${name}" value="${val}"${checked?" checked":""}><span>${text}</span></label>`}
+function subjects(){return [...new Set(DATA.filter(b=>b.g==grade).map(b=>b.s))]}
+function drawGrades(){$("#grades").innerHTML=G.map((g,i)=>radio("g",i+1,g,grade==i+1)).join("")}
+function drawSubjects(){const s=subjects();if(subj!=="Άλλο"&&!s.includes(subj))subj=s[0];$("#subjects").innerHTML=[...s,"Άλλο"].map(x=>radio("s",x,x,subj==x)).join("");drawChapters()}
+function drawChapters(){
+ const other=subj==="Άλλο";$("#chapBox").hidden=other;$("#otherBox").hidden=!other;if(other)return;
+ const b=DATA.find(b=>b.g==grade&&b.s==subj);let h='<option value="">Όλο το βιβλίο / γενική επανάληψη</option>';
+ b.gr.forEach((g,gi)=>{const o=g.c.map((c,ci)=>`<option value="${gi}:${ci}">${esc(c)}</option>`).join("");h+=g.h?`<optgroup label="${esc(g.h)}">${o}</optgroup>`:o});
+ $("#chapter").innerHTML=h;if(st.ch&&st.g==grade&&st.s==subj)$("#chapter").value=st.ch;
+}
+function drawTypes(){$("#types").innerHTML=TYPES.map(([v,t,s])=>`<label><input type="radio" name="t" value="${v}"${type==v?" checked":""}><span class="t"><svg viewBox="0 0 24 24" aria-hidden="true">${I[v]}</svg><strong>${t}</strong><small>${s}</small></span></label>`).join("")}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function build(){
+ const n=$("#count").value, lvl=$("#level").value, age=`${grade+LV.age}-${grade+LV.age+1}`, gname=G[grade-1]+" "+LV.n;
+ let where, chapName="";
+ if(subj==="Άλλο"){where=`Μάθημα/θέμα: ${$("#otherSubj").value.trim()||"(γράψε το μάθημα και το θέμα)"}.`;chapName=$("#otherSubj").value.trim()}
+ else{const b=DATA.find(b=>b.g==grade&&b.s==subj),v=$("#chapter").value;
+  const peap=/peapABC/.test(b.src);
+  if(v){const [gi,ci]=v.split(":").map(Number),g=b.gr[gi];chapName=g.c[ci].replace(/^\d+(\.\d+)?\.?\s*/,"");where=peap?`Μάθημα: Αγγλικά ${gname} (πρόγραμμα ΠΕΑΠ, χωρίς σχολικό βιβλίο), θέμα «${chapName}».`:`Μάθημα: ${subj}. Σχολικό βιβλίο «${subj} ${gname}» (ebooks.edu.gr)${g.h?", "+g.h:""}, κεφάλαιο «${chapName}».`}
+  else{where=peap?`Μάθημα: Αγγλικά ${gname} (πρόγραμμα ΠΕΑΠ, χωρίς σχολικό βιβλίο): επανάληψη των βασικών λέξεων της χρονιάς.`:`Μάθημα: ${subj}. Όλη η ύλη του σχολικού βιβλίου «${subj} ${gname}» (ebooks.edu.gr).`;chapName=peap?"Όλα τα θέματα":"Όλο το βιβλίο"}}
+ const focus=$("#focus").value.trim(), text=$("#text").value.trim();
+ const T={
+  test:`ένα τεστ αξιολόγησης με ${n} ερωτήσεις. Βάλε ποικιλία: σωστό-λάθος, πολλαπλή επιλογή, συμπλήρωση κενών, αντιστοίχιση και σύντομη απάντηση. Γράψε δίπλα σε κάθε ερώτηση πόσες μονάδες έχει (σύνολο 20).`,
+  fyllo:`ένα φύλλο εργασίας με ${n} ασκήσεις, από την πιο εύκολη στην πιο δύσκολη, με σαφείς οδηγίες σε κάθε άσκηση.`,
+  epipeda:`ασκήσεις σε τρία επίπεδα δυσκολίας για διαφοροποιημένη διδασκαλία: «Επίπεδο 1 (βασικό)», «Επίπεδο 2 (μέσο)», «Επίπεδο 3 (για όσους προχωρούν)», περίπου ${Math.max(2,Math.round(n/3))} ασκήσεις στο καθένα.`,
+  quiz:`ένα κουίζ με ${n} ερωτήσεις πολλαπλής επιλογής, με 4 επιλογές (α, β, γ, δ) η καθεμία και μία μόνο σωστή.`,
+  sxedio:`ένα σχέδιο μαθήματος για μία διδακτική ώρα (45 λεπτά): στόχοι, αφόρμηση, κύριο μέρος με δραστηριότητες και χρόνους, ομαδική εργασία, αξιολόγηση και εργασία για το σπίτι. Πρόσθεσε ${Math.min(n,8)} ερωτήσεις για συζήτηση στην τάξη.`,
+  katanoisi:`${n} ερωτήσεις κατανόησης για το κείμενο που δίνω παρακάτω: ερωτήσεις για το τι λέει το κείμενο, για το τι εννοεί, για το λεξιλόγιο και μία για την κριτική γνώμη του μαθητή.`,
+  paixnidi:`ένα εκπαιδευτικό παιχνίδι 10-15 λεπτών για όλη την τάξη, με υλικά που υπάρχουν σε κάθε σχολείο, κανόνες βήμα βήμα και ${n} ερωτήσεις ή κάρτες για το παιχνίδι.`,
+  epanalipsi:`μια επανάληψη: πρώτα σύντομη σύνοψη με τα βασικά σημεία σε απλή γλώσσα, μετά ${n} ασκήσεις επανάληψης.`
+ }[type];
+ let p=`Είσαι έμπειρος ${LV.role} στην Ελλάδα. Φτιάξε ${T}
+
+Τάξη: ${gname} (${LV.who} ${age} ετών). ${where}${focus?`\nΈμφαση: ${focus}.`:""}
+Δυσκολία: ${lvl}.
+
+Οδηγίες:
+- Γράψε σε απλά και σωστά ελληνικά, στο μονοτονικό, κατάλληλα για την ηλικία.
+- Μείνε στην ύλη της τάξης όπως ορίζει το πρόγραμμα σπουδών. Μην επινοείς σελίδες, αποσπάσματα ή εικόνες του βιβλίου.${$("#easy").checked?"\n- Προσαρμογή για μαθητές με μαθησιακές δυσκολίες: σύντομες προτάσεις, μία οδηγία κάθε φορά, παράδειγμα στην αρχή κάθε άσκησης.":""}${$("#fun").checked?"\n- Ύφος ζωντανό, με παραδείγματα από τη ζωή και τα ενδιαφέροντα των εφήβων.":""}
+- Μορφή: στην αρχή έναν τίτλο, μετά τη γραμμή «Όνομα: ______________ Ημερομηνία: __________». Αρίθμησε τις ασκήσεις. Για τα κενά χρησιμοποίησε ______. Μη δείχνεις τη σωστή απάντηση μέσα στις ερωτήσεις (π.χ. με έντονα γράμματα). Χωρίς emoji.`;
+ if(LV.k==="dim"&&grade<=2&&!["sxedio"].includes(type))p+=`\n- Τα παιδιά τώρα μαθαίνουν να διαβάζουν: μία σύντομη οδηγία σε κάθε άσκηση, λίγες και απλές λέξεις, μικροί αριθμοί, το πολύ ${Math.min(+n,8)} ασκήσεις.\n- Βάλε εικόνες όπου βοηθούν (μέτρημα, πρόσθεση, αφαίρεση, σύγκριση): γράψε σε αγκύλες το αντικείμενο και πόσα, π.χ. «[μήλο×4] και [μήλο×2] κάνουν [κουτί]». Διάλεξε μόνο από: μήλο, αχλάδι, πορτοκάλι, μπάλα, αστέρι, ψάρι, λουλούδι, αυτοκίνητο, μολύβι, πουλί, καρδιά, μπαλόνι, καραμέλα, κύβος, φύλλο, βιβλίο, ήλιος, δέντρο. Μέχρι 10 από το καθένα. Για κουτάκι απάντησης γράψε [κουτί].\n- ΧΡΗΜΑΤΑ (ευρώ): σε κάθε άσκηση με ευρώ ΔΕΙΞΕ τα κέρματα ή τα χαρτονομίσματα που μετράει το παιδί, ΟΧΙ μπαλόνια, καραμέλες ή φρούτα. Γράψε: [1€×3] (τρία κέρματα του 1 ευρώ), [2€×2], [50λ×2] (κέρματα 50 λεπτών), [10λ×4], [5€], [10€], [20€]. Κέρματα: 1λ, 2λ, 5λ, 10λ, 20λ, 50λ, 1€, 2€. Χαρτονομίσματα: 5€, 10€, 20€, 50€. Π.χ. «Πόσα ευρώ έχει η Μαρία; [2€×2] [1€×3] = [κουτί] €».`;
+ else if(LV.k==="dim"&&(grade===3||grade===4)&&subj==="Μαθηματικά"&&!["sxedio"].includes(type))p+=`\n- Αν βοηθά σε κάποια άσκηση, μπορείς να βάλεις εικόνες σε αγκύλες, π.χ. [μπάλα×6]. Μόνο από: μήλο, αχλάδι, πορτοκάλι, μπάλα, αστέρι, ψάρι, λουλούδι, αυτοκίνητο, μολύβι, πουλί, καρδιά, μπαλόνι, καραμέλα, κύβος, φύλλο, βιβλίο, ήλιος, δέντρο. Για ευρώ δείξε κέρματα/χαρτονομίσματα: [2€×3], [50λ×2], [10€], [20€] (όχι μπαλόνια ή φρούτα).`;
+ if(LV.k==="dim"&&grade<=2&&subj==="Αγγλικά"&&!["sxedio"].includes(type))p+=`\n- ΑΓΓΛΙΚΑ για παιδιά 6-8 ετών (πρόγραμμα ΠΕΑΠ): τα παιδιά ΔΕΝ διαβάζουν ακόμα αγγλικά. Οι οδηγίες στα ελληνικά. Ασκήσεις κυρίως με εικόνες: ζωγράφισε, χρωμάτισε, αντιστοίχισε εικόνα με λέξη, κύκλωσε, άκου και δείξε (ο δάσκαλος λέει τη λέξη). Μόνο λίγες, πολύ απλές αγγλικές λέξεις, με κεφαλαία ή μικρά καθαρά γράμματα. Όχι γραμματική, όχι μεγάλες προτάσεις.`;
+ p+=lvRules();
+ p+=$("#sol").checked?`\n- Στο τέλος γράψε σε δική της γραμμή τη λέξη ΛΥΣΕΙΣ και μετά τις σωστές απαντήσεις για τον καθηγητή.`:`\n- Μη δώσεις λύσεις.`;
+ if(text)p+=`\n\nΚείμενο:\n"""\n${text.slice(0,6000)}\n"""`;
+ $("#prompt").value=p;
+ links(p);
+ const tname=TYPES.find(t=>t[0]==type)[1];
+ $("#summary").innerHTML=[G[grade-1]+" τάξη",subj==="Άλλο"?"Άλλο μάθημα":subj,chapName&&chapName.length>48?chapName.slice(0,46)+"…":chapName,tname,n+" ερωτήσεις"].filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("");
+ 
+}
+
+/* [όνομα, περιγραφή, url, δέχεται ?q=, κύριο, μονόγραμμα, χρώμα] */
+const AIS=[
+ ["ChatGPT","Απαντά αμέσως, και χωρίς λογαριασμό",p=>"https://chatgpt.com/?q="+encodeURIComponent(p),true,true,"C",""],
+ ["Duck.ai","Δωρεάν, ιδιωτικό, χωρίς λογαριασμό",p=>"https://duck.ai/?q="+encodeURIComponent(p),true,false,"D","#d45a2a"],
+ ["Claude","Πολύ καλά ελληνικά · δωρεάν λογαριασμός",p=>"https://claude.ai/new?q="+encodeURIComponent(p),true,false,"Cl","#b8643f"],
+ ["Grok","Ρωτά «Send» πριν στείλει",p=>"https://grok.com/?q="+encodeURIComponent(p),true,false,"G","#2b2b2b"],
+ ["Gemini","Της Google",()=>"https://gemini.google.com/app",false,false,"Ge","#3f6fd8"],
+ ["Copilot","Της Microsoft",()=>"https://copilot.microsoft.com/",false,false,"Co","#1d8a8a"],
+ ["DeepSeek","Δωρεάν λογαριασμός",()=>"https://chat.deepseek.com/",false,false,"Ds","#4d63c9"],
+ ["Le Chat","Ευρωπαϊκό (Mistral)",()=>"https://chat.mistral.ai/chat",false,false,"M","#e0691f"],
+ ["Perplexity","Με πηγές",()=>"https://www.perplexity.ai/",false,false,"P","#1f7f86"]
+];
+function links(p){document.querySelectorAll("#ai a").forEach(a=>{const ai=AIS[a.dataset.i];let u=ai[2](p);const paste=!ai[3]||u.length>7500;if(paste)u=ai[2]("").split("?")[0];a.href=u;if(paste)a.dataset.paste=1;else delete a.dataset.paste;a.querySelector(".tag").hidden=!paste})}
+function drawAI(){
+ $("#ai").innerHTML=AIS.map((a,i)=>`<a href="#" data-i="${i}" class="${a[4]?"main":""}" target="_blank" rel="noopener">${a[4]?'<span class="badge">Προτείνεται</span>':""}<span class="mono" style="--c:${a[6]}" aria-hidden="true">${a[5]}</span><strong>${a[0]}<span class="tag">επικόλληση</span></strong><small>${a[1]}</small></a>`).join("")+
+ `<button type="button" id="copy"><span class="mono" aria-hidden="true"><svg class="cp" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>Μόνο αντιγραφή</strong><small>Για όποια άλλη θέλεις</small></button>`;
+}
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=$("#prompt");a.select();try{return document.execCommand("copy")}catch(_){return false}}}
+let lastMsg="";
+function toast(m){
+ const t=$("#toast");t.textContent=m;
+ if(t.showPopover){try{t.showPopover()}catch(_){}}else t.style.display="block";
+ let say=m;if(say===lastMsg)say+=" ";lastMsg=say;
+ if(document.ariaNotify)document.ariaNotify(say);else{$("#live").textContent="";requestAnimationFrame(()=>$("#live").textContent=say)}
+ clearTimeout(t._t);t._t=setTimeout(()=>{if(t.hidePopover){try{t.hidePopover()}catch(_){}}else t.style.display="none"},3600);
+}
+function flag(btn){clearTimeout(btn._t);btn.setAttribute("data-copied","");btn._t=setTimeout(()=>btn.removeAttribute("data-copied"),2000)}
+
+document.addEventListener("click",async e=>{
+ const a=e.target.closest("#ai a");
+ if(a){stepDone(1);if(a.dataset.paste){copy($("#prompt").value);toast("Η εντολή αντιγράφηκε. Στη σελίδα που άνοιξε: πάτα στο κουτί και Ctrl+V.")}return}
+ const ct=e.target.closest("#copyTop");
+ if(ct){const ok=await copy($("#prompt").value),tip=$("#copyTip");if(ok){flag(ct);stepDone(1)}ct.querySelector(".lab").textContent=ok?"Αντιγράφηκε!":"Αντιγραφή εντολής";tip.textContent="";requestAnimationFrame(()=>tip.textContent=ok?"Τώρα επικόλληση (Ctrl+V) στην τεχνητή νοημοσύνη":"Επίλεξε το κείμενο και αντέγραψέ το");clearTimeout(tip._t);tip._t=setTimeout(()=>{tip.textContent="";ct.querySelector(".lab").textContent="Αντιγραφή εντολής"},2500);return}
+ const c=e.target.closest("#copy");
+ if(c){const ok=await copy($("#prompt").value);if(ok){flag(c);stepDone(1)}toast(ok?"Η εντολή αντιγράφηκε.":"Επίλεξε το κείμενο και αντέγραψέ το.")}
+ if(e.target.closest("#print")){if(!$("#answer").value.trim()){toast("Επικόλλησε πρώτα την απάντηση.");$("#answer").focus();return}window.print()}
+});
+document.addEventListener("change",e=>{
+ if(e.target.name==="g"){grade=+e.target.value;const c=$("#count");if(LV.k==="dim"&&grade<=2&&c.value==="10")c.value=6;else if(grade>2&&c.value==="6")c.value=10;$("#countOut").textContent=c.value;drawSubjects()}
+ if(e.target.name==="s"){subj=e.target.value;drawChapters()}
+ if(e.target.name==="t")type=e.target.value;
+ if(e.target.id==="showSol")$("#sheet").classList.toggle("nosol",!e.target.checked);
+ build();
+});
+document.addEventListener("input",e=>{
+ if(e.target.id==="count")$("#countOut").textContent=e.target.value;
+ if(["count","focus","text","otherSubj"].includes(e.target.id))build();
+ if(["answer","school"].includes(e.target.id))render();
+});
+
+function inline(s){return esc(s).replace(/\s*-+&gt;\s*/g," → ").replace(/\s*=&gt;\s*/g," ⇒ ").replace(/\s*[☐□▢◻⬜❏❑]\uFE0F?\s*/g,' <span class="cb"></span>').replace(/_{3,}/g,'<span class="blank"></span>').replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<em>$2</em>")}
+function unesc(src){ /* copied answers keep markdown escapes: \_\_\_ for blanks, 1\. for numbers */
+ return src.replace(/(?:\\_)+/g,m=>"_".repeat(m.length/2)).replace(/\\([\\`*{}\[\]()#+\-.!|~>=])/g,(m,c)=>c==="*"?"\u2217":c)}
+
+
+/* pictures for the youngest: the AI writes [μήλο×4] and we draw 4 apples (our own line art, prints in black-and-white, can be coloured) */
+const PIC={"μήλο": "<path d=\"M24 15c-4-3-13-2-15 6-2 9 4 20 10 20 2 0 3-1 5-1s3 1 5 1c6 0 12-11 10-20-2-8-11-9-15-6z\" fill=\"#f7b2aa\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 15c0-4 1-7 3-9\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 11c3-3 7-3 9-1-3 3-6 3-9 1z\" fill=\"#b8dea3\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "αχλάδι": "<path d=\"M24 11c-3 0-5 3-5 7 0 4-7 7-7 14 0 6 5 9 12 9s12-3 12-9c0-7-7-10-7-14 0-4-2-7-5-7z\" fill=\"#dcebaa\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 11c0-3 1-5 2-6\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "πορτοκάλι": "<circle cx=\"24\" cy=\"26\" r=\"14\" fill=\"#fcd29f\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 12c1-3 4-5 8-5-1 4-4 6-8 5z\" fill=\"#b8dea3\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"19\" cy=\"23\" r=\".9\" fill=\"#222\"/><circle cx=\"28\" cy=\"29\" r=\".9\" fill=\"#222\"/><circle cx=\"25\" cy=\"21\" r=\".9\" fill=\"#222\"/>", "μπάλα": "<circle cx=\"24\" cy=\"24\" r=\"15\" fill=\"#bfe0f5\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9.5 20c9 4 20 4 29 0M12 33c7-4 17-4 24 0M24 9c-5 9-5 21 0 30\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "αστέρι": "<path d=\"M24 7l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z\" fill=\"#fde49b\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "ψάρι": "<path d=\"M8 24c5-8 15-11 24-4l8-6v20l-8-6c-9 7-19 4-24-4z\" fill=\"#bfe3f0\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"22\" r=\"1.6\" fill=\"#222\"/><path d=\"M22 18c2 4 2 8 0 12\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "λουλούδι": "<path d=\"M24 28v14M24 36c-4-4-9-4-11-2 3 3 8 3 11 2z\" fill=\"#b8dea3\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g fill=\"#f9c4dc\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"24\" cy=\"10\" r=\"5\"/><circle cx=\"32\" cy=\"16\" r=\"5\"/><circle cx=\"29\" cy=\"25\" r=\"5\"/><circle cx=\"19\" cy=\"25\" r=\"5\"/><circle cx=\"16\" cy=\"16\" r=\"5\"/></g><circle cx=\"24\" cy=\"18\" r=\"4\" fill=\"#fde49b\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "αυτοκίνητο": "<path d=\"M6 30v-6l4-1 5-8h16l6 8 5 1v6z\" fill=\"#f7c4c4\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17 17l-3 6h9v-6zM27 17v6h7l-4-6z\" fill=\"#e6f3fb\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"31\" r=\"4.5\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"35\" cy=\"31\" r=\"4.5\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "μολύβι": "<path d=\"M10 38l3-9 21-21 6 6-21 21z\" fill=\"#fde49b\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 29l6 6M10 38l3-1-2-2z\" fill=\"#444\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31 11l6 6\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "πουλί": "<path d=\"M10 26c0-8 7-13 15-11 2-5 9-6 12-1l5 2-5 2c1 9-6 18-16 17-6 0-11-4-11-9z\" fill=\"#c9e7c0\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 26c4 4 10 4 13-1\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"15\" r=\"1.4\" fill=\"#222\"/><path d=\"M20 39l-2 4M26 39l1 4\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "καρδιά": "<path d=\"M24 40C10 30 6 23 7 17c1-6 8-9 13-5l4 4 4-4c5-4 12-1 13 5 1 6-3 13-17 23z\" fill=\"#f7b2c4\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "μπαλόνι": "<path d=\"M24 32c-8 0-12-8-12-14s5-11 12-11 12 5 12 11-4 14-12 14z\" fill=\"#d6c9f5\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 32l2 3 2-3M24 35c-3 4 3 6 0 10\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "καραμέλα": "<path d=\"M16 18l-8-5v22l8-5M32 18l8-5v22l-8-5\" fill=\"#fde49b\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"9\" fill=\"#f7b2aa\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 19c4 2 6 6 6 11\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "κύβος": "<path d=\"M24 8l14 7v17l-14 8-14-8V15z\" fill=\"#cfe5f7\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 15l14 7 14-7M24 22v18\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 22l14-7v17l-14 8z\" fill=\"#a9cdec\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "φύλλο": "<path d=\"M10 38C8 22 18 10 39 9c1 19-11 30-29 29z\" fill=\"#b8dea3\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 38c8-9 15-17 24-24\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "βιβλίο": "<path d=\"M24 13c-5-3-11-3-16-1v25c5-2 11-2 16 1 5-3 11-3 16-1V12c-5-2-11-2-16 1z\" fill=\"#fde3c8\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 13v25\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "ήλιος": "<circle cx=\"24\" cy=\"24\" r=\"9\" fill=\"#fde49b\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4.2 4.2M33.3 33.3l4.2 4.2M10.5 37.5l4.2-4.2M33.3 14.7l4.2-4.2\" fill=\"none\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "δέντρο": "<path d=\"M21 30h6v12h-6z\" fill=\"#e3c39d\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 6c-8 0-13 6-12 12-4 3-3 12 5 12h14c8 0 9-9 5-12 1-6-4-12-12-12z\" fill=\"#b8dea3\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>"};
+const PICAL={"μήλα": "μήλο", "αχλάδια": "αχλάδι", "πορτοκάλια": "πορτοκάλι", "μπάλες": "μπάλα", "αστέρια": "αστέρι", "ψάρια": "ψάρι", "λουλούδια": "λουλούδι", "αυτοκίνητα": "αυτοκίνητο", "αμάξι": "αυτοκίνητο", "αμάξια": "αυτοκίνητο", "μολύβια": "μολύβι", "πουλιά": "πουλί", "καρδιές": "καρδιά", "καρδούλα": "καρδιά", "καρδούλες": "καρδιά", "μπαλόνια": "μπαλόνι", "καραμέλες": "καραμέλα", "κύβοι": "κύβος", "κύβους": "κύβος", "τουβλάκι": "κύβος", "τουβλάκια": "κύβος", "φύλλα": "φύλλο", "βιβλία": "βιβλίο", "ήλιοι": "ήλιος", "ήλιους": "ήλιος", "δέντρα": "δέντρο", "μήλο": "μήλο", "αχλάδι": "αχλάδι", "πορτοκάλι": "πορτοκάλι", "μπάλα": "μπάλα", "αστέρι": "αστέρι", "ψάρι": "ψάρι", "λουλούδι": "λουλούδι", "αυτοκίνητο": "αυτοκίνητο", "μολύβι": "μολύβι", "πουλί": "πουλί", "καρδιά": "καρδιά", "μπαλόνι": "μπαλόνι", "καραμέλα": "καραμέλα", "κύβος": "κύβος", "φύλλο": "φύλλο", "βιβλίο": "βιβλίο", "ήλιος": "ήλιος", "δέντρο": "δέντρο"};
+const deacc=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const PICKEY=Object.fromEntries(Object.entries(PICAL).map(([a,k])=>[deacc(a),k]));
+/* € money for counting (owner 14/12): our own simple coins/notes with the value written on them */
+function moneySvg(v,cents){
+ if(cents||v<=2){const lab=cents?v+"λ":v+"€",cu=cents&&v<=5,inner=cents?(cu?"#d08a4e":"#e6c158"):(v===1?"#cfd3d8":"#e6c158"),outer=cents?inner:(v===1?"#e6c158":"#cfd3d8");
+  return `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="${outer}" stroke="#222" stroke-width="2"/><circle cx="24" cy="24" r="${cents?17:14}" fill="${inner}" stroke="#222" stroke-width="1.2"/><text x="24" y="${lab.length>2?29:30}" text-anchor="middle" font-size="${lab.length>2?13:16}" font-weight="800" font-family="system-ui,sans-serif" fill="#222">${lab}</text></svg>`}
+ const col={5:"#b9bcc0",10:"#ef8f86",20:"#86aee0",50:"#f6b26b",100:"#93cf8f",200:"#e9d36a",500:"#c9a6e0"}[v]||"#ddd";
+ return `<svg class="note" viewBox="0 0 84 48" aria-hidden="true"><rect x="2" y="7" width="80" height="34" rx="4" fill="${col}" stroke="#222" stroke-width="2"/><rect x="7" y="12" width="16" height="24" rx="3" fill="#fff" opacity=".55"/><text x="53" y="33" text-anchor="middle" font-size="24" font-weight="800" font-family="system-ui,sans-serif" fill="#222">${v}€</text></svg>`}
+const COINS=[1,2,5,10,20,50],EUROS=[1,2,5,10,20,50,100,200,500];
+function moneyTok(src,M){
+ return src.replace(/\\?\[\s*(\d{1,3})\s*(€|ευρώ|ευρω|e|λ|λεπτά|λεπτα|c|σεντς)\s*(?:[×xXχ*·]\s*(\d{1,2}))?\s*\\?\]/giu,(m,num,u,n)=>{
+  const v=+num,cents=/^(λ|λεπτ|c|σεντ)/i.test(u);if(!(cents?COINS:EUROS).includes(v))return m;
+  const c=Math.max(1,Math.min(+n||1,20));let h="";const one=moneySvg(v,cents);
+  for(let i=0;i<c;i++){if(i&&i%5===0)h+='<i class="gap"></i>';h+=one}
+  M.push(`<span class="pic money" role="img" aria-label="${c} × ${v} ${cents?"λεπτά":"ευρώ"}">${h}</span>`);return`\u0000${M.length-1}\u0000`})}
+function picTok(src,M){
+ src=moneyTok(src,M);
+ return src.replace(/\\?\[\s*([\p{L}]+)\s*(?:[×xXχ*·]\s*(\d{1,2}))?\s*\\?\]/gu,(m,w,n)=>{
+  const d=deacc(w);
+  if(d==="κουτι"||d==="κουτακι"){M.push('<span class="kouti"></span>');return`\u0000${M.length-1}\u0000`}
+  const k=PICKEY[d];if(!k)return m;
+  const c=Math.max(1,Math.min(+n||1,20));let h="";
+  for(let i=0;i<c;i++){if(i&&i%5===0)h+='<i class="gap"></i>';h+=`<svg viewBox="0 0 48 48" aria-hidden="true">${PIC[k]}</svg>`}
+  M.push(`<span class="pic" role="img" aria-label="${c} ${esc(w)}">${h}</span>`);return`\u0000${M.length-1}\u0000`})}
+/* AI answers often write maths in LaTeX (\frac{3}{4}, \(..\), $..$): turn it into real fractions/symbols */
+const TEXSYM={times:"×",div:":",cdot:"·",pm:"±",le:"≤",leq:"≤",ge:"≥",geq:"≥",neq:"≠",ne:"≠",approx:"≈",cdots:"⋯",ldots:"…",dots:"…",quad:" ",qquad:"  ",circ:"°",degree:"°",pi:"π",euro:"€",square:"□",Box:"□",lt:"<",gt:">",rightarrow:"→",to:"→",Rightarrow:"⇒",infty:"∞",ast:"∗",star:"⋆",bullet:"•",colon:":",mid:"|",percent:"%",alpha:"α",beta:"β",gamma:"γ",delta:"δ",epsilon:"ε",varepsilon:"ε",zeta:"ζ",eta:"η",theta:"θ",vartheta:"θ",iota:"ι",kappa:"κ",lambda:"λ",mu:"μ",nu:"ν",xi:"ξ",rho:"ρ",sigma:"σ",tau:"τ",upsilon:"υ",phi:"φ",varphi:"φ",chi:"χ",psi:"ψ",omega:"ω",Gamma:"Γ",Delta:"Δ",Theta:"Θ",Lambda:"Λ",Xi:"Ξ",Pi:"Π",Sigma:"Σ",Phi:"Φ",Psi:"Ψ",Omega:"Ω",int:"∫",iint:"∬",oint:"∮",sum:"Σ",prod:"Π",partial:"∂",nabla:"∇",in:"∈",notin:"∉",ni:"∋",subset:"⊂",subseteq:"⊆",supset:"⊃",cup:"∪",cap:"∩",emptyset:"∅",varnothing:"∅",forall:"∀",exists:"∃",neg:"¬",land:"∧",lor:"∨",wedge:"∧",vee:"∨",Leftrightarrow:"⇔",iff:"⇔",implies:"⇒",leftarrow:"←",Leftarrow:"⇐",leftrightarrow:"↔",rightleftharpoons:"⇌",uparrow:"↑",downarrow:"↓",perp:"⊥",parallel:"∥",angle:"∠",measuredangle:"∡",triangle:"△",equiv:"≡",sim:"∼",simeq:"≃",cong:"≅",propto:"∝",ll:"≪",gg:"≫",mp:"∓",prime:"′",hbar:"ħ",ell:"ℓ",Re:"ℜ",Im:"ℑ",mathbb:"",lim:"lim ",sin:"ημ",cos:"συν",tan:"εφ",cot:"σφ",log:"log",ln:"ln",exp:"exp",max:"max",min:"min"};
+function tex(s){let i=0;
+ const grp=()=>{while(s[i]===" ")i++;if(s[i]==="{"){let d=1,j=i+1;while(j<s.length&&d){if(s[j]==="\\"){j+=2;continue}if(s[j]==="{")d++;else if(s[j]==="}")d--;j++}const r=s.slice(i+1,j-1);i=j;return tex(r)}
+  if(s[i]==="\\"){const m=s.slice(i).match(/^\\([a-zA-Z]+|.)/);i+=m[0].length;return tex(m[0])}return esc(s[i++]||"")};
+ let h="";
+ while(i<s.length){const c=s[i];
+  if(c==="\\"){const m=s.slice(i).match(/^\\([a-zA-Z]+|.)/);const w=m[1];i+=m[0].length;
+   if(/^[dt]?frac$/.test(w)){const a=grp(),b=grp();h+=`<span class="fr"><span class="fn">${a}</span><span class="fd">${b}</span></span>`}
+   else if(w==="vec"||w==="overrightarrow"){h+=`<span class="vec">${grp()}</span>`}
+   else if(w==="hat"||w==="widehat"){h+=grp()+"\u0302"}
+   else if(w==="bar"){h+=`<span style="text-decoration:overline">${grp()}</span>`}
+   else if(w==="mathbb"){const g=grp();h+=({R:"ℝ",N:"ℕ",Z:"ℤ",Q:"ℚ",C:"ℂ"})[g]||g}
+   else if(w==="sqrt"){h+=`√<span class="sq">${grp()}</span>`}
+   else if(w==="boxed"||w==="fbox"){h+=`<span class="bx">${grp()}</span>`}
+   else if(/^(text|textrm|mathrm|textbf|mathbf|textit|mathit|operatorname|mbox|textnormal|underline|overline)$/.test(w)){h+=grp()}
+   else if(w==="hspace"||w==="vspace"){grp();h+=" "}
+   else if(w==="left"||w==="right"||w==="displaystyle"||w==="big"||w==="Big"){}
+   else if(TEXSYM[w])h+=TEXSYM[w];
+   else if(w===","||w===";"||w===":"||w===" "||w==="!")h+=w==="!"?"":" ";
+   else if(w==="\\")h+="<br>";
+   else if(w.length===1)h+=esc(w);
+   else h+=esc(w);
+  }
+  else if(c==="^"){i++;const g=grp();h+=g==="°"?"°":`<sup>${g}</sup>`}
+  else if(c==="_"){const m=s.slice(i).match(/^_{2,}/);if(m){i+=m[0].length;h+='<span class="blank"></span>'}else{i++;h+=`<sub>${grp()}</sub>`}}
+  else if(c==="{"||c==="}"){i++}
+  else if(c==="~"){i++;h+=" "}
+  else{i++;h+=esc(c)}
+ }
+ return h.replace(/(?:\s*_\s*){2,}/g,'<span class="blank"></span>')}
+function mathTok(src,M){
+ const put=x=>{M.push(x);return`\u0000${M.length-1}\u0000`};
+ src=src.replace(/\\\[([\s\S]+?)\\\]|\$\$([\s\S]+?)\$\$|\\\(([\s\S]+?)\\\)/g,(m,a,b,c)=>put(tex(a??b??c)));
+ src=src.replace(/(^|[^\d\w$])\$(\s*)([^$\n]+?)\s*\$(?!\d)/g,(m,p,sp,a)=>(sp?/[\\^_{}]/.test(a):/[\\^_{}=+×\d]/.test(a)||/^[A-Za-zΑ-Ωα-ω]{1,3}(\([a-zα-ω]\))?$/.test(a))?p+put(tex(a)):m);
+ /* bare commands outside delimiters, e.g. 2\frac{1}{3} or 3 \times 4 */
+ src=src.replace(/\\[dt]?frac\s*\{(?:[^{}]|\{[^{}]*\})*\}\s*\{(?:[^{}]|\{[^{}]*\})*\}|\\(?:sqrt|boxed)\s*\{(?:[^{}]|\{[^{}]*\})*\}|\\(?:times|div|cdot|pm|leq?|geq?|neq?|approx|square|Box|dots|ldots|circ)\b/g,m=>put(tex(m)));
+ return src}
+function plainFrac(src,M){ /* maths sheets: 3/4, 35/5, __/8, 3/□ → stacked fraction (not dates like 10/12/2026) */
+ const part=x=>/^(_{2,}|\.{3,}|…)$/.test(x)?'<span class="blank"></span>':esc(x);
+ return src.replace(/(^|[^\d\/.,_])(\d{1,4}|_{2,}|\.{3,}|…|□|\?)\s?\/\s?(\d{1,4}|_{2,}|\.{3,}|…|□|\?)(?![\d\/])/g,(m,p,a,b)=>{
+  if(!/\d/.test(a+b))return m;
+  M.push(`<span class="fr"><span class="fn">${part(a)}</span><span class="fd">${part(b)}</span></span>`);return`${p}\u0000${M.length-1}\u0000`})}
+function md(src){
+ const M=[];let t=mathTok(LV.k==="dim"?picTok(src.replace(/\r/g,""),M):src.replace(/\r/g,""),M);t=unesc(t);if(subj==="Μαθηματικά"||/κλάσμ/i.test(($("#focus")?.value||"")+($("#otherSubj")?.value||"")+t.slice(0,400)))t=plainFrac(t,M);
+ const L=t.split("\n");let h="",list=null,tbl=null;
+ const close=()=>{if(list){h+=`</${list}>`;list=null}if(tbl){h+="</table>";tbl=null}};
+ for(let raw of L){const l=raw.trim();
+  if(!l){close();continue}
+  if(/^\|.*\|$/.test(l)){if(/^\|[\s:|-]+\|$/.test(l))continue;if(list){h+=`</${list}>`;list=null}if(!tbl){h+="<table>";tbl=1}h+="<tr>"+l.slice(1,-1).split("|").map(c=>`<td>${inline(c.trim())}</td>`).join("")+"</tr>";continue}
+  if(tbl){h+="</table>";tbl=null}
+  let m;
+  if(m=l.match(/^(#{1,4})\s+(.*)$/)){close();const k=Math.min(m[1].length,3);h+=`<h${k}>${inline(m[2].replace(/\*\*/g,"").replace(/^(?:[\p{Extended_Pictographic}\u{1F537}-\u{1F539}\uFE0F\u200D]+\s*)+/u,""))}</h${k}>`;continue}
+  if(/^(-{3,}|\*{3,}|_{3,})$/.test(l)){close();continue}
+  if(m=l.match(/^(\d+)[.)]\s+(.*)$/)){if(list!=="ol"){close();h+=`<ol start="${m[1]}">`;list="ol"}h+=`<li>${inline(m[2])}</li>`;continue}
+  if(m=l.match(/^[-*•]\s+(.*)$/)){if(list!=="ul"){close();h+="<ul>";list="ul"}h+=`<li>${inline(m[1])}</li>`;continue}
+  if(list&&/^([α-ωa-d][.)]|\(?[α-δ]\))\s/i.test(l)){h=h.replace(/<\/li>$/,`<br>${inline(l)}</li>`);continue}
+  close();h+=`<p>${inline(l)}</p>`;
+ }
+ close();return h.replace(/\u0000(\d+)\u0000/g,(m,k)=>M[k]);
+}
+function render(){
+ const a=$("#answer").value;if(!a.trim()){$("#sheet").innerHTML="";return}
+ stepDone(2);
+ const parts=a.split(/^\s*(?:#+\s*)?\**\s*ΛΥΣΕΙΣ\s*\**:?\s*$/m);
+ /* name/date lines are printed in our own header, so drop the AI's copies */
+ const clean=parts[0].split("\n").filter(l=>!(/^[\s*#>-]*(Όνομα|Ονοματεπώνυμο|Ημερομηνία|Ημ\/νία|Τμήμα|Βαθμός)\s*:/i.test(l)&&l.length<120)).join("\n");
+ let body=md(clean);
+ if(!/<h1/.test(body))body=body.replace(/^<(h2|h3|p)>(.*?)<\/\1>/,"<h1>$2</h1>");
+ let title="";body=body.replace(/<h1>(.*?)<\/h1>/,(m,x)=>{title=x;return""});
+ const school=$("#school").value.trim(),kind=(TYPES.find(t=>t[0]===type)||[,""])[1];
+ $("#sheet").innerHTML=`<header class="shd"><div class="shd-top"><span>${esc(school||"Σχολείο: ____________________")}</span><span>${esc(G[grade-1])} ${LV.n}${subj&&subj!=="Άλλο"?" · "+esc(subj):""}</span></div>`+
+  `<div class="shd-kind">${esc(kind)}</div><h1>${title||"Φύλλο εργασίας"}</h1>`+
+  `<div class="shd-f"><span class="f1">Όνομα:<i></i></span><span class="f2">Ημερομηνία:<i></i></span><span class="score"><i></i><small>Βαθμός</small></span></div></header>`+
+  `<div class="shb">${body}</div>`+(parts[1]?`<div class="sol"><h2>Λύσεις</h2>${md(parts.slice(1).join("\n"))}</div>`:"");
+ /* answer choices α) β) γ) as a clean option list */
+ $("#sheet").classList.toggle("g12",LV.k==="dim"&&grade<=2);$("#sheet").classList.toggle("g34",LV.k==="dim"&&(grade===3||grade===4));
+ $("#sheet").querySelectorAll("ul").forEach(u=>{const li=[...u.children];if(li.length&&li.every(x=>/^\s*\(?[α-ωa-dΑ-Δ][.)]\s/.test(x.textContent)))u.classList.add("opts")});
+}
+
+wipe();drawGrades();drawSubjects();drawTypes();drawAI();build();
+/* stepper: which step is on screen, which are done */
+{const links=[...document.querySelectorAll(".stepper a")],secs=["s1","s2","s3"].map(i=>document.getElementById(i).closest("section"));
+ const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const k=secs.indexOf(en.target);links.forEach((l,i)=>i===k?l.setAttribute("aria-current","step"):l.removeAttribute("aria-current"))}})},{rootMargin:"-45% 0px -50% 0px"});
+ secs.forEach(s=>io.observe(s));
+ window.stepDone=k=>{links[k]?.classList.add("done");secs[k]?.classList.add("done")};
+ stepDone(0);}
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c73b5918d68d44d88c0d99bdba3454a9"}'></script><!-- End Cloudflare Web Analytics --></body>
+</html>
