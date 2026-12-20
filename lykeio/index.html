@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Διαγωνίσματα για το Λύκειο και τις Πανελλαδικές με τεχνητή νοημοσύνη: Βοηθός Καθηγητή</title>
-<meta name="description" content="Δωρεάν εργαλείο για καθηγητές Λυκείου: διάλεξε τάξη, μάθημα και κεφάλαιο και φτιάξε σε ένα λεπτό διαγώνισμα τύπου Πανελλαδικών (Θέματα Α-Δ), τεστ, φύλλο εργασίας ή επανάληψη με ChatGPT, Claude, Gemini και άλλες δωρεάν τεχνητές νοημοσύνες.">
+<meta name="description" content="Δωρεάν εργαλείο για καθηγητές Λυκείου: διάλεξε τάξη, μάθημα και ένα ή περισσότερα κεφάλαια και φτιάξε σε ένα λεπτό διαγώνισμα τύπου Πανελλαδικών (Θέματα Α-Δ), τεστ, φύλλο εργασίας ή επανάληψη με ChatGPT, Claude, Gemini και άλλες δωρεάν τεχνητές νοημοσύνες.">
 <link rel="canonical" href="https://ktsiminakis.github.io/lykeio/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Βοηθός Καθηγητή Λυκείου: διαγωνίσματα τύπου Πανελλαδικών σε ένα λεπτό">
-<meta property="og:description" content="Τάξη, μάθημα, κεφάλαιο → έτοιμο διαγώνισμα ή φύλλο εργασίας για το Λύκειο με τη δωρεάν τεχνητή νοημοσύνη που προτιμάς.">
+<meta property="og:description" content="Τάξη, μάθημα, κεφάλαια → έτοιμο διαγώνισμα ή φύλλο εργασίας για το Λύκειο με τη δωρεάν τεχνητή νοημοσύνη που προτιμάς.">
 <meta property="og:url" content="https://ktsiminakis.github.io/lykeio/">
 <meta property="og:locale" content="el_GR">
 <meta property="og:image" content="https://ktsiminakis.github.io/daskales/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -150,6 +150,14 @@ legend,.lbl{font-weight:650;font-size:14.5px;color:var(--muted);margin-bottom:9p
 .types input:focus-visible+.t{outline:3px solid var(--sun);outline-offset:2px}
 
 /* fields */
+.chaps{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--field);padding:6px;overscroll-behavior:contain}
+.chaps .gh{font-weight:700;font-size:13px;color:var(--muted);padding:10px 10px 2px}
+.chaps label{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:9px;cursor:pointer;font-size:15.5px;line-height:1.35;min-height:44px;box-sizing:border-box}
+.chaps label:hover{background:var(--hover)}
+.chaps input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--accent)}
+.chaps label:has(input:checked){background:var(--accent-soft);font-weight:650}
+.chapnote{margin:8px 2px 0;font-size:14px;color:var(--muted);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.chapnote button{font:inherit;font-size:14px;color:var(--link);background:none;border:0;padding:6px 4px;cursor:pointer;text-decoration:underline}
 select,input[type=text],textarea{width:100%;font:inherit;color:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--field);min-height:48px}
 select:hover,input[type=text]:hover,textarea:hover{border-color:light-dark(#c9c1ad,#3c4f44)}
 select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in oklab,var(--sun) 60%,transparent);border-color:var(--link)}
@@ -446,7 +454,7 @@ input[type=text],select,textarea{background:light-dark(rgba(255,255,255,.85),rgb
    <div>
     <span class="eyebrow"><i></i>Δωρεάν · χωρίς εγγραφή · Α΄ έως Γ΄ Λυκείου</span>
     <h1>Διαγωνίσματα για το Λύκειο και τις Πανελλαδικές, <em>σε ένα λεπτό</em></h1>
-    <p class="lead">Διάλεξε τάξη, μάθημα και κεφάλαιο του σχολικού βιβλίου. Ο βοηθός γράφει την εντολή, τη στέλνει στη δωρεάν τεχνητή νοημοσύνη που προτιμάς και σου δίνει καθαρό φύλλο Α4.</p>
+    <p class="lead">Διάλεξε τάξη, μάθημα και ένα ή περισσότερα κεφάλαια του σχολικού βιβλίου. Ο βοηθός γράφει την εντολή, τη στέλνει στη δωρεάν τεχνητή νοημοσύνη που προτιμάς και σου δίνει καθαρό φύλλο Α4.</p>
     <div class="cta"><a class="go" href="#s1">Ξεκίνα τώρα <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a class="sec" href="#pos">Πώς δουλεύει</a></div>
     <ul class="stats"><li><b>31</b><span>σχολικά βιβλία</span></li><li><b>9</b><span>είδη υλικού</span></li><li><b>9</b><span>δωρεάν AI</span></li></ul>
    </div>
@@ -487,8 +495,9 @@ input[type=text],select,textarea{background:light-dark(rgba(255,255,255,.85),rgb
 
   <div class="row">
    <div id="chapBox">
-    <label class="lbl" for="chapter"><i class="sub">γ</i>Κεφάλαιο του βιβλίου</label>
-    <select id="chapter" name="chapter"></select>
+    <div class="lbl" id="chapLbl"><i class="sub">γ</i>Κεφάλαια του βιβλίου <span class="opt">(ένα ή περισσότερα)</span></div>
+    <div class="chaps" id="chapter" role="group" aria-labelledby="chapLbl"></div>
+    <p class="chapnote"><span id="chapCount">Κανένα επιλεγμένο: όλο το βιβλίο</span> <button type="button" id="chapClear" hidden>Καθαρισμός</button></p>
    </div>
    <div id="otherBox" hidden>
     <label class="lbl" for="otherSubj"><i class="sub">γ</i>Μάθημα και θέμα</label>
@@ -663,10 +672,13 @@ function drawGrades(){$("#grades").innerHTML=G.map((g,i)=>radio("g",i+1,g,grade=
 function drawSubjects(){const s=subjects();if(subj!=="Άλλο"&&!s.includes(subj))subj=s[0];$("#subjects").innerHTML=[...s,"Άλλο"].map(x=>radio("s",x,x,subj==x)).join("");drawChapters()}
 function drawChapters(){
  const other=subj==="Άλλο";$("#chapBox").hidden=other;$("#otherBox").hidden=!other;if(other)return;
- const b=DATA.find(b=>b.g==grade&&b.s==subj);let h='<option value="">Όλο το βιβλίο / γενική επανάληψη</option>';
- b.gr.forEach((g,gi)=>{const o=g.c.map((c,ci)=>`<option value="${gi}:${ci}">${esc(c)}</option>`).join("");h+=g.h?`<optgroup label="${esc(g.h)}">${o}</optgroup>`:o});
- $("#chapter").innerHTML=h;if(st.ch&&st.g==grade&&st.s==subj)$("#chapter").value=st.ch;
+ const b=DATA.find(b=>b.g==grade&&b.s==subj);let h="";
+ const pre=(st.ch&&st.g==grade&&st.s==subj)?String(st.ch).split(","):[];
+ b.gr.forEach((g,gi)=>{if(g.h)h+=`<div class="gh">${esc(g.h)}</div>`;h+=g.c.map((c,ci)=>`<label><input type="checkbox" name="ch" value="${gi}:${ci}"${pre.includes(gi+":"+ci)?" checked":""}><span>${esc(c)}</span></label>`).join("")});
+ $("#chapter").innerHTML=h;$("#chapter").scrollTop=0;chapInfo();
 }
+function chosen(){return [...document.querySelectorAll('#chapter input[name=ch]:checked')].map(i=>i.value)}
+function chapInfo(){const n=chosen().length;$("#chapCount").textContent=n?(n==1?"1 κεφάλαιο επιλεγμένο":n+" κεφάλαια επιλεγμένα"):"Κανένα επιλεγμένο: όλο το βιβλίο";$("#chapClear").hidden=!n}
 function drawTypes(){$("#types").innerHTML=TYPES.map(([v,t,s])=>`<label><input type="radio" name="t" value="${v}"${type==v?" checked":""}><span class="t"><svg viewBox="0 0 24 24" aria-hidden="true">${I[v]}</svg><strong>${t}</strong><small>${s}</small></span></label>`).join("")}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
@@ -674,10 +686,13 @@ function build(){
  const n=$("#count").value, lvl=$("#level").value, age=`${grade+LV.age}-${grade+LV.age+1}`, gname=G[grade-1]+" "+LV.n;
  let where, chapName="";
  if(subj==="Άλλο"){where=`Μάθημα/θέμα: ${$("#otherSubj").value.trim()||"(γράψε το μάθημα και το θέμα)"}.`;chapName=$("#otherSubj").value.trim()}
- else{const b=DATA.find(b=>b.g==grade&&b.s==subj),v=$("#chapter").value;
+ else{const b=DATA.find(b=>b.g==grade&&b.s==subj),v=chosen();
   const peap=/peapABC/.test(b.src);
-  if(v){const [gi,ci]=v.split(":").map(Number),g=b.gr[gi];chapName=g.c[ci].replace(/^\d+(\.\d+)?\.?\s*/,"");where=peap?`Μάθημα: Αγγλικά ${gname} (πρόγραμμα ΠΕΑΠ, χωρίς σχολικό βιβλίο), θέμα «${chapName}».`:`Μάθημα: ${subj}. Σχολικό βιβλίο «${subj} ${gname}» (ebooks.edu.gr)${g.h?", "+g.h:""}, κεφάλαιο «${chapName}».`}
-  else{where=peap?`Μάθημα: Αγγλικά ${gname} (πρόγραμμα ΠΕΑΠ, χωρίς σχολικό βιβλίο): επανάληψη των βασικών λέξεων της χρονιάς.`:`Μάθημα: ${subj}. Όλη η ύλη του σχολικού βιβλίου «${subj} ${gname}» (ebooks.edu.gr).`;chapName=peap?"Όλα τα θέματα":"Όλο το βιβλίο"}}
+  const cs=v.map(x=>{const [gi,ci]=x.split(":").map(Number),g=b.gr[gi];return {h:g.h,n:g.c[ci].replace(/^\d+(\.\d+)?\.?\s*/,"")}});
+  if(cs.length===1){const g=cs[0];chapName=g.n;where=peap?`Μάθημα: Αγγλικά ${gname} (πρόγραμμα ΠΕΑΠ, χωρίς σχολικό βιβλίο), θέμα «${chapName}».`:`Μάθημα: ${subj}. Σχολικό βιβλίο «${subj} ${gname}» (ebooks.edu.gr)${g.h?", "+g.h:""}, κεφάλαιο «${chapName}».`}
+  else if(cs.length>1){const grp=[];cs.forEach(c=>{const h=peap?"":(c.h||"");let x=grp.find(g=>g.h===h);if(!x)grp.push(x={h,n:[]});x.n.push(`«${c.n}»`)});const list=grp.map(g=>(g.h?g.h+": ":"")+g.n.join(", ")).join("· ");chapName=cs.length+" κεφάλαια";
+   where=(peap?`Μάθημα: Αγγλικά ${gname} (πρόγραμμα ΠΕΑΠ, χωρίς σχολικό βιβλίο), θέματα: ${list}.`:`Μάθημα: ${subj}. Σχολικό βιβλίο «${subj} ${gname}» (ebooks.edu.gr), κεφάλαια: ${list}.`)+` Η ύλη είναι ΜΟΝΟ αυτά τα ${cs.length} κεφάλαια: μοίρασε τις ερωτήσεις περίπου ισόποσα σε όλα και μη βάλεις τίποτα από άλλα κεφάλαια.`}
+  if(!v.length){where=peap?`Μάθημα: Αγγλικά ${gname} (πρόγραμμα ΠΕΑΠ, χωρίς σχολικό βιβλίο): επανάληψη των βασικών λέξεων της χρονιάς.`:`Μάθημα: ${subj}. Όλη η ύλη του σχολικού βιβλίου «${subj} ${gname}» (ebooks.edu.gr).`;chapName=peap?"Όλα τα θέματα":"Όλο το βιβλίο"}}
  const focus=$("#focus").value.trim(), text=$("#text").value.trim();
  const T={
   test:`ένα τεστ αξιολόγησης με ${n} ερωτήσεις. Βάλε ποικιλία: σωστό-λάθος, πολλαπλή επιλογή, συμπλήρωση κενών, αντιστοίχιση και σύντομη απάντηση. Γράψε δίπλα σε κάθε ερώτηση πόσες μονάδες έχει (σύνολο 20).`,
@@ -745,6 +760,7 @@ document.addEventListener("click",async e=>{
  if(a){stepDone(1);if(a.dataset.paste){copy($("#prompt").value);toast("Η εντολή αντιγράφηκε. Στη σελίδα που άνοιξε: πάτα στο κουτί και Ctrl+V.")}return}
  const ct=e.target.closest("#copyTop");
  if(ct){const ok=await copy($("#prompt").value),tip=$("#copyTip");if(ok){flag(ct);stepDone(1)}ct.querySelector(".lab").textContent=ok?"Αντιγράφηκε!":"Αντιγραφή εντολής";tip.textContent="";requestAnimationFrame(()=>tip.textContent=ok?"Τώρα επικόλληση (Ctrl+V) στην τεχνητή νοημοσύνη":"Επίλεξε το κείμενο και αντέγραψέ το");clearTimeout(tip._t);tip._t=setTimeout(()=>{tip.textContent="";ct.querySelector(".lab").textContent="Αντιγραφή εντολής"},2500);return}
+ if(e.target.closest("#chapClear")){document.querySelectorAll("#chapter input:checked").forEach(i=>i.checked=false);chapInfo();build();return}
  const c=e.target.closest("#copy");
  if(c){const ok=await copy($("#prompt").value);if(ok){flag(c);stepDone(1)}toast(ok?"Η εντολή αντιγράφηκε.":"Επίλεξε το κείμενο και αντέγραψέ το.")}
  if(e.target.closest("#print")){if(!$("#answer").value.trim()){toast("Επικόλλησε πρώτα την απάντηση.");$("#answer").focus();return}window.print()}
@@ -752,6 +768,7 @@ document.addEventListener("click",async e=>{
 document.addEventListener("change",e=>{
  if(e.target.name==="g"){grade=+e.target.value;const c=$("#count");if(LV.k==="dim"&&grade<=2&&c.value==="10")c.value=6;else if(grade>2&&c.value==="6")c.value=10;$("#countOut").textContent=c.value;drawSubjects()}
  if(e.target.name==="s"){subj=e.target.value;drawChapters()}
+ if(e.target.name==="ch")chapInfo();
  if(e.target.name==="t")type=e.target.value;
  if(e.target.id==="showSol")$("#sheet").classList.toggle("nosol",!e.target.checked);
  build();
