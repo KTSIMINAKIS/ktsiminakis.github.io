@@ -181,7 +181,7 @@ footer a{color:var(--muted)}
  </section>
  <section class="card" id="ycard" hidden aria-labelledby="yh">
   <h2 id="yh">Όλα τα θέματα, χρονιά προς χρονιά</h2>
-  <p class="hint">Κάθε link ανοίγει την ίδια σελίδα στο επίσημο αρχείο του Εθνικού Οργανισμού Εξετάσεων. Το «Λύσεις βήμα βήμα» δίνει στο ChatGPT ολόκληρο το θέμα και ζητά αναλυτικές λύσεις, που μπορεί να τις εξηγήσει και ο γονιός.</p>
+  <p class="hint">Κάθε link ανοίγει την ίδια σελίδα στο επίσημο αρχείο του Εθνικού Οργανισμού Εξετάσεων. Το «Λύσεις βήμα βήμα» δίνει στο ChatGPT ολόκληρο το θέμα και ζητά αναλυτικές λύσεις, που μπορεί να τις εξηγήσει και ο γονιός. <strong>Δύο προσοχές:</strong> τα σχήματα και οι εικόνες δεν περνάνε με την αντιγραφή, οπότε αν το θέμα έχει σχήματα ανέβασε στο AI και φωτογραφία της σελίδας (από το «Θέμα ↗»). Και το AI κάνει λάθη: έλεγξε τις λύσεις με το σχολικό βιβλίο ή τον καθηγητή.</p>
   <div style="overflow-x:auto"><table><thead><tr><th>Χρονιά</th><th>Εξέταση</th><th>Μάθημα</th><th></th></tr></thead><tbody id="ylist"></tbody></table></div>
  </section>
  <section class="card" id="aicard" hidden aria-labelledby="aih">
@@ -263,20 +263,21 @@ function solvePrompt(e){const txt=e.x.length>14000?e.x.slice(0,14000)+"\n[…τ�
 - Σε κάθε ερώτημα: την απάντηση, όλα τα βήματα με αιτιολόγηση και τον ορισμό, τύπο ή κανόνα του σχολικού βιβλίου που χρησιμοποιείται.
 - Γράψε πού δίνονται οι μονάδες και τα συνηθισμένα λάθη που κοστίζουν μονάδες.
 - Μετά από κάθε θέμα, μια σύντομη «Εξήγηση με απλά λόγια», ώστε να μπορεί να το εξηγήσει στο παιδί και ένας γονιός.
-- Γράψε σε σωστά ελληνικά. Αν δεν είσαι σίγουρος για κάτι, γράψ' το καθαρά.
+- ΣΧΗΜΑΤΑ: εικόνες, σχήματα, γραφικές παραστάσεις και πίνακες ΔΕΝ υπάρχουν σε αυτό το κείμενο. Αν κάποιο ερώτημα τα χρειάζεται, ΜΗ μαντέψεις: λύσε πρώτα όσα μπορείς και μετά ζήτα μου να σου στείλω φωτογραφία ή το PDF της σελίδας με το σχήμα, για να λύσεις και τα υπόλοιπα.
+- Πριν απαντήσεις, έλεγξε ξανά κάθε απάντηση με το σχολικό βιβλίο (σωστή επιλογή, σωστές πράξεις, σωστές μονάδες). Γράψε σε σωστά ελληνικά, χωρίς LaTeX. Αν δεν είσαι σίγουρος για κάτι, γράψ' το καθαρά.
 
 ΤΟ ΘΕΜΑ:
 """
 ${txt}
 """`}
 function drawAI(){$("#ai").innerHTML=`<a class="main" href="${chat(mustPrompt())}" target="_blank" rel="noopener">«Πρέπει να ξέρω»: ${esc(S.name)} ↗</a><button type="button" id="cpMust">Μόνο αντιγραφή εντολής</button>`}
-let tt;function toast(m){const t=$("#toast");t.textContent=m;try{t.showPopover()}catch(_){}clearTimeout(tt);tt=setTimeout(()=>{try{t.hidePopover()}catch(_){}},3200)}
+let tt;function toast(m,ms=3200){const t=$("#toast");t.textContent=m;try{t.showPopover()}catch(_){}clearTimeout(tt);tt=setTimeout(()=>{try{t.hidePopover()}catch(_){}},ms)}
 document.addEventListener("click",async e=>{
  const f=e.target.closest("[data-f]");if(f){field=+f.dataset.f;drawFields();const first=FIELDS[field][2].find(s=>s!=="glossa");load(first);return}
  const s=e.target.closest("[data-s]");if(s){load(s.dataset.s);return}
  const c=e.target.closest("[data-q]");if(c){$("#q").value=c.dataset.l;search(c.dataset.q,c.dataset.l);return}
  const sv=e.target.closest("[data-solve]");if(sv){const ex=S.ex[+sv.dataset.solve];let ok=false;try{await navigator.clipboard.writeText(solvePrompt(ex));ok=true}catch(_){}
-  window.open("https://chatgpt.com/","_blank","noopener");toast(ok?"Το θέμα και η εντολή αντιγράφηκαν. Στο ChatGPT πάτα στο κουτί και Ctrl+V (κινητό: παρατεταμένο πάτημα → Επικόλληση).":"Δεν έγινε αντιγραφή. Δοκίμασε ξανά.");return}
+  window.open("https://chatgpt.com/","_blank","noopener");toast(ok?"Αντιγράφηκε. Στο ChatGPT πάτα στο κουτί και Ctrl+V (κινητό: παρατεταμένο πάτημα → Επικόλληση). Αν το θέμα έχει σχήματα, ανέβασε και φωτογραφία της σελίδας από το «Θέμα ↗».":"Δεν έγινε αντιγραφή. Δοκίμασε ξανά.",9000);return}
  if(e.target.closest("#cpMust")){try{await navigator.clipboard.writeText(mustPrompt());toast("Η εντολή αντιγράφηκε.")}catch(_){toast("Δεν έγινε αντιγραφή.")}}
 });
 function typed(v){const t=TERMS[S.s].find(t=>fold(t[0])===fold(v.trim()));return t?[t[1],t[0]]:[v]}
