@@ -181,7 +181,7 @@ footer a{color:var(--muted)}
  </section>
  <section class="card" id="ycard" hidden aria-labelledby="yh">
   <h2 id="yh">Όλα τα θέματα, χρονιά προς χρονιά</h2>
-  <p class="hint">Κάθε link ανοίγει την ίδια σελίδα στο επίσημο αρχείο του Εθνικού Οργανισμού Εξετάσεων.</p>
+  <p class="hint">Κάθε link ανοίγει την ίδια σελίδα στο επίσημο αρχείο του Εθνικού Οργανισμού Εξετάσεων. Το «Λύσεις βήμα βήμα» δίνει στο ChatGPT ολόκληρο το θέμα και ζητά αναλυτικές λύσεις, που μπορεί να τις εξηγήσει και ο γονιός.</p>
   <div style="overflow-x:auto"><table><thead><tr><th>Χρονιά</th><th>Εξέταση</th><th>Μάθημα</th><th></th></tr></thead><tbody id="ylist"></tbody></table></div>
  </section>
  <section class="card" id="aicard" hidden aria-labelledby="aih">
@@ -252,16 +252,31 @@ function search(q,label){
  $("#res").innerHTML=rows.slice(0,12).join("")+(rows.length>12?`<button type="button" class="more" id="moreBtn">Δείξε και τις υπόλοιπες ${rows.length-12}</button>`:"");
  const mb=$("#moreBtn");if(mb)mb.onclick=()=>{mb.remove();$("#res").insertAdjacentHTML("beforeend",rows.slice(12).join(""))};
 }
-function drawYears(){$("#ylist").innerHTML=[...S.ex].sort((a,b)=>b.y-a.y||a.p-b.p).map(e=>`<tr><td>${e.y}</td><td>${esc(e.k)}<br><small style="color:var(--muted)">${e.d}</small></td><td>${esc(e.t||"")}</td><td><a href="${S.pdf}#page=${e.p}" target="_blank" rel="noopener">Θέμα ↗</a><br><a class="tbtn" href="${chat(likePrompt(e))}" target="_blank" rel="noopener">Διαγώνισμα σαν αυτό ↗</a></td></tr>`).join("")}
+function drawYears(){$("#ylist").innerHTML=[...S.ex].sort((a,b)=>b.y-a.y||a.p-b.p).map(e=>`<tr><td>${e.y}</td><td>${esc(e.k)}<br><small style="color:var(--muted)">${e.d}</small></td><td>${esc(e.t||"")}</td><td><a href="${S.pdf}#page=${e.p}" target="_blank" rel="noopener">Θέμα ↗</a><br><button type="button" class="tbtn" data-solve="${S.ex.indexOf(e)}">Λύσεις βήμα βήμα</button><br><a class="tbtn" href="${chat(likePrompt(e))}" target="_blank" rel="noopener">Διαγώνισμα σαν αυτό ↗</a></td></tr>`).join("")}
 function chat(p){return "https://chatgpt.com/?q="+encodeURIComponent(p)}
 function mustPrompt(){return `Είσαι έμπειρος καθηγητής που προετοιμάζει μαθητές Γ΄ Λυκείου για τις Πανελλήνιες στο μάθημα «${S.name}» (Ομάδα Προσανατολισμού / ΓΕΛ). Φτιάξε μια λίστα «πρέπει να ξέρω» για την εξεταστέα ύλη: ορισμούς, θεωρήματα/νόμους/κανόνες, αποδείξεις ή ερμηνείες που ζητούνται συχνά, και τα πιο συνηθισμένα λάθη. Χώρισε ανά κεφάλαιο του σχολικού βιβλίου. Γράψε σε απλά, σωστά ελληνικά, σύντομα, σαν σημειώσεις επανάληψης. Μην επινοείς χρονιές ή θέματα. Στο τέλος γράψε: «Έλεγξε την εξεταστέα ύλη της χρονιάς σου».`}
 function likePrompt(e){return `Είσαι έμπειρος καθηγητής Πανελληνίων. Φτιάξε ένα ΝΕΟ διαγώνισμα στο μάθημα «${S.name}» για Γ΄ Λυκείου, στην ίδια μορφή, δυσκολία και βαθμολογία με το επίσημο θέμα των Πανελληνίων της ${e.d} (${e.k}). Η μορφή του επίσημου θέματος είναι εδώ: ${S.pdf}#page=${e.p} (αν δεν μπορείς να ανοίξεις το link, χρησιμοποίησε τη συνηθισμένη μορφή των Πανελληνίων στο μάθημα). Μην αντιγράψεις τις ερωτήσεις του: γράψε καινούργιες, μέσα στην τωρινή εξεταστέα ύλη. Γράψε τις μονάδες σε κάθε ερώτημα. Στο τέλος, σε δική της γραμμή, γράψε ΛΥΣΕΙΣ και μετά σύντομες λύσεις.`}
+function solvePrompt(e){const txt=e.x.length>14000?e.x.slice(0,14000)+"\n[…το υπόλοιπο στο επίσημο αρχείο]":e.x;
+ return `Είσαι έμπειρος καθηγητής που προετοιμάζει μαθητές για τις Πανελλήνιες. Παρακάτω είναι το επίσημο θέμα των Πανελληνίων στο μάθημα «${S.name}» (${e.d}, ${e.k}${e.t?", "+e.t:""}). Το κείμενο βγήκε αυτόματα από το επίσημο αρχείο, οπότε τύποι, κλάσματα ή σχήματα μπορεί να έχουν χαλάσει: αν κάτι δεν είναι καθαρό, πες το και δες το επίσημο θέμα εδώ: ${S.pdf}#page=${e.p}
+
+Λύσε ΟΛΑ τα θέματα, με τη σειρά, αναλυτικά και βήμα βήμα, όπως θα τα έλυνε ο καθηγητής στον πίνακα:
+- Σε κάθε ερώτημα: την απάντηση, όλα τα βήματα με αιτιολόγηση και τον ορισμό, τύπο ή κανόνα του σχολικού βιβλίου που χρησιμοποιείται.
+- Γράψε πού δίνονται οι μονάδες και τα συνηθισμένα λάθη που κοστίζουν μονάδες.
+- Μετά από κάθε θέμα, μια σύντομη «Εξήγηση με απλά λόγια», ώστε να μπορεί να το εξηγήσει στο παιδί και ένας γονιός.
+- Γράψε σε σωστά ελληνικά. Αν δεν είσαι σίγουρος για κάτι, γράψ' το καθαρά.
+
+ΤΟ ΘΕΜΑ:
+"""
+${txt}
+"""`}
 function drawAI(){$("#ai").innerHTML=`<a class="main" href="${chat(mustPrompt())}" target="_blank" rel="noopener">«Πρέπει να ξέρω»: ${esc(S.name)} ↗</a><button type="button" id="cpMust">Μόνο αντιγραφή εντολής</button>`}
 let tt;function toast(m){const t=$("#toast");t.textContent=m;try{t.showPopover()}catch(_){}clearTimeout(tt);tt=setTimeout(()=>{try{t.hidePopover()}catch(_){}},3200)}
 document.addEventListener("click",async e=>{
  const f=e.target.closest("[data-f]");if(f){field=+f.dataset.f;drawFields();const first=FIELDS[field][2].find(s=>s!=="glossa");load(first);return}
  const s=e.target.closest("[data-s]");if(s){load(s.dataset.s);return}
  const c=e.target.closest("[data-q]");if(c){$("#q").value=c.dataset.l;search(c.dataset.q,c.dataset.l);return}
+ const sv=e.target.closest("[data-solve]");if(sv){const ex=S.ex[+sv.dataset.solve];let ok=false;try{await navigator.clipboard.writeText(solvePrompt(ex));ok=true}catch(_){}
+  window.open("https://chatgpt.com/","_blank","noopener");toast(ok?"Το θέμα και η εντολή αντιγράφηκαν. Στο ChatGPT πάτα στο κουτί και Ctrl+V (κινητό: παρατεταμένο πάτημα → Επικόλληση).":"Δεν έγινε αντιγραφή. Δοκίμασε ξανά.");return}
  if(e.target.closest("#cpMust")){try{await navigator.clipboard.writeText(mustPrompt());toast("Η εντολή αντιγράφηκε.")}catch(_){toast("Δεν έγινε αντιγραφή.")}}
 });
 function typed(v){const t=TERMS[S.s].find(t=>fold(t[0])===fold(v.trim()));return t?[t[1],t[0]]:[v]}

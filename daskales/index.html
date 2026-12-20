@@ -253,6 +253,8 @@ details.more summary{cursor:pointer;font-weight:600}
 #sheet td,#sheet th{border:1px solid #888;padding:5px 7px;text-align:left}
 #sheet .sol{break-before:page;border-top:2px dashed #aaa;margin-top:22px;padding-top:12px;font-size:14px;color:#333}
 #sheet.nosol .sol{display:none}
+.solrow{margin-top:18px;max-width:560px}
+#sheet .sol p,#sheet .sol li{line-height:1.5}
 
 .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .books div{background:var(--field);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
@@ -527,8 +529,15 @@ input[type=text],select,textarea{background:light-dark(rgba(255,255,255,.85),rgb
    </div>
   </div>
 
+  <div class="solrow">
+   <label class="lbl" for="sol">Λύσεις</label>
+   <select id="sol" name="sol">
+    <option value="full" selected>Αναλυτικές, βήμα βήμα: να τις εξηγεί και ο γονιός</option>
+    <option value="short">Μόνο οι σωστές απαντήσεις (για τον δάσκαλο)</option>
+    <option value="none">Χωρίς λύσεις</option>
+   </select>
+  </div>
   <div class="checks" style="margin-top:18px">
-   <label><input type="checkbox" id="sol" checked> Λύσεις για τον δάσκαλο</label>
    <label><input type="checkbox" id="easy"> Προσαρμογή για παιδιά με μαθησιακές δυσκολίες</label>
    <label><input type="checkbox" id="fun"> Πιο παιχνιδιάρικο ύφος</label>
   </div>
@@ -562,7 +571,7 @@ input[type=text],select,textarea{background:light-dark(rgba(255,255,255,.85),rgb
   <textarea id="answer" autocomplete="off" placeholder="Επικόλληση απάντησης…" style="min-height:140px"></textarea>
   <div class="row" style="margin-top:14px">
    <div><label class="lbl" for="school">Σχολείο <span class="opt">(προαιρετικό)</span></label><input type="text" id="school" autocomplete="off" placeholder="π.χ. 2ο Δημοτικό Σχολείο"></div>
-   <div class="checks" style="align-items:end"><label><input type="checkbox" id="showSol"> Να τυπωθούν και οι λύσεις (σε χωριστή σελίδα)</label></div>
+   <div class="checks" style="align-items:end"><label><input type="checkbox" id="showSol"> Δείξε και τύπωσε τις λύσεις (σε χωριστή σελίδα)</label></div>
   </div>
   <div class="bar"><button class="btn" id="print" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Εκτύπωση ή PDF</button></div>
   <div class="desk"><div id="sheet" class="nosol"></div></div>
@@ -596,6 +605,10 @@ const DATA=[{"g":1,"s":"Γλώσσα","src":"https://ebooks.edu.gr/ebooks/v/html
 const LV={k:"dim",n:"Δημοτικού",age:5,role:"δάσκαλος δημοτικού σχολείου",who:"παιδιά",def:3};/*LV*/
 const G=["Α΄","Β΄","Γ΄","Δ΄","Ε΄","ΣΤ΄"];/*G*/
 function lvRules(){return ""}/*LVR*/
+function solRules(){ /* how the step-by-step solutions should sound, per school level */
+ if(LV.k==="dim")return `\n- Στις εξηγήσεις: απλή καθημερινή γλώσσα, χωρίς όρους που δεν ξέρει ο γονιός (αν χρειαστεί όρος του βιβλίου, εξήγησέ τον με μια φράση). Δώσε ένα παράδειγμα από την καθημερινή ζωή ή με αντικείμενα (μήλα, κέρματα, μολύβια) και στο τέλος κάθε άσκησης μια σύντομη συμβουλή «Πώς να το πείτε στο παιδί».`;
+ if(LV.k==="gymnasio")return `\n- Στις εξηγήσεις: εξήγησε με απλά λόγια τους όρους του βιβλίου που χρειάζονται, δείξε τη μέθοδο ώστε το παιδί να λύνει μόνο του παρόμοιες ασκήσεις, και γράψε σε κάθε άσκηση μια σύντομη «Συμβουλή για τον γονιό».`;
+ return `\n- Στις εξηγήσεις: πλήρης λύση, όπως θα τη βαθμολογούσε ο καθηγητής, με αιτιολόγηση σε κάθε βήμα και τον ορισμό, τύπο ή κανόνα του σχολικού βιβλίου που χρησιμοποιείται. Γράψε πού δίνονται οι μονάδες και τα λάθη που κοστίζουν μονάδες. Στο τέλος κάθε άσκησης, μια σύντομη «Εξήγηση με απλά λόγια» για τον γονιό.`}
 const I={
  test:'<path d="M9 4h6v3H9z"/><path d="M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2"/><path d="M8.5 12l2 2 4-4M8.5 17.5h7"/>',
  fyllo:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
@@ -698,7 +711,10 @@ function build(){
  else if(LV.k==="dim"&&(grade===3||grade===4)&&subj==="Μαθηματικά"&&!["sxedio"].includes(type))p+=`\n- Αν βοηθά σε κάποια άσκηση, μπορείς να βάλεις εικόνες σε αγκύλες, π.χ. [μπάλα×6]. Μόνο από: μήλο, αχλάδι, πορτοκάλι, μπάλα, αστέρι, ψάρι, λουλούδι, αυτοκίνητο, μολύβι, πουλί, καρδιά, μπαλόνι, καραμέλα, κύβος, φύλλο, βιβλίο, ήλιος, δέντρο. Για ευρώ δείξε κέρματα/χαρτονομίσματα: [2€×3], [50λ×2], [10€], [20€] (όχι μπαλόνια ή φρούτα).`;
  if(LV.k==="dim"&&grade<=2&&subj==="Αγγλικά"&&!["sxedio"].includes(type))p+=`\n- ΑΓΓΛΙΚΑ για παιδιά 6-8 ετών (πρόγραμμα ΠΕΑΠ): τα παιδιά ΔΕΝ διαβάζουν ακόμα αγγλικά. Οι οδηγίες στα ελληνικά. Ασκήσεις κυρίως με εικόνες: ζωγράφισε, χρωμάτισε, αντιστοίχισε εικόνα με λέξη, κύκλωσε, άκου και δείξε (ο δάσκαλος λέει τη λέξη). Μόνο λίγες, πολύ απλές αγγλικές λέξεις, με κεφαλαία ή μικρά καθαρά γράμματα. Όχι γραμματική, όχι μεγάλες προτάσεις.`;
  p+=lvRules();
- p+=$("#sol").checked?`\n- Στο τέλος γράψε σε δική της γραμμή τη λέξη ΛΥΣΕΙΣ και μετά τις σωστές απαντήσεις για τον δάσκαλο.`:`\n- Μη δώσεις λύσεις.`;
+ const sv=$("#sol").value;
+ if(sv==="short")p+=`\n- Στο τέλος γράψε σε δική της γραμμή τη λέξη ΛΥΣΕΙΣ και μετά τις σωστές απαντήσεις για τον δάσκαλο.`;
+ else if(sv==="full")p+=`\n- Στο τέλος γράψε σε δική της γραμμή τη λέξη ΛΥΣΕΙΣ. Μετά, για κάθε άσκηση με τη σειρά: πρώτα τη σωστή απάντηση και μετά αναλυτική εξήγηση βήμα βήμα, γραμμένη ώστε να μπορεί να την εξηγήσει στο παιδί και ένας γονιός που δεν είναι εκπαιδευτικός, όπως θα το έκανε ο ${LV.k==="dim"?"δάσκαλος":"καθηγητής"}: πώς τη βρίσκουμε, γιατί είναι σωστή, το συνηθισμένο λάθος και πώς το αποφεύγουμε. Στις ασκήσεις με αριθμούς γράψε όλες τις πράξεις, μία σε κάθε γραμμή.`+solRules();
+ else p+=`\n- Μη δώσεις λύσεις.`;
  if(text)p+=`\n\nΚείμενο:\n"""\n${text.slice(0,6000)}\n"""`;
  $("#prompt").value=p;
  links(p);
@@ -865,7 +881,7 @@ function render(){
  $("#sheet").innerHTML=`<header class="shd"><div class="shd-top"><span>${esc(school||"Σχολείο: ____________________")}</span><span>${esc(G[grade-1])} ${LV.n}${subj&&subj!=="Άλλο"?" · "+esc(subj):""}</span></div>`+
   `<div class="shd-kind">${esc(kind)}</div><h1>${title||"Φύλλο εργασίας"}</h1>`+
   `<div class="shd-f"><span class="f1">Όνομα:<i></i></span><span class="f2">Ημερομηνία:<i></i></span><span class="score"><i></i><small>Βαθμός</small></span></div></header>`+
-  `<div class="shb">${body}</div>`+(parts[1]?`<div class="sol"><h2>Λύσεις</h2>${md(parts.slice(1).join("\n"))}</div>`:"");
+  `<div class="shb">${body}</div>`+(parts[1]?`<div class="sol"><h2>${$("#sol").value==="full"?"Λύσεις και εξηγήσεις":"Λύσεις"}</h2>${md(parts.slice(1).join("\n"))}</div>`:"");
  /* answer choices α) β) γ) as a clean option list */
  $("#sheet").classList.toggle("g12",LV.k==="dim"&&grade<=2);$("#sheet").classList.toggle("g34",LV.k==="dim"&&(grade===3||grade===4));
  $("#sheet").querySelectorAll("ul").forEach(u=>{const li=[...u.children];if(li.length&&li.every(x=>/^\s*\(?[α-ωa-dΑ-Δ][.)]\s/.test(x.textContent)))u.classList.add("opts")});
