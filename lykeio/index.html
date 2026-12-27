@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Διαγωνίσματα για το Λύκειο και τις Πανελλαδικές με τεχνητή νοημοσύνη: Βοηθός Καθηγητή</title>
+<title>Βοηθός Καθηγητή: διαγωνίσματα Λυκείου και Πανελλαδικών</title>
 <meta name="description" content="Δωρεάν εργαλείο για καθηγητές Λυκείου: διάλεξε τάξη, μάθημα και ένα ή περισσότερα κεφάλαια και φτιάξε σε ένα λεπτό διαγώνισμα τύπου Πανελλαδικών (Θέματα Α-Δ), τεστ, φύλλο εργασίας ή επανάληψη με ChatGPT, Claude, Gemini και άλλες δωρεάν τεχνητές νοημοσύνες.">
 <link rel="canonical" href="https://ktsiminakis.github.io/lykeio/">
 <meta property="og:type" content="website">
@@ -489,6 +489,23 @@ input[type=text],select,textarea{background:light-dark(rgba(255,255,255,.85),rgb
 <nav class="stepper" aria-label="Βήματα"><ol><li><a href="#s1"><b>1</b><span>Επιλογές</span></a></li><li><a href="#s2"><b>2</b><span>Τεχνητή νοημοσύνη</span></a></li><li><a href="#s3"><b>3</b><span>Εκτύπωση</span></a></li></ol></nav>
 
 <main class="wrap">
+ <section class="card wk" id="wkly" aria-labelledby="wkh" style="border-left:5px solid var(--c3);padding-top:18px;padding-bottom:18px">
+  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+   <div style="min-width:240px;flex:1">
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.7">
+     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+     Η εβδομάδα <span class="wk-n"></span>
+    </div>
+    <h2 id="wkh" style="font-size:clamp(20px,2.6vw,26px);margin:8px 0 2px">Το κεφάλαιο της εβδομάδας</h2>
+    <p style="margin:0;font-size:15px"><b class="wk-t"></b> — <span class="wk-c"></span></p>
+   </div>
+   <button class="btn" id="wkGo" type="button" style="white-space:nowrap">Φτιάξ' το τώρα
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:6px;vertical-align:-3px"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+   </button>
+  </div>
+  <p class="hint" style="margin:10px 0 0">Αλλάζει κάθε Δευτέρα. Αν δεν σου κάνει, διάλεξε ό,τι θέλεις από κάτω.</p>
+ </section>
+
  <section class="card st1" aria-labelledby="s1">
   <div class="step"><b>1</b><div><h2 id="s1">Τι χρειάζεσαι;</h2><p>Τέσσερις επιλογές, με τη σειρά: α, β, γ, δ.</p></div></div>
 
@@ -537,6 +554,15 @@ input[type=text],select,textarea{background:light-dark(rgba(255,255,255,.85),rgb
     <option value="none">Χωρίς λύσεις</option>
    </select>
   </div>
+
+  <div class="solrow">
+   <label class="lbl" for="vers">Εκδόσεις</label>
+   <select id="vers" name="vers">
+    <option value="1" selected>Μία έκδοση</option>
+    <option value="2">Δύο εκδόσεις (Α και Β) — για να μην αντιγράφουν οι διπλανοί</option>
+    <option value="3">Τρεις εκδόσεις (Α, Β και Γ)</option>
+   </select>
+  </div>
   <div class="checks" style="margin-top:18px">
    <label><input type="checkbox" id="easy"> Προσαρμογή για μαθητές με μαθησιακές δυσκολίες</label>
    <label><input type="checkbox" id="fun"> Πιο ζωντανό ύφος</label>
@@ -573,7 +599,7 @@ input[type=text],select,textarea{background:light-dark(rgba(255,255,255,.85),rgb
    <div><label class="lbl" for="school">Σχολείο <span class="opt">(προαιρετικό)</span></label><input type="text" id="school" autocomplete="off" placeholder="π.χ. 1ο Γενικό Λύκειο Κοζάνης"></div>
    <div class="checks" style="align-items:end"><label><input type="checkbox" id="showSol"> Δείξε και τύπωσε τις λύσεις (σε χωριστή σελίδα)</label></div>
   </div>
-  <div class="bar"><button class="btn" id="print" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Εκτύπωση ή PDF</button></div>
+  <div class="bar"><button class="btn" id="print" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Εκτύπωση ή PDF</button><button class="btn" id="word" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 13 1.5 5L12 14l1.5 4L15 13"/></svg>Κατέβασέ το σε Word</button><button class="btn" id="tell" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Πες το σε συνάδελφο</button></div>
   <div class="desk"><div id="sheet" class="nosol"></div></div>
  </section>
 
@@ -732,6 +758,8 @@ function build(){
  else if(LV.k==="dim"&&(grade===3||grade===4)&&subj==="Μαθηματικά"&&!["sxedio"].includes(type))p+=`\n- Αν βοηθά σε κάποια άσκηση, μπορείς να βάλεις εικόνες σε αγκύλες, π.χ. [μπάλα×6]. Μόνο από: μήλο, αχλάδι, πορτοκάλι, μπάλα, αστέρι, ψάρι, λουλούδι, αυτοκίνητο, μολύβι, πουλί, καρδιά, μπαλόνι, καραμέλα, κύβος, φύλλο, βιβλίο, ήλιος, δέντρο. Για ευρώ δείξε κέρματα/χαρτονομίσματα: [2€×3], [50λ×2], [10€], [20€] (όχι μπαλόνια ή φρούτα).`;
  if(LV.k==="dim"&&grade<=2&&subj==="Αγγλικά"&&!["sxedio"].includes(type))p+=`\n- ΑΓΓΛΙΚΑ για παιδιά 6-8 ετών (πρόγραμμα ΠΕΑΠ): τα παιδιά ΔΕΝ διαβάζουν ακόμα αγγλικά. Οι οδηγίες στα ελληνικά. Ασκήσεις κυρίως με εικόνες: ζωγράφισε, χρωμάτισε, αντιστοίχισε εικόνα με λέξη, κύκλωσε, άκου και δείξε (ο δάσκαλος λέει τη λέξη). Μόνο λίγες, πολύ απλές αγγλικές λέξεις, με κεφαλαία ή μικρά καθαρά γράμματα. Όχι γραμματική, όχι μεγάλες προτάσεις.`;
  p+=lvRules();
+ const nv=+(($("#vers")||{}).value||1);
+ if(nv>1)p+=`\n- Φτιάξε ${nv} διαφορετικές εκδόσεις του ίδιου φύλλου (${nv===2?"Α και Β":"Α, Β και Γ"}), με ακριβώς την ίδια ύλη και την ίδια δυσκολία, αλλά με άλλους αριθμούς, άλλα παραδείγματα και άλλη σειρά ασκήσεων, ώστε να μην μπορούν να αντιγράψουν οι διπλανοί. Χώρισέ τες γράφοντας σε δική της γραμμή «ΕΚΔΟΣΗ Α», «ΕΚΔΟΣΗ Β»${nv===3?" και «ΕΚΔΟΣΗ Γ»":""}.`;
  const sv=$("#sol").value;
  if(sv==="short")p+=`\n- Στο τέλος γράψε σε δική της γραμμή τη λέξη ΛΥΣΕΙΣ και μετά τις σωστές απαντήσεις για τον καθηγητή.\n- Πριν τελειώσεις, έλεγξε ξανά κάθε λύση: να ταιριάζει ακριβώς με την ερώτηση (ίδιος αριθμός, ίδιες επιλογές και λέξεις, π.χ. στην αντιστοίχιση) και οι πράξεις να είναι σωστές.`;
  else if(sv==="full")p+=`\n- Στο τέλος γράψε σε δική της γραμμή τη λέξη ΛΥΣΕΙΣ. Μετά, για κάθε άσκηση με τη σειρά: πρώτα τη σωστή απάντηση και μετά αναλυτική εξήγηση βήμα βήμα, γραμμένη ώστε να μπορεί να την εξηγήσει στο παιδί και ένας γονιός που δεν είναι εκπαιδευτικός, όπως θα το έκανε ο ${LV.k==="dim"?"δάσκαλος":"καθηγητής"}: πώς τη βρίσκουμε, γιατί είναι σωστή, το συνηθισμένο λάθος και πώς το αποφεύγουμε. Στις ασκήσεις με αριθμούς γράψε όλες τις πράξεις, μία σε κάθε γραμμή.\n- Πριν τελειώσεις, έλεγξε ξανά κάθε λύση: να ταιριάζει ακριβώς με την ερώτηση (ίδιος αριθμός, ίδιες επιλογές και λέξεις, π.χ. στην αντιστοίχιση) και οι πράξεις να είναι σωστές.`+solRules();
@@ -772,6 +800,75 @@ function toast(m){
 }
 function flag(btn){clearTimeout(btn._t);btn.setAttribute("data-copied","");btn._t=setTimeout(()=>btn.removeAttribute("data-copied"),2000)}
 
+/* Κατέβασμα σε Word: ό,τι βλέπει ο δάσκαλος στο φύλλο, σε αρχείο που ανοίγει
+   και αλλάζει σε Word, LibreOffice ή Έγγραφα Google. Τίποτα δεν φεύγει από τον browser. */
+/* Εβδομάδα κατά ISO 8601: η ίδια για όλους, αλλάζει κάθε Δευτέρα. */
+function weekNo(d){
+ const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+ t.setUTCDate(t.getUTCDate()+4-(t.getUTCDay()||7));
+ return Math.ceil(((t-Date.UTC(t.getUTCFullYear(),0,1))/864e5+1)/7);
+}
+function drawWeekly(){
+ const box=$("#wkly"); if(!box)return;
+ const flat=[]; DATA.forEach((b,bi)=>b.gr.forEach((g,gi)=>g.c.forEach((c,ci)=>flat.push([bi,gi,ci]))));
+ if(!flat.length){box.remove();return}
+ const now=new Date(), wk=weekNo(now);
+ const [bi,gi,ci]=flat[((now.getFullYear()*53+wk)*7919)%flat.length], b=DATA[bi];
+ box.querySelector(".wk-n").textContent=wk+" του "+now.getFullYear();
+ box.querySelector(".wk-t").textContent=G[b.g-1]+" "+LV.n+" · "+b.s;
+ box.querySelector(".wk-c").textContent=b.gr[gi].c[ci].replace(/^\d+(\.\d+)?\.?\s*/,"");
+ box.dataset.pick=bi+":"+gi+":"+ci;
+}
+function goWeekly(){
+ const box=$("#wkly"); if(!box||!box.dataset.pick)return;
+ const [bi,gi,ci]=box.dataset.pick.split(":").map(Number), b=DATA[bi];
+ grade=b.g; subj=b.s;
+ drawGrades(); drawSubjects(); drawChapters();
+ document.querySelectorAll("#chapter input[name=ch]").forEach(i=>{i.checked=(i.value===gi+":"+ci)});
+ chapInfo(); build();
+ $("#s1").scrollIntoView({behavior:"smooth",block:"start"});
+ toast("Μπήκε στις επιλογές. Διάλεξε είδος άσκησης και πάτα «βήμα 2».");
+}
+
+function toWord(){
+ const sh=$("#sheet");
+ if(!sh||!sh.innerHTML.trim()){toast("Φτιάξε πρώτα το φύλλο: επικόλλησε την απάντηση.");$("#answer").focus();return}
+ const c=sh.cloneNode(true);
+ if(sh.classList.contains("nosol"))c.querySelectorAll(".sol").forEach(x=>x.remove());
+ /* τα κενά για συμπλήρωση είναι άδεια στοιχεία με περίγραμμα: στο Word χάνονται,
+    οπότε τα κάνουμε κανονικές κάτω παύλες που φαίνονται παντού */
+ c.querySelectorAll(".shd-f i").forEach(x=>{x.textContent="_".repeat(24);x.removeAttribute("style")});
+ c.querySelectorAll(".shd-f span, .shd-top span").forEach(x=>{x.insertAdjacentText("afterend"," \u00a0\u00a0\u00a0 ")});
+ const css="body{font-family:Georgia,'Times New Roman',serif;font-size:12pt;line-height:1.55;color:#000;margin:0}"+
+  "h1{font-size:19pt;text-align:center;margin:0 0 10pt}h2{font-size:14pt;margin:16pt 0 6pt}h3{font-size:12.5pt;margin:12pt 0 5pt}"+
+  ".shd-top{font-size:10pt;color:#444;margin-bottom:8pt}.shd-top span{margin-right:22pt}"+
+  ".shd-kind{font-size:9.5pt;letter-spacing:.12em;text-transform:uppercase;color:#666;text-align:center;margin-bottom:4pt}"+
+  ".shd-f{margin:12pt 0 16pt;font-size:11pt}.shd-f span{display:inline-block;margin-right:24pt}"+
+  ".shd-f i{display:inline-block;border-bottom:1px solid #000;width:130pt;font-style:normal}"+
+  ".shd-f small{display:block;font-size:8.5pt;color:#666}"+
+  "ol,ul{margin:0 0 10pt 20pt;padding:0}li{margin:0 0 8pt}p{margin:0 0 9pt}"+
+  "table{border-collapse:collapse;margin:0 0 10pt}td,th{border:1px solid #999;padding:4pt 7pt}"+
+  ".sol{margin-top:20pt;border-top:1px solid #999;padding-top:12pt}svg{display:none}";
+ const t=(c.querySelector("h1")||{}).textContent||"Φύλλο εργασίας";
+ const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">'+
+  '<head><meta charset="utf-8"><title>'+esc(t)+'</title><style>@page{size:A4;margin:2cm}'+css+'</style></head><body>'+c.innerHTML+'</body></html>';
+ const name=(t.replace(/[\\/:*?"<>|]+/g," ").trim().slice(0,60)||"fyllo")+".doc";
+ const url=URL.createObjectURL(new Blob(["\ufeff"+html],{type:"application/msword"}));
+ const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),4000);
+ toast("Κατέβηκε. Άνοιξέ το με Word, LibreOffice ή Έγγραφα Google και άλλαξε ό,τι θέλεις.");
+}
+
+/* Ένας δάσκαλος που το λέει σε τρεις συναδέλφους αξίζει όσο εκατό προβολές. */
+async function tellColleague(){
+ const d={title:"Βοηθός Καθηγητή",
+  text:"Έτοιμα τεστ και διαγωνίσματα για κάθε κεφάλαιο του Λυκείου, δωρεάν και χωρίς λογαριασμό.",
+  url:location.origin+location.pathname};
+ if(navigator.share){try{await navigator.share(d);return}catch(err){if(err&&err.name==="AbortError")return}}
+ const ok=await copy(d.text+"\n"+d.url);
+ toast(ok?"Ο σύνδεσμος αντιγράφηκε. Επικόλλησέ τον στην ομάδα των συναδέλφων.":"Αντίγραψε τη διεύθυνση από τη γραμμή του browser.");
+}
+
 document.addEventListener("click",async e=>{
  const a=e.target.closest("#ai a");
  if(a){stepDone(1);if(a.dataset.paste){copy($("#prompt").value);toast("Η εντολή αντιγράφηκε. Στη σελίδα που άνοιξε: πάτα στο κουτί και Ctrl+V.")}return}
@@ -781,6 +878,9 @@ document.addEventListener("click",async e=>{
  const c=e.target.closest("#copy");
  if(c){const ok=await copy($("#prompt").value);if(ok){flag(c);stepDone(1)}toast(ok?"Η εντολή αντιγράφηκε.":"Επίλεξε το κείμενο και αντέγραψέ το.")}
  if(e.target.closest("#print")){if(!$("#answer").value.trim()){toast("Επικόλλησε πρώτα την απάντηση.");$("#answer").focus();return}window.print()}
+ if(e.target.closest("#wkGo")){goWeekly();return}
+ if(e.target.closest("#word"))toWord();
+ if(e.target.closest("#tell"))tellColleague();
 });
 document.addEventListener("change",e=>{
  if(e.target.name==="g"){grade=+e.target.value;const c=$("#count");if(LV.k==="dim"&&grade<=2&&c.value==="10")c.value=6;else if(grade>2&&c.value==="6")c.value=10;$("#countOut").textContent=c.value;drawSubjects()}
@@ -908,7 +1008,7 @@ function render(){
  $("#sheet").querySelectorAll("ul").forEach(u=>{const li=[...u.children];if(li.length&&li.every(x=>/^\s*\(?[α-ωa-dΑ-Δ][.)]\s/.test(x.textContent)))u.classList.add("opts")});
 }
 
-wipe();drawGrades();drawSubjects();drawTypes();drawAI();build();
+wipe();drawGrades();drawSubjects();drawTypes();drawAI();drawWeekly();build();
 /* stepper: which step is on screen, which are done */
 {const links=[...document.querySelectorAll(".stepper a")],secs=["s1","s2","s3"].map(i=>document.getElementById(i).closest("section"));
  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const k=secs.indexOf(en.target);links.forEach((l,i)=>i===k?l.setAttribute("aria-current","step"):l.removeAttribute("aria-current"))}})},{rootMargin:"-45% 0px -50% 0px"});
